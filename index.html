@@ -433,7 +433,13 @@ function tone(seq){if(!D.sound)return;try{ac=ac||new (window.AudioContext||windo
 const yay=()=>tone([[660,0,.15],[880,.12,.15],[1175,.24,.25]]);
 const hmm=()=>tone([[330,0,.18],[262,.15,.25]]);
 function speak(text){if(!text)return;if(ttsApi){ttsApi.speak(text,{rate:.92,language:'en'}).catch(()=>sSynth(text));return}sSynth(text)}
-function sSynth(text){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=.9;u.lang='en-US';s.speak(u)}catch(e){}}
+let enVoice=null,lastUtter=null,speechPrimed=false;
+function pickVoice(){try{const vs=window.speechSynthesis.getVoices()||[];const en=vs.filter(v=>/^en([-_]|$)/i.test(v.lang||''));enVoice=en.find(v=>/^en[-_]US/i.test(v.lang)&&v.localService)||en.find(v=>v.localService)||en.find(v=>v.default)||en[0]||null}catch(e){}}
+try{if(window.speechSynthesis){pickVoice();if(window.speechSynthesis.addEventListener)window.speechSynthesis.addEventListener('voiceschanged',pickVoice)}}catch(e){}
+function sSynth(text,vol){try{const s=window.speechSynthesis;if(!s||typeof SpeechSynthesisUtterance==='undefined')return;if(!enVoice)pickVoice();if(s.speaking||s.pending)s.cancel();if(s.paused&&s.resume)s.resume();const u=new SpeechSynthesisUtterance(text);u.rate=.9;u.volume=vol==null?1:vol;u.lang=enVoice?enVoice.lang:'en-US';if(enVoice)u.voice=enVoice;lastUtter=u;s.speak(u);if(s.resume)s.resume()}catch(e){}}
+/* iPad and iPhone only allow speech that starts from a tap, so wake the voice on the first tap */
+function primeSpeech(){if(speechPrimed||ttsApi)return;speechPrimed=true;try{const s=window.speechSynthesis;if(s&&!s.speaking)sSynth(' ',0)}catch(e){}}
+document.addEventListener('pointerdown',primeSpeech,{capture:true,once:true});document.addEventListener('touchend',primeSpeech,{capture:true,once:true});
 
 /* ---------- state ---------- */
 const S={rsel:[],rmode:{},race:null,view:'pick',kid:null,run:null,parentOk:false,gate:null,edit:null,confirm:null,ws:null,msg:'',restore:''};
@@ -607,7 +613,7 @@ function render(){const v=S.view;let h='';
 
 /* ---------- actions ---------- */
 function startRun(mode,k){const kid=kidById(S.kid);S.run=buildRun(kid,mode,k);S.run.k=k;S.view='play';render();window.scrollTo(0,0);autoSay()}
-function autoSay(){const kid=kidById(S.kid);if(kid&&kid.read&&S.run){const q=S.run.qs[S.run.i];setTimeout(()=>speak(q.say||q.text),250)}}
+function autoSay(){const kid=kidById(S.kid);if(kid&&kid.read&&S.run){const q=S.run.qs[S.run.i];speak(q.say||q.text)}}
 const CHEERS=['Buzzing brilliant!','Sweet as honey!','You got it!','Bee-utiful work!','Yes! Great thinking!','Nailed it!','Hooray!'];
 function floatTxt(t){const d=document.createElement('div');d.className='float';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1100)}
 function answer(val){const kid=kidById(S.kid),r=S.run,q=r.qs[r.i];if(r.state==='right'||r.state==='reveal')return;
