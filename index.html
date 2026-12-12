@@ -313,6 +313,44 @@ ol.steps{margin:8px 0 0;padding-left:22px;display:grid;gap:6px;font-weight:700;l
 .wct small{color:#777;font-weight:700;margin-left:4px}
 .wcnote{background:#fff7d6;border-radius:12px;padding:8px 12px;margin-top:12px;font-weight:700}
 .wcfoot{color:#777;font-size:13px;margin-top:14px}
+.mkt{margin:6px auto 0;max-width:540px;border-radius:18px;overflow:hidden;background:#fff6dc;border:3px solid #e0a100;color:#2a1d05}
+.mkaw{height:24px;background:repeating-linear-gradient(90deg,#ff7aa2 0 24px,#fff 24px 48px);border-bottom:3px solid #e0a100}
+.mkin{display:flex;align-items:center;gap:12px;padding:12px 14px;flex-wrap:wrap;justify-content:center}
+.mkc{font-size:52px;line-height:1}
+.mkit{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.mki{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border-radius:12px;padding:6px 10px;border:2px solid #f0d9a0}
+.mke{font-size:32px;line-height:1.15;max-width:230px;text-align:center;overflow-wrap:anywhere}
+.mkp{font-family:Fredoka,sans-serif;font-size:19px;color:#5c3700;background:#ffd23f;border-radius:8px;padding:0 8px}
+.mkpay{font-weight:800}
+.bill{display:inline-block;background:#bfe8b8;border:2px solid #3f9a3a;border-radius:6px;padding:1px 10px;font-family:Fredoka,sans-serif;font-size:19px;color:#1d5a1a;margin-left:4px}
+.sptop{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.sptime{font-family:Fredoka,sans-serif;font-size:34px;font-weight:700;min-width:2ch;text-align:right}
+.spbar{height:14px;border-radius:9px;background:var(--bg2);overflow:hidden;margin:8px 0 12px}
+.spbar i{display:block;height:100%;background:var(--green);border-radius:9px;transition:width .25s linear}
+.spq{font-family:Fredoka,sans-serif;font-size:clamp(40px,11vw,70px);text-align:center;margin:6px 0 14px;line-height:1.1}
+.spq.no{color:var(--berry)}
+.spe{display:inline-block;min-width:1.4em;border-bottom:5px solid var(--honeyd);color:var(--honeyd)}
+.helpbar{display:flex;align-items:center;gap:10px;background:var(--card);border:3px dashed var(--honey);border-radius:16px;padding:8px 12px;margin:10px 0}
+.helpbar svg{width:48px;height:48px;flex:none}
+.helpbar p{flex:1;font-weight:800;font-size:18px;margin:0}
+.ans.gone{opacity:.12;pointer-events:none}
+.recrow{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:12px}
+.btn.rec::before{content:'';display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--berry);margin-right:8px;vertical-align:middle}
+.btn.rec.on::before{border-radius:2px}
+.recdot{font-weight:800;color:var(--berry);animation:hhblink 1s infinite}
+@keyframes hhblink{50%{opacity:.3}}
+.recmsg{text-align:center;font-weight:800;margin-top:8px}
+.recmsg.muted{color:var(--mute);font-size:14px}
+.recr{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.recr span{flex:1}.recr small{display:block;color:var(--mute);font-weight:700}
+.bed .bedc{position:relative;width:160px;margin:6px auto}
+.bed .bedc svg{width:160px;height:auto;transform:rotate(-8deg);filter:saturate(.75)}
+.zzz{position:absolute;right:-12px;top:-6px;font-size:40px;animation:hhzz 2.4s ease-in-out infinite}
+@keyframes hhzz{50%{transform:translateY(-8px)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a1d05;color:#fff;font-weight:800;padding:12px 18px;border-radius:14px;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+.ptime{margin-top:14px}.ptime p{margin-top:8px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.recdot,.zzz{animation:none}.spbar i{transition:none}}
+@media print{.mkt{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -364,8 +402,8 @@ const bigStar=(on)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l
 const hexIcon=(fill,inner)=>`<svg viewBox="0 0 48 52" aria-hidden="true"><path d="M24 2l20 11.5v25L24 50 4 38.5v-25z" fill="${fill}" stroke="#b8740b" stroke-width="2.5"/>${inner||''}</svg>`;
 
 /* world icons (small scenes) */
-const wIcon=(k)=>{const c={bees:'#f2a81d',calendar:'#e8343c',feelings:'#ff7aa2',tracen:'#ff9a3c',tracel:'#7a5cff',money:'#c77b3a',hear:'#2f9be0',helpers:'#e8343c',maps:'#45b649',places:'#2f9be0',count:'#ff7aa2',numbers:'#7fcbff',shapes:'#b98cff',compare:'#ff9a3c',next:'#45b649',sort:'#e86fb0',sight:'#1f9e8a',add:'#2f9be0',sub:'#e8343c',place:'#8a5a2b',time:'#f2a81d',mult:'#d4335e',frac:'#45b649',div:'#7a5cff',letters:'#2f9be0',rhyme:'#ff7aa2',words:'#45b649',sentence:'#8a5a2b',opposite:'#b98cff',spell:'#ff9a3c',story:'#d4335e',animals:'#45b649',body:'#ff7aa2',weather:'#7fcbff',living:'#3f9a3a',matter:'#7a5cff',space:'#2a3b8f'}[k];
-const g={tracen:'<text x="20" y="29" font-size="24" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="2.5 2">3</text>',tracel:'<text x="20" y="29" font-size="24" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="2.5 2">A</text>',money:'<text x="20" y="28" font-size="22">¢</text>',hear:'<path d="M11 17h4l5-4v14l-5-4h-4z" fill="#fff"/><path d="M24 15a6 6 0 0 1 0 10" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>',helpers:'<path d="M11 30V20l9-8 9 8v10z" fill="#fff"/><path d="M18 30v-6h4v6" fill="#e8343c"/>',maps:'<path d="M20 9l4 11-4 11-4-11z" fill="#fff"/><circle cx="20" cy="20" r="2" fill="#45b649"/>',places:'<circle cx="20" cy="20" r="10" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M10 20h20M20 10c-6 6-6 14 0 20M20 10c6 6 6 14 0 20" stroke="#fff" stroke-width="2" fill="none"/>',count:'<text x="20" y="27" font-size="18">123</text>',numbers:'<text x="20" y="28" font-size="22">7</text>',shapes:'<path d="M12 28 l8-14 8 14z" fill="#fff"/>',compare:'<text x="20" y="28" font-size="20">&gt;</text>',next:'<text x="20" y="27" font-size="15">2·4·?</text>',sort:'<circle cx="11" cy="24" r="3"/><circle cx="19" cy="22.5" r="4.5"/><circle cx="29" cy="21" r="6"/>',sight:'<text x="20" y="26" font-size="14">the</text>',add:'<text x="20" y="29" font-size="24">+</text>',sub:'<text x="20" y="29" font-size="24">−</text>',place:'<text x="20" y="27" font-size="15">10s</text>',time:'<circle cx="20" cy="20" r="10" fill="#fff"/><path d="M20 20 v-7 M20 20 h5" stroke="#2a1d05" stroke-width="2.5" stroke-linecap="round"/>',mult:'<text x="20" y="28" font-size="22">×</text>',frac:'<text x="20" y="27" font-size="16">½</text>',div:'<text x="20" y="28" font-size="22">÷</text>',letters:'<text x="20" y="27" font-size="16">Aa</text>',rhyme:'<text x="20" y="26" font-size="12">cat·hat</text>',words:'<text x="20" y="27" font-size="14">cat</text>',sentence:'<text x="20" y="26" font-size="13">I see</text>',opposite:'<text x="20" y="27" font-size="15">↑↓</text>',spell:'<text x="20" y="27" font-size="13">ABC</text>',story:'<text x="20" y="27" font-size="16">📖</text>',animals:'<text x="20" y="27" font-size="16">🐮</text>',body:'<text x="20" y="27" font-size="16">👀</text>',weather:'<text x="20" y="27" font-size="16">🌦️</text>',living:'<text x="20" y="27" font-size="16">🌱</text>',matter:'<text x="20" y="27" font-size="16">🧲</text>',space:'<text x="20" y="27" font-size="16">🚀</text>',bees:'<text x="20" y="27" font-size="16">🐝</text>',calendar:'<rect x="11" y="12" width="18" height="17" rx="2" fill="#fff"/><rect x="11" y="12" width="18" height="5" fill="#a3161c"/><text x="20" y="27.5" font-size="9" fill="#e8343c">7</text>',feelings:'<path d="M20 30C8 22 10 12 16 13c2 0 4 2 4 4 0-2 2-4 4-4 6-1 8 9-4 17z" fill="#fff"/>'}[k];
+const wIcon=(k)=>{const c={bees:'#f2a81d',calendar:'#e8343c',feelings:'#ff7aa2',tracen:'#ff9a3c',tracel:'#7a5cff',money:'#c77b3a',market:'#e0a100',hear:'#2f9be0',helpers:'#e8343c',maps:'#45b649',places:'#2f9be0',count:'#ff7aa2',numbers:'#7fcbff',shapes:'#b98cff',compare:'#ff9a3c',next:'#45b649',sort:'#e86fb0',sight:'#1f9e8a',add:'#2f9be0',sub:'#e8343c',place:'#8a5a2b',time:'#f2a81d',mult:'#d4335e',frac:'#45b649',div:'#7a5cff',letters:'#2f9be0',rhyme:'#ff7aa2',words:'#45b649',sentence:'#8a5a2b',opposite:'#b98cff',spell:'#ff9a3c',story:'#d4335e',animals:'#45b649',body:'#ff7aa2',weather:'#7fcbff',living:'#3f9a3a',matter:'#7a5cff',space:'#2a3b8f'}[k];
+const g={tracen:'<text x="20" y="29" font-size="24" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="2.5 2">3</text>',tracel:'<text x="20" y="29" font-size="24" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="2.5 2">A</text>',money:'<text x="20" y="28" font-size="22">¢</text>',market:'<text x="20" y="28" font-size="20">$</text>',hear:'<path d="M11 17h4l5-4v14l-5-4h-4z" fill="#fff"/><path d="M24 15a6 6 0 0 1 0 10" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>',helpers:'<path d="M11 30V20l9-8 9 8v10z" fill="#fff"/><path d="M18 30v-6h4v6" fill="#e8343c"/>',maps:'<path d="M20 9l4 11-4 11-4-11z" fill="#fff"/><circle cx="20" cy="20" r="2" fill="#45b649"/>',places:'<circle cx="20" cy="20" r="10" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M10 20h20M20 10c-6 6-6 14 0 20M20 10c6 6 6 14 0 20" stroke="#fff" stroke-width="2" fill="none"/>',count:'<text x="20" y="27" font-size="18">123</text>',numbers:'<text x="20" y="28" font-size="22">7</text>',shapes:'<path d="M12 28 l8-14 8 14z" fill="#fff"/>',compare:'<text x="20" y="28" font-size="20">&gt;</text>',next:'<text x="20" y="27" font-size="15">2·4·?</text>',sort:'<circle cx="11" cy="24" r="3"/><circle cx="19" cy="22.5" r="4.5"/><circle cx="29" cy="21" r="6"/>',sight:'<text x="20" y="26" font-size="14">the</text>',add:'<text x="20" y="29" font-size="24">+</text>',sub:'<text x="20" y="29" font-size="24">−</text>',place:'<text x="20" y="27" font-size="15">10s</text>',time:'<circle cx="20" cy="20" r="10" fill="#fff"/><path d="M20 20 v-7 M20 20 h5" stroke="#2a1d05" stroke-width="2.5" stroke-linecap="round"/>',mult:'<text x="20" y="28" font-size="22">×</text>',frac:'<text x="20" y="27" font-size="16">½</text>',div:'<text x="20" y="28" font-size="22">÷</text>',letters:'<text x="20" y="27" font-size="16">Aa</text>',rhyme:'<text x="20" y="26" font-size="12">cat·hat</text>',words:'<text x="20" y="27" font-size="14">cat</text>',sentence:'<text x="20" y="26" font-size="13">I see</text>',opposite:'<text x="20" y="27" font-size="15">↑↓</text>',spell:'<text x="20" y="27" font-size="13">ABC</text>',story:'<text x="20" y="27" font-size="16">📖</text>',animals:'<text x="20" y="27" font-size="16">🐮</text>',body:'<text x="20" y="27" font-size="16">👀</text>',weather:'<text x="20" y="27" font-size="16">🌦️</text>',living:'<text x="20" y="27" font-size="16">🌱</text>',matter:'<text x="20" y="27" font-size="16">🧲</text>',space:'<text x="20" y="27" font-size="16">🚀</text>',bees:'<text x="20" y="27" font-size="16">🐝</text>',calendar:'<rect x="11" y="12" width="18" height="17" rx="2" fill="#fff"/><rect x="11" y="12" width="18" height="5" fill="#a3161c"/><text x="20" y="27.5" font-size="9" fill="#e8343c">7</text>',feelings:'<path d="M20 30C8 22 10 12 16 13c2 0 4 2 4 4 0-2 2-4 4-4 6-1 8 9-4 17z" fill="#fff"/>'}[k];
 return `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l16 9v18l-16 9-16-9V11z" fill="${c}"/><g fill="#fff" font-family="Fredoka,sans-serif" font-weight="700" text-anchor="middle">${g}</g></svg>`};
 
 /* ---------- skills & levels ---------- */
@@ -385,6 +423,7 @@ const SK=[
 {k:'place',n:'Tens Tree',d:'Tens and ones',lo:4,hi:6,sub:'math'},
 {k:'time',n:'Clock Corner',d:'Telling time',lo:4,hi:6,sub:'math'},
 {k:'money',n:'Coin Cottage',d:'Coins and money',lo:3,hi:6,sub:'math'},
+{k:'market',n:'Honey Market',d:'Add up orders and make change',lo:1,hi:6,sub:'math'},
 {k:'calendar',n:'Calendar Cove',d:'Days, months and calendars',lo:2,hi:6,sub:'math'},
 {k:'mult',n:'Times Tunnel',d:'Multiplying',lo:5,hi:6,sub:'math'},
 {k:'frac',n:'Fraction Field',d:'Parts of a whole',lo:5,hi:6,sub:'math'},
@@ -1043,7 +1082,7 @@ function vStory(){const kid=kidById(S.kid),st=S.st,s=st&&STM[st.id];if(!kid||!s)
  const [pic,txt]=s.p[st.pg];const ws=stWords(txt);
  return `${topbar(`<button class="link" data-act="stories">All stories</button>`)}<div class="play"><div class="prog">${s.p.map((_,i)=>`<i class="${i<st.pg?'ok':i===st.pg?'now':''}"></i>`).join('')}<span class="sp"></span><span class="pill">${esc(s.t)}</span></div>
 <div class="qcard storyp"><div class="stpic"><span class="emo">${pic}</span></div><p class="rtext" id="rtext">${ws.map((w,i)=>`<span class="rw${st.hl===i?' on':''}" data-act="rword" data-i="${i}">${esc(w)}</span>`).join(' ')}</p>
-<div class="row" style="justify-content:center"><button class="btn" data-act="rprev" ${st.pg?'':'disabled'}>Back</button><button class="btn pri" data-act="rread">${icon.speak}Read to me</button><button class="btn" data-act="rnext">${st.pg+1<s.p.length?'Next page':'Finish'}</button></div></div></div>`}
+<div class="row" style="justify-content:center"><button class="btn" data-act="rprev" ${st.pg?'':'disabled'}>Back</button><button class="btn pri" data-act="rread">${icon.speak}Read to me</button><button class="btn" data-act="rnext">${st.pg+1<s.p.length?'Next page':'Finish'}</button></div>${recUI(kid,s,st)}</div></div>`}
 let rdTok=0,rdTimer=null;
 function markWord(i){if(S.st)S.st.hl=i;try{const ws=document.querySelectorAll('.rw');for(const w of ws){if(w&&w.classList&&w.dataset)w.classList.toggle('on',Number(w.dataset.i)===i)}}catch(e){}}
 function stopRead(){rdTok++;clearTimeout(rdTimer);markWord(-1);try{const s=window.speechSynthesis;if(s&&!ttsApi&&(s.speaking||s.pending))s.cancel()}catch(e){}}
@@ -1054,7 +1093,7 @@ function readAlong(words){stopRead();const tok=rdTok;const text=words.join(' ');
   u.onboundary=e=>{if(tok!==rdTok||(e.name&&e.name!=='word'))return;gotB=true;clearTimeout(rdTimer);let j=0;while(j+1<starts.length&&starts[j+1]<=e.charIndex)j++;markWord(j)};
   u.onend=()=>{if(tok===rdTok){clearTimeout(rdTimer);if(gotB)markWord(-1)}};lastUtter=u;s.speak(u);rdTimer=setTimeout(()=>{if(!gotB)step()},600);return}}catch(e){}
  if(ttsApi)ttsApi.speak(text,{rate:.85,language:'en'}).catch(()=>{});step()}
-function storyNext(d){const st=S.st,s=STM[st.id],kid=kidById(S.kid);stopRead();st.pg=Math.max(0,st.pg+d);st.hl=-1;
+function storyNext(d){const st=S.st,s=STM[st.id],kid=kidById(S.kid);stopRead();recStop();stopAudio();S.rec=null;st.pg=Math.max(0,st.pg+d);st.hl=-1;
  if(st.pg>=s.p.length){const day=today();kid.reads=kid.reads||{};st.honey=0;if(kid.reads[s.id]!==day){st.honey=15;kid.xp+=15;}kid.reads[s.id]=day;kid.readN=(kid.readN||0)+1;logDay(kid,day,'_read',true);
   const got=[];BADGES.forEach(([id,,,f])=>{if(f&&f(kid))award(kid,id,got)});save();if(st.honey){yay();floatTxt(`+${st.honey} honey`)}}
  render();window.scrollTo(0,0)}
@@ -1078,15 +1117,15 @@ function cardHtml(k){const w=weekOf(k);const {rows,strong,next}=weekTips(k,w);co
 ${w.has?'':`<p class="wcnote">Patch details start from the first round played after this update, so this week may look short.</p>`}
 ${rows.length?`<h4>What ${esc(k.name)} practiced</h4><table class="wct"><tr><th>Patch</th><th>Questions</th><th>Right first try</th></tr>${rows.map(r=>`<tr><td>${esc(r.s.n)} <small>${SUBJ.find(u=>u.k===r.s.sub).n}</small></td><td>${r.a}</td><td>${Math.round(r.p*100)}%</td></tr>`).join('')}</table>`:''}
 ${strong?`<h4>Doing great</h4><p>${esc(strong.s.n)}: ${Math.round(strong.p*100)}% right first try.</p>`:''}
-${w.badges.length?`<h4>New badges</h4><p>${w.badges.map(b=>esc(b[1])).join(', ')}</p>`:''}
+${sprintLine(k)?`<h4>Facts sprint</h4><p>${esc(sprintLine(k))}</p>`:''}${w.badges.length?`<h4>New badges</h4><p>${w.badges.map(b=>esc(b[1])).join(', ')}</p>`:''}
 <h4>Try next</h4><p>${esc(next)}</p><p class="wcfoot">Made by Honey Hill. Everything stays on this device.</p></div>`}
 function cardFile(k){const css=[...document.querySelectorAll('style')][0].textContent;return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Honey Hill week: ${esc(k.name)}</title><style>${css}
  body{background:#fff;color:#111;color-scheme:light;font:17px/1.4 Nunito,system-ui,sans-serif;margin:0;padding:24px}</style></head><body>${cardHtml(k)}</body></html>`}
-function cardText(k){const w=weekOf(k);const {rows,strong,next}=weekTips(k,w);return `Honey Hill week for ${k.name} (${w.days[0]} to ${w.days[6]})\nDays played: ${w.played} of 7\nQuestions: ${w.qs}\nRight first try: ${w.a?Math.round(w.c/w.a*100)+'%':'-'}\nStories read: ${w.read}\n${rows.map(r=>`- ${r.s.n}: ${r.a} questions, ${Math.round(r.p*100)}% right`).join('\n')}${strong?`\nDoing great: ${strong.s.n}`:''}${w.badges.length?`\nNew badges: ${w.badges.map(b=>b[1]).join(', ')}`:''}\nTry next: ${next}`}
+function cardText(k){const w=weekOf(k);const {rows,strong,next}=weekTips(k,w);return `Honey Hill week for ${k.name} (${w.days[0]} to ${w.days[6]})\nDays played: ${w.played} of 7\nQuestions: ${w.qs}\nRight first try: ${w.a?Math.round(w.c/w.a*100)+'%':'-'}\nStories read: ${w.read}\n${rows.map(r=>`- ${r.s.n}: ${r.a} questions, ${Math.round(r.p*100)}% right`).join('\n')}${strong?`\nDoing great: ${strong.s.n}`:''}${sprintLine(k)?`\nFacts sprint: ${sprintLine(k)}`:''}${w.badges.length?`\nNew badges: ${w.badges.map(b=>b[1]).join(', ')}`:''}\nTry next: ${next}`}
 function cardPanel(){const k=S.card&&kidById(S.card);if(!k)return '';return `<div class="panel" id="wcard"><h2>${esc(k.name)}'s weekly card</h2><div class="row">${dl?'<button class="btn pri" data-act="wcsave">Save to print</button>':canPrint?'<button class="btn pri" data-act="wcprint">Print</button>':''}<button class="btn" data-act="wccopy">Copy as text</button><button class="btn" data-act="wchide">Close</button></div>${S.cardNote?`<p style="margin-top:10px;font-weight:800">${esc(S.cardNote)}</p>`:''}${cardHtml(k)}</div>`}
 
 /* ---------- moving a player by QR code ---------- */
-async function packKid(k,keepDays,logDays){const c=JSON.parse(JSON.stringify(k));delete c.missed;const trim=(o,n)=>Object.fromEntries(Object.keys(o||{}).sort().slice(-n).map(d=>[d,o[d]]));c.days=trim(c.days,keepDays);if(logDays)c.log=trim(c.log,logDays);else delete c.log;delete c.tried;delete c.reads;c.skills=Object.fromEntries(Object.entries(c.skills||{}).map(([s,v])=>[s,[v.a,v.c]]));const cut=Object.keys(c.days).sort()[0]||'';c.bd=Object.fromEntries(Object.entries(c.bd||{}).filter(([,d])=>d>=cut));
+async function packKid(k,keepDays,logDays){const c=JSON.parse(JSON.stringify(k));delete c.missed;const trim=(o,n)=>Object.fromEntries(Object.keys(o||{}).sort().slice(-n).map(d=>[d,o[d]]));c.days=trim(c.days,keepDays);if(logDays)c.log=trim(c.log,logDays);else delete c.log;delete c.tried;delete c.reads;delete c.used;delete c.extra;if(c.sprint)c.sprint=Object.fromEntries(Object.entries(c.sprint).map(([o,v])=>[o,{best:v.best||0,n:v.n||0,facts:{}}]));c.skills=Object.fromEntries(Object.entries(c.skills||{}).map(([s,v])=>[s,[v.a,v.c]]));const cut=Object.keys(c.days).sort()[0]||'';c.bd=Object.fromEntries(Object.entries(c.bd||{}).filter(([,d])=>d>=cut));
  const enc=[...new TextEncoder().encode(JSON.stringify({hh:1,kid:c}))];
  if(typeof CompressionStream!=='undefined'){try{const z=new Uint8Array(await new Response(new Blob([new Uint8Array(enc)]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());return [72,72,90,...z]}catch(e){}}
  return [72,72,74,...enc]}
@@ -1116,15 +1155,145 @@ ${S.qr?`<div class="qrbox">${S.qr.svg}<p>${S.qr.svg&&qk?`${esc(qk.name)}'s honey
 ${S.scanMsg?`<p class="tip">${esc(S.scanMsg)}</p>`:''}<p class="note" style="text-align:left">The code goes from screen to camera. Nothing is sent over the internet.</p></div>`}
 function afterExtra(){if(S.scan)attachScan()}
 
+/* ---------- honey market stand ---------- */
+const MKI=[['🍯','honey jar','honey jars'],['🕯️','candle','candles'],['🍪','cookie','cookies'],['🌻','sunflower','sunflowers'],['🧁','cupcake','cupcakes'],['🍓','strawberry','strawberries'],['🥧','pie','pies'],['🍋','lemon','lemons']];
+const MKC=[['🐻','Bear'],['🐰','Rabbit'],['🦊','Fox'],['🐸','Frog'],['🐼','Panda'],['🐨','Koala'],['🦔','Hedgehog'],['🐷','Pig'],['🐮','Cow'],['🦉','Owl']];
+const usd=c=>`$${Math.floor(c/100)}.${String(c%100).padStart(2,'0')}`;
+function usdCh(c){const s=new Set([c]);for(const x of shuffle([25,-25,100,-100,50,-50,10,-10,5])){if(s.size>=4)break;if(c+x>0)s.add(c+x)}return shuffle([...s]).map(usd)}
+function mkStand(cu,items,pay){return `<div class="mkt"><div class="mkaw" aria-hidden="true"></div><div class="mkin"><span class="mkc" role="img" aria-label="${esc(cu[1])}">${cu[0]}</span><div class="mkit">${items.map(([it,n,p])=>`<span class="mki"><span class="mke" role="img" aria-label="${n} ${esc(n===1?it[1]:it[2])}">${Array(n).fill(it[0]).join('')}</span>${p?`<b class="mkp">${esc(p)}</b>`:''}</span>`).join('')}</div>${pay?`<span class="mkpay">Pays with <span class="bill">${esc(pay)}</span></span>`:''}</div></div>`}
+const two=()=>{const a=pick(MKI);let b;do{b=pick(MKI)}while(b===a);return [a,b]};
+G.market=function(t){const cu=pick(MKC),N=cu[1];
+ if(t===1){const it=pick(MKI),n=R(1,5);return {text:`How many does ${N} want?`,say:`${N} came to the honey stand. How many ${it[2]} does ${N} want?`,vis:mkStand(cu,[[it,n]]),ans:n,how:`Count them one by one: ${Array.from({length:n},(_,i)=>i+1).join(', ')}. That makes ${n}.`}}
+ if(t===2){const it=pick(MKI);const p=rnd()<.6?1:2;const n=p===1?R(2,8):R(2,5);return {text:`Each ${it[1]} costs $${p}. ${N} buys ${n}. How many dollars?`,say:`Each ${it[1]} costs ${p} ${p===1?'dollar':'dollars'}. ${N} buys ${n}. How many dollars is that?`,vis:mkStand(cu,[[it,n,`$${p} each`]]),ans:n*p,how:p===1?`${n} ${it[2]} at $1 each is $${n}.`:`Count by 2s: ${Array.from({length:n},(_,i)=>2*(i+1)).join(', ')}. That makes $${2*n}.`}}
+ if(t===3){if(rnd()<.35){const it=pick(MKI),p=R(1,9);return {text:`${N} buys ${an(it[1])} for $${p} and pays with $10. How much change?`,say:`${N} buys ${an(it[1])} for ${p} dollars and pays with a ten dollar bill. How many dollars of change?`,vis:mkStand(cu,[[it,1,`$${p}`]],'$10'),ans:10-p,how:`Count up from ${p} to 10. That is $${10-p} change.`}}
+  const [a,b]=two(),pa=R(1,6),pb=R(1,6);return {text:`${N} buys ${an(a[1])} and ${an(b[1])}. How many dollars in all?`,say:`${N} buys ${an(a[1])} for ${pa} dollars and ${an(b[1])} for ${pb} dollars. How many dollars in all?`,vis:mkStand(cu,[[a,1,`$${pa}`],[b,1,`$${pb}`]]),ans:pa+pb,how:`$${pa} + $${pb} = $${pa+pb}.`}}
+ if(t===4){if(rnd()<.4){const it=pick(MKI),p=R(11,19);return {text:`${N} buys ${an(it[1])} for $${p} and pays with $20. How much change?`,say:`${N} buys ${an(it[1])} for ${p} dollars and pays with a twenty dollar bill. How many dollars of change?`,vis:mkStand(cu,[[it,1,`$${p}`]],'$20'),ans:20-p,how:`Count up from ${p} to 20. That is $${20-p} change.`}}
+  const [a,b]=two();let pa,pb;do{pa=5*R(1,12);pb=5*R(1,12)}while(pa+pb>=100||pa===pb);return {text:`${N} buys ${an(a[1])} and ${an(b[1])}. How many cents in all?`,say:`${N} buys ${an(a[1])} for ${pa} cents and ${an(b[1])} for ${pb} cents. How many cents in all?`,vis:mkStand(cu,[[a,1,`${pa}¢`],[b,1,`${pb}¢`]]),ans:pa+pb,how:`${pa}¢ + ${pb}¢ = ${pa+pb}¢. Add the tens, then the ones.`}}
+ if(t===5){if(rnd()<.45){const it=pick(MKI),p=25*R(5,19);return {text:`${N} buys ${an(it[1])} for ${usd(p)} and pays with $5. How much change?`,say:`${N} buys ${an(it[1])} for ${usd(p)} and pays with a five dollar bill. How much change?`,vis:mkStand(cu,[[it,1,usd(p)]],'$5'),ans:usd(500-p),ch:usdCh(500-p),how:`$5.00 - ${usd(p)} = ${usd(500-p)}. Count up from ${usd(p)} to $5.00.`}}
+  const [a,b]=two();const pa=25*R(4,16),pb=25*R(4,16);return {text:`${N} buys ${an(a[1])} and ${an(b[1])}. What is the total?`,say:`${N} buys ${an(a[1])} for ${usd(pa)} and ${an(b[1])} for ${usd(pb)}. What is the total?`,vis:mkStand(cu,[[a,1,usd(pa)],[b,1,usd(pb)]]),ans:usd(pa+pb),ch:usdCh(pa+pb),how:`Add the dollars, then the cents: ${usd(pa)} + ${usd(pb)} = ${usd(pa+pb)}.`}}
+ const it=pick(MKI),n=R(2,4),p=25*R(5,18);
+ if(rnd()<.5){return {text:`${N} buys ${n} ${it[2]} at ${usd(p)} each. What is the total?`,say:`${N} buys ${n} ${it[2]}. Each one costs ${usd(p)}. What is the total?`,vis:mkStand(cu,[[it,n,`${usd(p)} each`]]),ans:usd(n*p),ch:usdCh(n*p),how:`${n} × ${usd(p)} = ${usd(n*p)}.`}}
+ const pay=n*p<=1000?1000:2000;return {text:`${N} buys ${n} ${it[2]} at ${usd(p)} each and pays with $${pay/100}. How much change?`,say:`${N} buys ${n} ${it[2]} at ${usd(p)} each and pays with ${pay/100} dollars. How much change?`,vis:mkStand(cu,[[it,n,`${usd(p)} each`]],`$${pay/100}`),ans:usd(pay-n*p),ch:usdCh(pay-n*p),how:`The total is ${n} × ${usd(p)} = ${usd(n*p)}. Then $${pay/100}.00 - ${usd(n*p)} = ${usd(pay-n*p)}.`}};
+
+/* ---------- facts sprint ---------- */
+const SPOPS=[['add10','Adding to 10',2,'#45b649'],['add20','Add and take away to 20',3,'#2f9be0'],['x2510','Times 2, 5 and 10',4,'#ff9a3c'],['x12','Times tables to 12',5,'#d4335e'],['div','Sharing (division)',5,'#7a5cff']];
+const SPM=Object.fromEntries(SPOPS.map(o=>[o[0],o]));
+const SPLEN=60000,SPCAP=30;let spTimer=null;
+const spOps=k=>SPOPS.filter(o=>k.tier>=o[2]);
+function spFact(op){let a,b;
+ if(op==='add10'){a=R(0,10);b=R(0,10-a);return {s:`${a} + ${b}`,ans:a+b}}
+ if(op==='add20'){if(rnd()<.5){a=R(2,12);b=R(1,Math.min(10,20-a));return {s:`${a} + ${b}`,ans:a+b}}a=R(5,20);b=R(1,Math.min(10,a));return {s:`${a} − ${b}`,ans:a-b}}
+ if(op==='x2510'){a=pick([2,5,10]);b=R(0,12);if(rnd()<.5)[a,b]=[b,a];return {s:`${a} × ${b}`,ans:a*b}}
+ if(op==='x12'){a=R(2,12);b=R(2,12);return {s:`${a} × ${b}`,ans:a*b}}
+ b=R(2,10);const q=R(1,10);return {s:`${b*q} ÷ ${b}`,ans:q}}
+function spRec(k,op){k.sprint=k.sprint||{};return k.sprint[op]=k.sprint[op]||{best:0,n:0,facts:{}}}
+function spStart(op){const kid=kidById(S.kid);if(!kid||!SPM[op])return;stopSprint();spRec(kid,op);S.sp={op,phase:'go',end:Date.now()+SPLEN,right:0,wrong:0,honey:0,list:[],entry:'',shown:false,q:null,got:[]};spNext();S.view='sprint';render();window.scrollTo(0,0);spTick()}
+function spNext(){const sp=S.sp;let q,g=0;do{q=spFact(sp.op)}while(sp.q&&q.s===sp.q.s&&g++<8);sp.q=q;sp.entry='';sp.shown=false;sp.qAt=Date.now()}
+function spTick(){clearTimeout(spTimer);const sp=S.sp;if(!sp||sp.phase!=='go'||S.view!=='sprint')return;const left=sp.end-Date.now();if(left<=0){spEnd();return}
+ const b=$('#spbar');if(b&&b.style)b.style.width=`${Math.max(0,left/SPLEN*100)}%`;const t=$('#sptime');if(t)t.textContent=String(Math.ceil(left/1000));spTimer=setTimeout(spTick,250)}
+function spKey(d){const sp=S.sp;if(!sp||sp.phase!=='go'||sp.shown)return;if(d==='del'){sp.entry=sp.entry.slice(0,-1);render();return}if(!/^[0-9]$/.test(d))return;sp.entry+=d;if(sp.entry.length>=String(sp.q.ans).length)spCheck();else render()}
+function spMark(ok){const sp=S.sp,kid=kidById(S.kid);const q=sp.q,ms=Date.now()-sp.qAt;const rec=spRec(kid,sp.op);const f=rec.facts[q.s]=rec.facts[q.s]||[0,0,0,q.ans];f[0]++;if(ok){f[1]++;f[2]+=ms}
+ sp.list.push({s:q.s,ans:q.ans,ok,ms});markPlay(kid,true);logDay(kid,today(),'_sprint',ok);return kid}
+function spCheck(){const sp=S.sp;const ok=Number(sp.entry)===sp.q.ans;const kid=spMark(ok);
+ if(ok){sp.right++;if(sp.honey<SPCAP){sp.honey++;kid.xp++}tone([[880,0,.06]]);save();spNext();render();return}
+ sp.wrong++;hmm();sp.shown=true;save();render();setTimeout(()=>{if(S.sp===sp&&sp.phase==='go'&&sp.shown){spNext();render()}},1100)}
+function spSkip(){const sp=S.sp;if(!sp||sp.phase!=='go'||sp.shown)return;sp.entry='';spMark(false);sp.wrong++;sp.shown=true;save();render();setTimeout(()=>{if(S.sp===sp&&sp.phase==='go'&&sp.shown){spNext();render()}},1100)}
+function spEnd(){const sp=S.sp,kid=kidById(S.kid);clearTimeout(spTimer);if(!sp||!kid)return;sp.phase='end';const rec=spRec(kid,sp.op);sp.prev=rec.best;sp.newBest=sp.right>rec.best;rec.best=Math.max(rec.best,sp.right);rec.n++;rec.last=today();
+ if(sp.right>=20)award(kid,'sprint',sp.got);BADGES.forEach(([id,,,f])=>{if(f&&f(kid))award(kid,id,sp.got)});save();render();if(sp.newBest&&sp.right>0)tone([[523,0,.15],[659,.15,.15],[784,.3,.15],[1047,.45,.35]])}
+function stopSprint(){clearTimeout(spTimer);const sp=S.sp;if(sp&&sp.phase==='go'){sp.phase='pick';save()}}
+function spSlow(k,op,n){const fs=Object.entries(((k.sprint||{})[op]||{}).facts||{}).filter(([,f])=>f[0]>=2);return fs.map(([s,f])=>[s,f,(f[0]-f[1])/f[0]*10000+(f[1]?f[2]/f[1]:8000)]).sort((a,b)=>b[2]-a[2]).slice(0,n).map(([s,f])=>`${s} = ${f[3]}`)}
+function sprintLine(k){return SPOPS.filter(([op])=>((k.sprint||{})[op]||{}).best>0).map(([op,n])=>`${n}: best ${k.sprint[op].best}`).join('; ')}
+function sprintStats(k){const ln=sprintLine(k);if(!ln)return '';const slow=SPOPS.flatMap(([op])=>spSlow(k,op,2)).slice(0,4);return `<p style="margin-top:10px;font-weight:700">Facts sprint: ${esc(ln)}.${slow.length?` Slowest facts: ${esc(slow.join(', '))}.`:''}</p>`}
+function vSprint(){const kid=kidById(S.kid),sp=S.sp;if(!kid||!sp){S.view='home';return vHome()}
+ if(sp.phase==='pick'){const ops=spOps(kid);return `${topbar(`<button class="link" data-act="tohome">Back</button>`)}<div class="wrap" style="padding-bottom:40px"><h1 style="margin-top:12px">Facts sprint</h1><p style="margin-top:8px;font-weight:700;max-width:640px">Answer as many as you can in one minute. Type the answer and it checks by itself. Every right answer is 1 honey, up to ${SPCAP} a sprint.</p>
+<div class="tiles" style="margin-top:14px">${ops.length?ops.map(([op,n,,c])=>{const r=(kid.sprint||{})[op];return `<button class="tile" data-act="spgo" data-v="${op}">${hexIcon(c,`<text x="24" y="31" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="17" fill="#fff">${op==='div'?'÷':op.startsWith('x')?'×':'+'}</text>`)}<span><b>${n}</b><span>${r&&r.best?`Your best: ${r.best}`:'No sprint yet'}</span></span></button>`}).join(''):'<p style="font-weight:700">Facts sprints open at a higher level.</p>'}</div></div>`}
+ if(sp.phase==='end'){const miss=sp.list.filter(x=>!x.ok),slow=sp.list.filter(x=>x.ok).sort((a,b)=>b.ms-a.ms);const seen=new Set();const prac=[...miss,...slow].filter(x=>!seen.has(x.s)&&seen.add(x.s)).slice(0,4);
+  return `${topbar()}<div class="play done"><div class="qcard"><h2>Time's up!</h2><p class="ft" style="font-size:40px;margin-top:8px">${sp.right} right</p>
+<p class="ft" style="font-size:22px">${sp.newBest&&sp.right>0?(sp.prev?`New best! Your old best was ${sp.prev}.`:'Your first best score!'):`Your best is ${kid.sprint[sp.op].best}.`} +${sp.honey} honey</p>
+${sp.got.length?`<p class="ft" style="font-size:22px;margin-top:6px">New badge: ${sp.got.map(id=>esc(BADGES.find(b=>b[0]===id)[1])).join(', ')}</p>`:''}
+${prac.length?`<p style="margin-top:12px;font-weight:800">Facts to practice: ${prac.map(x=>esc(`${x.s} = ${x.ans}`)).join(' · ')}</p>`:''}
+<div class="coach" style="justify-content:center">${crit(kid.critter,'',kid.wear)}<div class="bub ok" style="flex:0 1 auto">${sp.right>=20?'Speedy bee!':sp.right>=10?'Zoom zoom!':'Every sprint makes you faster.'}</div></div>
+<div class="row" style="justify-content:center"><button class="btn pri" data-act="spgo" data-v="${sp.op}">Go again</button><button class="btn" data-act="sprint">Pick another</button><button class="btn" data-act="tohome">Back to my garden</button></div></div></div>`}
+ const left=Math.max(0,sp.end-Date.now());
+ return `${topbar(`<button class="link" data-act="spquit">Stop</button>`)}<div class="play sprint"><div class="sptop"><span class="pill">${icon.honey}${sp.right} right</span><span class="sptime" id="sptime" aria-label="Seconds left">${Math.ceil(left/1000)}</span></div><div class="spbar"><i id="spbar" style="width:${left/SPLEN*100}%"></i></div>
+<div class="qcard"><p class="spq${sp.shown?' no':''}" aria-live="polite">${sp.shown?`${esc(sp.q.s)} = ${sp.q.ans}`:`${esc(sp.q.s)} = <span class="spe">${esc(sp.entry)||'?'}</span>`}</p>
+<div class="pad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-act="spkey" data-d="${d}">${d}</button>`).join('')}<button data-act="spkey" data-d="del" aria-label="Erase">⌫</button><button data-act="spkey" data-d="0">0</button><button class="go" data-act="spskip">Skip</button></div></div></div>`}
+function spKeyEv(e){if(!S.sp||S.sp.phase!=='go'||(e.target&&e.target.tagName==='INPUT'))return;if(/^[0-9]$/.test(e.key))spKey(e.key);else if(e.key==='Backspace')spKey('del')}
+
+/* ---------- record my reading ---------- */
+const recOk=()=>{try{return typeof MediaRecorder!=='undefined'&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)&&typeof indexedDB!=='undefined'}catch(e){return false}};
+let recDbP=null,recCur=null,recTimer=null,recAudio=null;
+function recDb(){if(!recDbP)recDbP=new Promise((res,rej)=>{const q=indexedDB.open('honeyhill-rec',1);q.onupgradeneeded=()=>q.result.createObjectStore('rec',{keyPath:'id'});q.onsuccess=()=>res(q.result);q.onerror=()=>{recDbP=null;rej(q.error)}});return recDbP}
+function recTx(mode,fn){return recDb().then(db=>new Promise((res,rej)=>{const tx=db.transaction('rec',mode);const rq=fn(tx.objectStore('rec'));tx.oncomplete=()=>res(rq?rq.result:undefined);tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)}))}
+const recPut=o=>recTx('readwrite',s=>s.put(o)),recGet=id=>recTx('readonly',s=>s.get(id)),recAll=()=>recTx('readonly',s=>s.getAll()),recDel=id=>recTx('readwrite',s=>s.delete(id)),recClear=()=>recTx('readwrite',s=>s.clear());
+function recDelKid(kid){if(typeof indexedDB==='undefined')return;recAll().then(l=>Promise.all(l.filter(o=>o.kid===kid).map(o=>recDel(o.id)))).catch(()=>{})}
+const recId=(kid,story,pg)=>`${kid}:${story}:${pg}`;
+function recLoad(){S.recHas=new Set();if(!recOk())return;const kid=S.kid,st=S.st&&S.st.id;recAll().then(l=>{if(S.kid!==kid||!S.st||S.st.id!==st)return;S.recHas=new Set(l.filter(o=>o.kid===kid&&o.story===st).map(o=>o.pg));if(S.view==='story')render()}).catch(()=>{})}
+function recUI(kid,s,st){if(!recOk())return `<p class="recmsg muted">Recording yourself reading works in Safari or Chrome on an iPad, iPhone or computer.</p>`;const R0=S.rec||{};const has=S.recHas&&S.recHas.has(st.pg);
+ return `<div class="recrow">${R0.st==='rec'?`<button class="btn rec on" data-act="recstop">Stop recording</button><span class="recdot">Recording</span>`:`<button class="btn rec" data-act="recgo" ${R0.st==='busy'?'disabled':''}>${has?'Record again':'Record me reading'}</button>${has?`<button class="btn" data-act="recplay">Play mine</button>`:''}`}</div>${R0.msg?`<p class="recmsg">${esc(R0.msg)}</p>`:''}`}
+function stopAudio(){if(recAudio){try{recAudio.pause()}catch(e){}recAudio=null}}
+function recStart(){const st=S.st,kid=S.kid;if(!st||!kid||!recOk()||recCur)return;stopRead();stopAudio();const meta={kid,story:st.id,pg:st.pg};S.rec={st:'busy'};render();
+ navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{if(!S.rec||S.rec.st!=='busy'||!S.st||S.st.id!==meta.story||S.st.pg!==meta.pg){stream.getTracks().forEach(t=>t.stop());return}
+  const mime=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'].find(m=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||'';
+  let mr;try{mr=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());S.rec={st:'idle',msg:'Recording did not start in this browser.'};render();return}
+  const chunks=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());clearTimeout(recTimer);recCur=null;const here=()=>S.view==='story'&&S.st&&S.st.id===meta.story&&S.st.pg===meta.pg;
+   const blob=new Blob(chunks,{type:mr.mimeType||mime||'audio/mp4'});if(!blob.size){if(here()){S.rec={st:'idle',msg:'Nothing was recorded. Try again.'};render()}return}
+   recPut({id:recId(meta.kid,meta.story,meta.pg),...meta,date:today(),blob,mime:blob.type}).then(()=>{if(here()){S.recHas=S.recHas||new Set();S.recHas.add(meta.pg);S.rec={st:'idle',msg:'Saved! Tap Play mine to hear yourself.'};render()}})
+    .catch(()=>{if(here()){S.rec={st:'idle',msg:'The recording could not be saved on this device.'};render()}})};
+  recCur={mr,stream};mr.start();S.rec={st:'rec'};render();recTimer=setTimeout(recStop,60000)})
+ .catch(()=>{S.rec={st:'idle',msg:'The microphone did not open. Allow the microphone for Honey Hill, then try again.'};render()})}
+function recStop(){clearTimeout(recTimer);if(recCur){try{recCur.mr.state!=='inactive'?recCur.mr.stop():recCur.stream.getTracks().forEach(t=>t.stop())}catch(e){}}else if(S.rec&&S.rec.st==='busy')S.rec=null}
+function recPlay(id){stopRead();stopAudio();recGet(id).then(o=>{if(!o||!o.blob)return;const url=URL.createObjectURL(o.blob);const au=new Audio(url);recAudio=au;au.onended=()=>{URL.revokeObjectURL(url);if(recAudio===au)recAudio=null};const p=au.play();if(p&&p.catch)p.catch(()=>{S.rec={st:'idle',msg:"It didn't play. Check the volume and try again."};render()})}).catch(()=>{})}
+function recListLoad(){recAll().then(l=>{S.recList=l.map(o=>({id:o.id,kid:o.kid,story:o.story,pg:o.pg,date:o.date})).sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id));render()}).catch(()=>{S.recList=[];render()})}
+function recPanel(){if(!recOk()&&!S.recList)return '';const L=S.recList;return `<div class="panel" id="recpanel"><h2>Reading recordings</h2><p style="margin-top:6px">When a child taps Record me reading on a story page, the recording is kept in this browser only. It is not in backups or QR codes, and it is never sent anywhere. Each page keeps the newest recording.</p>
+<div class="row">${L?'':'<button class="btn" data-act="reclist">Show recordings</button>'}${L&&L.length?'<button class="btn" data-act="ask" data-what="recall">Delete all recordings</button>':''}</div>
+${L?(L.length?`<div class="reclist">${L.map(o=>`<div class="recr"><span><b>${esc((kidById(o.kid)||{name:'Removed player'}).name)}</b> · ${esc((STM[o.story]||{t:'Story'}).t)}, page ${o.pg+1}<small>${esc(o.date)}</small></span><button class="btn sm" data-act="recpp" data-v="${esc(o.id)}">Play</button><button class="btn sm" data-act="recdel" data-v="${esc(o.id)}">Delete</button></div>`).join('')}</div>`:'<p style="margin-top:8px;font-weight:700;color:var(--mute)">No recordings yet.</p>'):''}</div>`}
+
+/* ---------- daily play timer ---------- */
+const LIMITS=[0,10,15,20,30,45,60];
+let tickAt=Date.now(),tickOn=false;
+const usedMs=k=>(k.used||{})[today()]||0;
+const allowMs=k=>((k.limit||0)+((k.extra||{})[today()]||0))*60000;
+const overLimit=k=>!!k&&(k.limit||0)>0&&usedMs(k)>=allowMs(k);
+function playKids(){const v=S.view;if(v==='race'&&S.race)return S.race.p.map(P=>P.id);if(!S.kid||!['home','play','done','shop','stories','story','sprint'].includes(v))return [];const ids=[S.kid];if(v==='play'&&S.run&&S.run.helper)ids.push(S.run.helper);return ids}
+function toast(t){try{const d=document.createElement('div');d.className='toast';d.setAttribute&&d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}catch(e){}}
+function playTick(){const now=Date.now();const dt=Math.min(20000,Math.max(0,now-tickAt));tickAt=now;
+ try{if(document.visibilityState&&document.visibilityState!=='visible')return}catch(e){}
+ if(!D)return;const day=today();let ch=false;S.warned=S.warned||{};
+ for(const id of playKids()){const k=kidById(id);if(!k)continue;k.used=k.used||{};k.used[day]=(k.used[day]||0)+dt;const ks=Object.keys(k.used).sort();while(ks.length>14)delete k.used[ks.shift()];ch=true;
+  if(k.limit>0){const left=allowMs(k)-k.used[day];if(left>0&&left<=120000&&!S.warned[k.id+day]){S.warned[k.id+day]=1;toast(`${k.name}, 2 minutes of play time left today`)}}}
+ if(ch)save();
+ if(['home','done','shop','stories'].includes(S.view)){const k=kidById(S.kid);if(overLimit(k))goBed(k)}}
+function startTick(){tickAt=Date.now();if(!tickOn&&typeof setInterval==='function'){tickOn=true;setInterval(playTick,15000)}}
+function goBed(k){stopRead();recStop();stopSprint();stopAudio();S.bed=k.id;S.view='bedtime';S.run=null;S.race=null;render();window.scrollTo(0,0)}
+function vBedtime(){const k=kidById(S.bed);if(!k){S.view='pick';return vPick()}
+ return `${topbar(`<button class="link" data-act="home">Switch player</button>`)}<div class="play done"><div class="qcard bed"><div class="bedc">${crit(k.critter,'zz',k.wear)}<span class="zzz" aria-hidden="true">💤</span></div><h2>Time to rest, ${esc(k.name)}</h2>
+<p class="ft" style="font-size:22px;margin-top:8px">That's all the play time for today. Your garden will be waiting tomorrow!</p><p style="margin-top:10px;color:var(--mute);font-weight:700">Grown-ups can add more time in the grown-up area.</p>
+<div class="row" style="justify-content:center"><button class="btn pri" data-act="home">Switch player</button><button class="btn" data-act="parent">Grown-ups</button></div></div></div>`}
+function timerRow(k){const x=(k.extra||{})[today()]||0,m=Math.floor(usedMs(k)/60000);return `<div class="ptime"><h3>Daily play time</h3><div class="seg" role="group" aria-label="Daily play time for ${esc(k.name)}">${LIMITS.map(v=>`<button data-act="limit" data-id="${k.id}" data-v="${v}" aria-pressed="${(k.limit||0)===v}">${v?v+' min':'No limit'}</button>`).join('')}</div>
+<p>${k.limit?`Played ${m} of ${k.limit+x} minutes today${x?` (with ${x} extra)`:''}. When time is up, the garden says goodnight after the round in play.`:`Played ${m} ${m===1?'minute':'minutes'} today.`}${k.limit?` <button class="btn sm" data-act="extra" data-id="${k.id}">Add 10 minutes today</button>`:''}</p></div>`}
+
+/* ---------- big kid helps little kid ---------- */
+function helperOf(a,b){const A=kidById(a),B=kidById(b);if(!A||!B)return null;const ga=Number(A.age)||0,gb=Number(B.age)||0;return gb>ga||(gb===ga&&B.tier>A.tier)?[B,A]:[A,B]}
+function helpText(){const p=S.rsel.length===2&&helperOf(S.rsel[0],S.rsel[1]);return p?`${esc(p[0].name)} reads each question out loud to ${esc(p[1].name)} and can tap Hint once a question to take away a wrong answer. ${esc(p[1].name)} picks the answer. Both earn honey. Choose the questions under ${esc(p[1].name)}'s name.`:'Pick two players. The older one reads each question to the younger one and can tap Hint to take away a wrong answer. The younger one picks the answer, and both earn honey.'}
+function rTag(id,n){if(S.rhelp&&S.rsel.length===2){const p=helperOf(S.rsel[0],S.rsel[1]);if(p)return p[0].id===id?'Reader':'Answers'}return `Player ${n+1}`}
+function startHelp(hid,lid){const H=kidById(hid),L=kidById(lid);if(!H||!L)return;const m=S.rmode[L.id]||'level';const qs=[];let last='';for(let i=0;i<8;i++){let q,g=0;do{q=raceQ(L,m)}while(q.text===last&&g++<5);last=q.text;qs.push(q)}
+ S.kid=L.id;S.run={mode:'help',title:'Helper round',qs,i:0,tries:0,first:0,second:0,honey:0,mult:1,inRow:0,best:0,marks:[],entry:'',state:'ask',got:[],helper:H.id,hhoney:0,hgot:[],hid:null};S.view='play';render();window.scrollTo(0,0)}
+function helpBar(r){const H=kidById(r.helper),L=kidById(S.kid),q=r.qs[r.i];if(!H||!L)return '';const left=q.ch?q.ch.length-(r.picked||[]).length:0;const can=!r.hid&&(r.state==='ask'||r.state==='retry')&&left>2;
+ return `<div class="helpbar">${crit(H.critter,'',H.wear)}<p><b>${esc(H.name)}</b>, read this to <b>${esc(L.name)}</b>.</p>${q.ch?`<button class="btn sm" data-act="hint" ${can?'':'disabled'}>Hint</button>`:''}</div>`}
+function hintOne(){const r=S.run;if(!r||!r.helper||r.hid)return;const q=r.qs[r.i];if(!q.ch||(r.state!=='ask'&&r.state!=='retry'))return;const wrong=q.ch.map(String).filter(c=>c!==String(q.ans)&&!(r.picked||[]).includes(c));if(q.ch.length-(r.picked||[]).length<=2||!wrong.length)return;r.hid=pick(wrong);render()}
+function helpDone(r){const H=kidById(r.helper);if(!H)return '';return `<p class="ft" style="font-size:22px;margin-top:6px">${esc(H.name)} +${r.hhoney||0} honey for helping${(r.hgot||[]).includes('helper')?' and the Helping bee badge':''}!</p>`}
+
 /* ---------- data ---------- */
 const KEY='honeyhill.v1';
 let D=null,ttsApi=null,dl=null;
 const canPrint=(()=>{try{return window.top===window&&typeof window.print==='function'}catch(e){return false}})();
 const blank=()=>({v:1,kids:[],sound:true});
 function load(fb){let d=null;try{const s=localStorage.getItem(KEY);if(s){const x=JSON.parse(s);if(x&&Array.isArray(x.kids))d=x}}catch(e){}if(!d)d=fb&&Array.isArray(fb.kids)?fb:blank();return mig(d)}
-function mig(d){(d.kids||[]).forEach(k=>{k.stickers=Array.isArray(k.stickers)?k.stickers:[];k.tried=k.tried||[];k.badges=k.badges||[];k.owned=Array.isArray(k.owned)?k.owned:[];k.wear=k.wear&&typeof k.wear==='object'?k.wear:{};k.spent=Number(k.spent)||0;k.log=k.log||{};k.bd=k.bd||{};k.reads=k.reads||{};k.readN=k.readN||0});return d}
+function mig(d){(d.kids||[]).forEach(k=>{k.stickers=Array.isArray(k.stickers)?k.stickers:[];k.tried=k.tried||[];k.badges=k.badges||[];k.owned=Array.isArray(k.owned)?k.owned:[];k.wear=k.wear&&typeof k.wear==='object'?k.wear:{};k.spent=Number(k.spent)||0;k.log=k.log||{};k.bd=k.bd||{};k.reads=k.reads||{};k.readN=k.readN||0;k.sprint=k.sprint&&typeof k.sprint==='object'?k.sprint:{};k.limit=Number(k.limit)||0;k.used=k.used||{};k.extra=k.extra||{}});return d}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
-function newKid(o){const age=Number(o.age)||5;return {id:uid(),name:o.name||'Player',age,critter:o.critter||'bee',tier:o.tier||tierForAge(age),style:'auto',read:false,xp:0,stars:0,badges:[],skills:{},missed:[],days:{},streak:0,lastDay:'',quest:'',tl:{a:0,c:0},solved:0,tried:[],stickers:[],owned:[],wear:{},spent:0,log:{},bd:{},reads:{},readN:0,created:today()}}
+function newKid(o){const age=Number(o.age)||5;return {id:uid(),name:o.name||'Player',age,critter:o.critter||'bee',tier:o.tier||tierForAge(age),style:'auto',read:false,xp:0,stars:0,badges:[],skills:{},missed:[],days:{},streak:0,lastDay:'',quest:'',tl:{a:0,c:0},solved:0,tried:[],stickers:[],owned:[],wear:{},spent:0,log:{},bd:{},reads:{},readN:0,sprint:{},limit:0,used:{},extra:{},created:today()}}
 const kidById=id=>D.kids.find(k=>k.id===id);
 const level=k=>Math.floor(k.xp/100)+1;
 const open=(kid,s)=>kid.tier>=s.lo||(s.lo===kid.tier+1&&kid.stars>=UNLOCK_STARS);
@@ -1152,7 +1321,10 @@ const BADGES=[
 ['race','Race winner','Win a bee race',null],
 ['team','Team bees','Fill a honey jar together',null],
 ['dress','Dressed up','Buy something in the dress-up shop',null],
-['reader','Story bee','Finish 3 read-along stories',k=>(k.readN||0)>=3]
+['reader','Story bee','Finish 3 read-along stories',k=>(k.readN||0)>=3],
+['shopkeeper','Shopkeeper','Serve 20 market customers',k=>((k.skills.market||{}).c||0)>=20],
+['sprint','Speedy bee','Get 20 right in one facts sprint',null],
+['helper','Helping bee','Help a younger player through a round',null]
 ];
 function award(kid,id,got){if(!kid.badges.includes(id)){kid.badges.push(id);got.push(id);(kid.bd=kid.bd||{})[id]=today()}}
 
@@ -1209,9 +1381,11 @@ if(kid.tier<6)t.push(['stretch','Stretch','Try a harder round for double honey',
 if(D.kids.length>=2)t.push(['race','Race or team up','Race a brother or sister, or fill a honey jar together','']);
 t.push(['read','Story time','Read along with a story','']);
 t.push(['shop','Dress-up shop',`Spend honey on hats, glasses and capes. You have ${honeyLeft(kid)}.`,'']);
+t.push(['market','Market stand','Run the honey stand: add up orders and make change','']);
+if(kid.tier>=2){const sb=Math.max(0,...Object.values(kid.sprint||{}).map(x=>x.best||0));t.push(['sprint','Facts sprint',sb?`One minute of quick facts. Your best is ${sb}.`:'One minute of quick facts. How many can you get?',''])}
 t.push(['patches','Practice','Pick any patch below','']);
-const ic={adv:crit(kid.critter,'',kid.wear),bugs:item(ITEMS[4]),daily:hexIcon('#ffd23f',`<path d="M24 14l3 7 7 .6-5.4 4.6 1.7 7-6.3-3.7-6.3 3.7 1.7-7L14 21.6l7-.6z" fill="#fff"/>`),review:hexIcon('#7fcbff','<path d="M16 26a8 8 0 1 0 3-6.2M16 14v6h6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>'),stretch:hexIcon('#ff7aa2','<path d="M14 34l10-16 10 16M18 26h12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>'),patches:hexIcon('#45b649',flower(24,24,.75,'#fff')),race:hexIcon('#2f9be0',miniBee(24,27,1,-15)),read:hexIcon('#d4335e','<path d="M24 17q-5-4-11-3v18q6-1 11 3q5-4 11-3V14q-6-1-11 3zM24 17v18" stroke="#fff" stroke-width="2.6" fill="none" stroke-linejoin="round"/>'),shop:hexIcon('#7a5cff','<path d="M15 32L24 13l9 19z" fill="#fff"/><path d="M11 33h26" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="12" r="3" fill="#ffd23f"/>')};
-return t.map(([a,b,s,c])=>`<button class="tile ${c}" data-act="${a==='patches'?'scrollp':a==='race'?'race':a==='read'?'stories':a==='shop'?'shop':'start'}" data-mode="${a}">${ic[a]}<span><b>${b}</b><span>${s}</span></span></button>`).join('')}
+const ic={adv:crit(kid.critter,'',kid.wear),bugs:item(ITEMS[4]),daily:hexIcon('#ffd23f',`<path d="M24 14l3 7 7 .6-5.4 4.6 1.7 7-6.3-3.7-6.3 3.7 1.7-7L14 21.6l7-.6z" fill="#fff"/>`),review:hexIcon('#7fcbff','<path d="M16 26a8 8 0 1 0 3-6.2M16 14v6h6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>'),stretch:hexIcon('#ff7aa2','<path d="M14 34l10-16 10 16M18 26h12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>'),patches:hexIcon('#45b649',flower(24,24,.75,'#fff')),race:hexIcon('#2f9be0',miniBee(24,27,1,-15)),read:hexIcon('#d4335e','<path d="M24 17q-5-4-11-3v18q6-1 11 3q5-4 11-3V14q-6-1-11 3zM24 17v18" stroke="#fff" stroke-width="2.6" fill="none" stroke-linejoin="round"/>'),market:hexIcon('#e0a100','<path d="M14 20h20l-2 13H16z" fill="#fff"/><path d="M12 20l4-6h16l4 6" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/>'),sprint:hexIcon('#2f9be0','<circle cx="24" cy="27" r="9" stroke="#fff" stroke-width="3" fill="none"/><path d="M24 27v-5M21 14h6M24 14v4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'),shop:hexIcon('#7a5cff','<path d="M15 32L24 13l9 19z" fill="#fff"/><path d="M11 33h26" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="12" r="3" fill="#ffd23f"/>')};
+return t.map(([a,b,s,c])=>`<button class="tile ${c}" data-act="${a==='patches'?'scrollp':a==='race'?'race':a==='read'?'stories':a==='shop'?'shop':a==='sprint'?'sprint':'start'}" data-mode="${a==='market'?'skill':a}"${a==='market'?' data-k="market"':''}>${ic[a]}<span><b>${b}</b><span>${s}</span></span></button>`).join('')}
 function vHome(){const kid=kidById(S.kid);if(!kid){S.view='pick';return vPick()}
 const td=kid.days[today()]||0;
 const worlds=sub=>SK.filter(s=>s.sub===sub).map(s=>{const o=open(kid,s);const st=kid.skills[s.k];const pct=st&&st.a?Math.round(st.c/st.a*100):0;
@@ -1242,15 +1416,15 @@ function vPlay(){const kid=kidById(S.kid),r=S.run,q=r.qs[r.i];
 const marks=r.qs.map((_,i)=>`<i class="${i<r.i?(r.marks[i]===1?'ok':'so'):i===r.i?'now':''}"></i>`).join('');
 let ans='';
 if(q.trace)ans=traceUI(q,r);else if(q.tiles)ans=tilesUI(q,r);else if(q.pad){ans=`<div class="entry ${r.state==='right'?'ok':''}" aria-live="polite">${esc(r.entry)||'&nbsp;'}</div>${r.state==='ask'||r.state==='retry'?`<div class="pad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-act="key" data-d="${d}">${d}</button>`).join('')}<button data-act="key" data-d="del" aria-label="Erase">⌫</button><button data-act="key" data-d="0">0</button><button class="go" data-act="check">Check</button></div>`:''}`}
-else ans=`<div class="answers" style="grid-template-columns:repeat(${q.ch.length<=2?2:'auto-fit'},minmax(min(100%,130px),1fr))">${q.ch.map(c=>{const cls=(r.picked||[]).includes(String(c))?(String(c)===String(q.ans)?'ok':'no'):(r.state==='reveal'&&String(c)===String(q.ans)?'show':'');return `<button class="ans ${cls}" data-act="pick" data-v="${esc(c)}" ${r.state==='right'||r.state==='reveal'?'disabled':''} aria-label="${esc(c)}">${q.chHtml?q.chHtml[c]:esc(c)}</button>`}).join('')}</div>`;
+else ans=`<div class="answers" style="grid-template-columns:repeat(${q.ch.length<=2?2:'auto-fit'},minmax(min(100%,130px),1fr))">${q.ch.map(c=>{const cls=(r.picked||[]).includes(String(c))?(String(c)===String(q.ans)?'ok':'no'):(r.state==='reveal'&&String(c)===String(q.ans)?'show':'');return `<button class="ans ${cls}${r.hid===String(c)?' gone':''}" data-act="pick" data-v="${esc(c)}" ${r.state==='right'||r.state==='reveal'||r.hid===String(c)?'disabled':''} aria-label="${esc(c)}">${q.chHtml?q.chHtml[c]:esc(c)}</button>`}).join('')}</div>`;
 const bub=r.state==='right'?`<div class="bub ok">${esc(r.cheer)}</div>`:r.state==='retry'?`<div class="bub no">${q.trace?'Almost! Try to stay on the dotted lines.':'Not quite. Have another go!'}</div>`:r.state==='reveal'?`<div class="bub no">${q.trace?'Good try! Tracing gets easier with practice.':`Good try! The answer is ${esc(q.ans)}${/[.!?]$/.test(String(q.ans))?'':'.'}`}<div class="how">${esc(q.how)}</div></div>`:`<div class="bub">${q.rev?'You can do this one now!':r.mult>1?'Stretch question: double honey!':`Question ${r.i+1} of ${r.qs.length}`}</div>`;
 return `${topbar(`<button class="link" data-act="quit">Stop</button>`)}<div class="play"><div class="prog">${marks}<span class="sp"></span><span class="pill">${icon.honey}${r.honey}</span></div>
-<div class="qcard ${r.state==='retry'?'shake':''}"><div class="qtext"><span>${esc(q.text)}</span><button class="say" data-act="say" aria-label="Read the question out loud">${icon.speak}</button></div>${q.vis?`<div class="vis">${q.vis}</div>`:''}${ans}</div>
+${r.helper?helpBar(r):''}<div class="qcard ${r.state==='retry'?'shake':''}"><div class="qtext"><span>${esc(q.text)}</span><button class="say" data-act="say" aria-label="Read the question out loud">${icon.speak}</button></div>${q.vis?`<div class="vis">${q.vis}</div>`:''}${ans}</div>
 <div class="coach">${crit(kid.critter,'',kid.wear)}${bub}</div>${r.state==='reveal'||(r.state==='right'&&q.pad)?`<div class="row" style="justify-content:center"><button class="btn pri" data-act="next">${r.i+1<r.qs.length?'Next':'Finish'}</button></div>`:''}</div>`}
 
 function vDone(){const kid=kidById(S.kid),r=S.run;const stars=r.starsEarned;
 return `${topbar()}<div class="play done"><div class="qcard"><h2>${esc(r.title)} done!</h2><div class="starrow">${[1,2,3].map(i=>bigStar(i<=stars)).join('')}</div>
-<p class="ft" style="font-size:26px">${r.first} of ${r.qs.length} right first try · +${r.honey} honey${r.bonus?` (with ${r.bonus} bonus)`:''}</p>
+<p class="ft" style="font-size:26px">${r.first} of ${r.qs.length} right first try · +${r.honey} honey${r.bonus?` (with ${r.bonus} bonus)`:''}</p>${r.helper?helpDone(r):''}
 ${r.got.length?`<div class="combs" style="padding:0;justify-content:center;margin-top:18px">${r.got.map(id=>{const b=BADGES.find(x=>x[0]===id);return `<div class="comb">${hexIcon('#ffc52e','<path d="M16 26l6 6 11-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>')}<span>New badge!<br>${b[1]}</span></div>`}).join('')}</div>`:''}
 <div class="coach" style="justify-content:center">${crit(kid.critter,'',kid.wear)}<div class="bub ok" style="flex:0 1 auto">${stars===3?'Amazing! Your garden grew!':stars===2?'Great work! Your garden grew!':'You finished! Every round grows your garden.'}</div></div>
 ${stickPicker(kid)}<div class="row" style="justify-content:center"><button class="btn pri" data-act="again">Play again</button><button class="btn" data-act="tohome">Back to my garden</button></div></div></div>`}
@@ -1266,8 +1440,8 @@ return `<div class="panel"><div class="pk">${crit(k.critter,'',k.wear)}<div><div
 ${ready?`<div class="tip">${esc(k.name)} is getting ${Math.round(tl.c/tl.a*100)}% right at ${TIERS[k.tier].n}. Ready for ${TIERS[k.tier+1].n}?<button class="btn sm pri" data-act="tierup" data-id="${k.id}">Move up a level</button></div>`:''}
 ${hard?`<div class="tip" style="background:var(--berry2)">${esc(k.name)} is finding ${TIERS[k.tier].n} hard (${Math.round(tl.c/tl.a*100)}% right).<button class="btn sm" data-act="tierdown" data-id="${k.id}">Move down a level</button></div>`:''}
 <h3 style="margin-top:18px">By patch</h3>${sk.length?SUBJ.map(u=>{const r=sk.filter(s=>s.sub===u.k);return r.length?`<h4 class="skh">${u.n}</h4>`+r.map(s=>{const v=k.skills[s.k],p=Math.round(v.c/v.a*100);return `<div class="skr"><span>${s.n}</span><span class="bar"><i class="${p<60?'lo':''}" style="width:${p}%"></i></span><small>${p}% of ${v.a}</small></div>`}).join(''):''}).join(''):'<p style="color:var(--mute);font-weight:700;margin-top:6px">No answers yet.</p>'}
-${k.missed.length?`<p style="margin-top:10px;font-weight:700">Tricky right now: ${esc([...new Set(k.missed.map(q=>q.text))].slice(0,4).join(' · '))}</p>`:''}
-<div class="row"><button class="btn sm" data-act="edit" data-id="${k.id}">Edit ${esc(k.name)}</button><button class="btn sm" data-act="wcard" data-id="${k.id}">Weekly card</button><button class="btn sm" data-act="wsfor" data-id="${k.id}">Worksheet</button><button class="btn sm" data-act="ask" data-what="reset" data-id="${k.id}">Reset progress</button><button class="btn sm" data-act="ask" data-what="del" data-id="${k.id}">Remove</button></div></div></div></div>`}
+${k.missed.length?`<p style="margin-top:10px;font-weight:700">Tricky right now: ${esc([...new Set(k.missed.map(q=>q.text))].slice(0,4).join(' · '))}</p>`:''}${sprintStats(k)}
+${timerRow(k)}<div class="row"><button class="btn sm" data-act="edit" data-id="${k.id}">Edit ${esc(k.name)}</button><button class="btn sm" data-act="wcard" data-id="${k.id}">Weekly card</button><button class="btn sm" data-act="wsfor" data-id="${k.id}">Worksheet</button><button class="btn sm" data-act="ask" data-what="reset" data-id="${k.id}">Reset progress</button><button class="btn sm" data-act="ask" data-what="del" data-id="${k.id}">Remove</button></div></div></div></div>`}
 function vEdit(){const e=S.edit;const k=e.id?kidById(e.id):null;const v=k||{name:'',age:5,critter:Object.keys(CRIT)[D.kids.length%6],tier:3,style:'auto',read:false};
 return `<div class="panel"><h2>${k?`Edit ${esc(k.name)}`:'Add a child'}</h2><form id="kf"><div class="form">
 <label class="f">Name<input type="text" id="kn" maxlength="20" value="${esc(v.name)}" required autocomplete="off"></label>
@@ -1297,6 +1471,7 @@ ${cardPanel()}
 ${wsPanel()}
 ${homePanel()}
 ${qrPanel()}
+${recPanel()}
 <div class="panel"><h2>Backup</h2><p style="margin-top:6px">Copy everyone's progress, then paste it into Honey Hill on another device to restore it.</p><div class="row"><button class="btn" data-act="copyb">Copy backup</button></div>
 <label class="f" style="margin-top:14px">Paste a backup here to restore it<textarea id="rb" aria-label="Paste backup">${esc(S.restore)}</textarea></label><div class="row"><button class="btn" data-act="ask" data-what="restore">Restore from backup</button></div>${S.msg?`<p style="margin-top:10px;font-weight:800">${esc(S.msg)}</p>`:''}</div></div>`}
 const SITE='https://honeyhill.seangoodwin.blog/';
@@ -1319,12 +1494,12 @@ ${pts.slice(1).map(([x,y],i)=>`<circle cx="${x}" cy="${y+6}" r="6" fill="${i<ste
 <g transform="translate(278 2)"><path d="M-14 22 Q-16 0 0 -8 Q16 0 14 22z" fill="#f2a81d"/><path d="M-11 4 Q0 8 11 4 M-13 12 Q0 16 13 12" stroke="#a86808" stroke-width="2" fill="none"/><path d="M-4 22 v-4 a4 4 0 0 1 8 0 v4z" fill="#3a2205"/></g>
 <g transform="translate(${cx-20} ${cy-36}) scale(.4)">${CRIT[kid.critter]||CRIT.bee}</g></svg>`}
 function vRaceSetup(){const ks=D.kids;const sel=S.rsel;
-return `${topbar(`<button class="link" data-act="home">Back</button>`)}<div class="wrap" style="padding-bottom:40px"><h1 style="margin-top:12px">${S.rteam?'Team up':'Bee race'}</h1>
-<div class="seg big" role="group" aria-label="Race or team up"><button data-act="rteam" data-v="0" aria-pressed="${!S.rteam}">Race to the hive</button><button data-act="rteam" data-v="1" aria-pressed="${!!S.rteam}">Team up</button></div>
-<p style="margin-top:10px;font-weight:700;max-width:640px">Pick two players and what each one wants to answer: a mix, math, reading, science, Our World or picture counting. Questions match each player's level. ${S.rteam?`Every right answer from either player adds honey to one shared jar. Fill it with ${JAR} right answers together and you both win.`:`Every right answer moves their critter one step, and the first to climb ${GOAL} steps to the hive wins.`} Wrong answers just get another try.</p>
-<div class="pickrow">${ks.map(k=>{const n=sel.indexOf(k.id);const m=S.rmode[k.id]||'level';return `<div><button class="kid" style="width:100%" data-act="rsel" data-id="${k.id}" aria-pressed="${n>=0}">${crit(k.critter,'',k.wear)}<span><b>${esc(k.name)}</b><small>${TIERS[k.tier].n}</small></span>${n>=0?`<span class="tag">Player ${n+1}</span>`:''}</button>
+return `${topbar(`<button class="link" data-act="home">Back</button>`)}<div class="wrap" style="padding-bottom:40px"><h1 style="margin-top:12px">${S.rhelp?'Big kid helps little kid':S.rteam?'Team up':'Bee race'}</h1>
+<div class="seg big" role="group" aria-label="Race or team up"><button data-act="rteam" data-v="0" aria-pressed="${!S.rteam&&!S.rhelp}">Race to the hive</button><button data-act="rteam" data-v="1" aria-pressed="${!!S.rteam}">Team up</button><button data-act="rteam" data-v="2" aria-pressed="${!!S.rhelp}">Big kid helps</button></div>
+${S.rhelp?`<p style="margin-top:10px;font-weight:700;max-width:640px">${helpText()}</p>`:`<p style="margin-top:10px;font-weight:700;max-width:640px">Pick two players and what each one wants to answer: a mix, math, reading, science, Our World or picture counting. Questions match each player's level. ${S.rteam?`Every right answer from either player adds honey to one shared jar. Fill it with ${JAR} right answers together and you both win.`:`Every right answer moves their critter one step, and the first to climb ${GOAL} steps to the hive wins.`} Wrong answers just get another try.</p>`}
+<div class="pickrow">${ks.map(k=>{const n=sel.indexOf(k.id);const m=S.rmode[k.id]||'level';return `<div><button class="kid" style="width:100%" data-act="rsel" data-id="${k.id}" aria-pressed="${n>=0}">${crit(k.critter,'',k.wear)}<span><b>${esc(k.name)}</b><small>${TIERS[k.tier].n}</small></span>${n>=0?`<span class="tag">${rTag(k.id,n)}</span>`:''}</button>
 ${n>=0?`<div class="seg" role="group" aria-label="Questions for ${esc(k.name)}">${[['level','Mix'],['math','Math'],['read','Reading'],['sci','Science'],['soc','Our World'],['pics','Picture counting']].map(([v,l])=>`<button data-act="rmode" data-id="${k.id}" data-m="${v}" aria-pressed="${m===v}">${l}</button>`).join('')}</div>`:''}</div>`}).join('')}</div>
-<div class="row"><button class="btn pri" data-act="rgo" ${sel.length===2?'':'disabled style="opacity:.5"'}>${S.rteam?'Start filling the jar':'Start the race'}</button>${sel.length<2?`<span style="font-weight:800;color:var(--mute)">Choose ${2-sel.length} more</span>`:''}</div></div>`}
+<div class="row"><button class="btn pri" data-act="rgo" ${sel.length===2?'':'disabled style="opacity:.5"'}>${S.rhelp?'Start helping':S.rteam?'Start filling the jar':'Start the race'}</button>${sel.length<2?`<span style="font-weight:800;color:var(--mute)">Choose ${2-sel.length} more</span>`:''}</div></div>`}
 function lane(L,i){const kid=kidById(L.id),q=L.q;const col=i?'var(--berry)':'var(--green)';
 return `<section class="lane ${i?'p2':''}" aria-label="${esc(kid.name)}"><div class="who">${crit(kid.critter,'',kid.wear)}<div><b>${esc(kid.name)}</b><small>${S.race.team?`${L.step} right for the jar`:`Step ${L.step} of ${GOAL}`}</small></div></div>${S.race.team?jarSvg(S.race.p.reduce((a,P)=>a+P.step,0)):track(kid,L.step,col)}
 <div class="qtext"><span>${esc(q.text)}</span><button class="say" data-act="rsay" data-p="${i}" aria-label="Read ${esc(kid.name)}'s question">${icon.speak}</button></div>${q.vis?`<div class="vis">${q.vis}</div>`:''}
@@ -1345,7 +1520,7 @@ function rpick(i,v){const r=S.race;if(!r||r.over)return;const L=r.p[i];if(!L||L.
  save();render();setTimeout(()=>{if(S.race!==r||r.over)return;L.q=raceQ(kid,L.m);L.tries=0;L.picked=[];L.lock=false;render()},800)}
 
 function render(){const v=S.view;let h='';
- if(v==='pick')h=vPick();else if(v==='home')h=vHome();else if(v==='play')h=vPlay();else if(v==='done')h=vDone();else if(v==='parent')h=vParent();else if(v==='raceSetup')h=vRaceSetup();else if(v==='race')h=vRace();else if(v==='shop')h=vShop();else if(v==='stories')h=vStories();else if(v==='story')h=vStory();
+ if(v==='pick')h=vPick();else if(v==='home')h=vHome();else if(v==='play')h=vPlay();else if(v==='done')h=vDone();else if(v==='parent')h=vParent();else if(v==='raceSetup')h=vRaceSetup();else if(v==='race')h=vRace();else if(v==='shop')h=vShop();else if(v==='stories')h=vStories();else if(v==='story')h=vStory();else if(v==='sprint')h=vSprint();else if(v==='bedtime')h=vBedtime();
  $('#app').innerHTML=h+vModal();
  const gi=$('#gate-in');if(gi)gi.focus();afterRender();afterExtra();}
 
@@ -1362,7 +1537,7 @@ function answer(val){const kid=kidById(S.kid),r=S.run,q=r.qs[r.i];if(r.state==='
  if(!kid.tried.includes(q.k))kid.tried.push(q.k);
  if(r.tries===0){logDay(kid,day,q.k,ok);sk.a++;if(q.t===kid.tier||(SKM[q.k].hi<kid.tier&&q.t===SKM[q.k].hi)){kid.tl.a++;if(ok)kid.tl.c++}}
  if(ok){if(r.tries===0){sk.c++;r.first++;r.inRow++;r.best=Math.max(r.best,r.inRow);r.marks[r.i]=1}else{r.second++;r.inRow=0;r.marks[r.i]=2}
-  const h=(r.tries===0?10:5)*r.mult;r.honey+=h;kid.xp+=h;kid.solved=(kid.solved||0)+1;
+  const h=(r.tries===0?10:5)*r.mult;r.honey+=h;kid.xp+=h;kid.solved=(kid.solved||0)+1;if(r.helper){const hk=kidById(r.helper);if(hk){const hh=r.tries===0?5:3;hk.xp+=hh;r.hhoney=(r.hhoney||0)+hh}}
   if(q.rev)kid.missed=kid.missed.filter(m=>!(m.text===q.text&&String(m.ans)===String(q.ans)));
   r.state='right';r.cheer=pick(CHEERS);yay();floatTxt(`+${h} honey`);save();render();
   if(!q.pad)setTimeout(()=>{if(S.run===r&&r.state==='right'&&S.view==='play')next()},1300);return}
@@ -1370,10 +1545,10 @@ function answer(val){const kid=kidById(S.kid),r=S.run,q=r.qs[r.i];if(r.state==='
  if(r.tries===0&&!q.rev){const m={...q};delete m.rev;kid.missed=[m,...kid.missed.filter(x=>!(x.text===q.text&&String(x.ans)===String(q.ans)))].slice(0,20)}
  r.tries++;if(r.tries>=2){r.state='reveal';r.marks[r.i]=0}else{r.state='retry';if(q.pad)r.entry='';r.tsel=[];r.strokes=[]}
  save();render()}
-function next(){const r=S.run;r.i++;r.tries=0;r.state='ask';r.entry='';r.picked=[];r.tsel=[];r.strokes=[];if(r.i>=r.qs.length){finish();return}render();autoSay()}
+function next(){const r=S.run;r.i++;r.tries=0;r.state='ask';r.entry='';r.picked=[];r.tsel=[];r.strokes=[];r.hid=null;if(r.i>=r.qs.length){finish();return}render();autoSay()}
 function finish(){const kid=kidById(S.kid),r=S.run;const p=r.first/r.qs.length;const stars=p>=.9?3:p>=.7?2:1;r.starsEarned=stars;kid.stars+=stars;
  r.bonus=0;if(r.mode==='daily'&&kid.quest!==today()){kid.quest=today();r.bonus=30;kid.xp+=30;r.honey+=30;award(kid,'daily',r.got)}
- if(r.first===r.qs.length)award(kid,'perfect',r.got);if(r.best>=5)award(kid,'streak5',r.got);if(r.mode==='stretch')award(kid,'brave',r.got);
+ if(r.first===r.qs.length)award(kid,'perfect',r.got);if(r.best>=5)award(kid,'streak5',r.got);if(r.mode==='stretch')award(kid,'brave',r.got);if(r.helper){const hk=kidById(r.helper);if(hk){r.hgot=r.hgot||[];award(hk,'helper',r.hgot);BADGES.forEach(([id,,,f])=>{if(f&&f(hk))award(hk,id,r.hgot)})}}
  BADGES.forEach(([id,,,f])=>{if(f&&f(kid))award(kid,id,r.got)});
  save();S.view='done';render();window.scrollTo(0,0);if(stars>=2)tone([[523,0,.15],[659,.15,.15],[784,.3,.15],[1047,.45,.35]])}
 function openParent(){S.parentOk=false;S.gate={a:R(6,9),b:R(6,12)};S.msg='';S.view='parent';render()}
@@ -1393,14 +1568,29 @@ async function copy(t,okMsg){try{await navigator.clipboard.writeText(t);S.msg=ok
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-act=rpick]');if(!b||b.disabled)return;e.preventDefault();rpick(Number(b.dataset.p),b.dataset.v)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,id=b.dataset.id;
  if(a==='rpick'){if(e.detail===0)rpick(Number(b.dataset.p),b.dataset.v);return}
- if(['home','leave','tohome','parent','choose'].includes(a)){stopRead();stopScan();S.qr=null}
+ if(['home','leave','tohome','parent','choose','stories'].includes(a)){stopRead();stopScan();S.qr=null;recStop();stopSprint();stopAudio();S.rec=null}
+ if(['start','again','stories','story','shop','sprint','spgo','choose','tohome','rgo','ragain'].includes(a)&&D){const ids=a==='choose'?[id]:a==='rgo'||a==='ragain'?S.rsel.slice():[S.kid];if(a==='again'&&S.run&&S.run.helper)ids.push(S.run.helper);const over=ids.map(kidById).find(overLimit);if(over){if(a==='choose')S.kid=id;goBed(over);return}}
+ if(a==='sprint'){stopSprint();S.sp={phase:'pick'};S.view='sprint';render();window.scrollTo(0,0);return}
+ if(a==='spgo'){spStart(b.dataset.v||(S.sp&&S.sp.op));return}
+ if(a==='spkey'){spKey(b.dataset.d);return}
+ if(a==='spskip'){spSkip();return}
+ if(a==='spquit'){stopSprint();S.sp={phase:'pick'};render();return}
+ if(a==='hint'){hintOne();return}
+ if(a==='limit'){const k=kidById(id);if(k){k.limit=Number(b.dataset.v)||0;save()}render();return}
+ if(a==='extra'){const k=kidById(id);if(k){k.extra=k.extra||{};const d=today();k.extra[d]=(k.extra[d]||0)+10;const ks=Object.keys(k.extra).sort();while(ks.length>14)delete k.extra[ks.shift()];save()}render();return}
+ if(a==='recgo'){recStart();return}
+ if(a==='recstop'){recStop();return}
+ if(a==='recplay'){const st=S.st;if(st)recPlay(recId(S.kid,st.id,st.pg));return}
+ if(a==='reclist'){recListLoad();return}
+ if(a==='recpp'){recPlay(b.dataset.v);return}
+ if(a==='recdel'){const v=b.dataset.v;recDel(v).then(()=>{S.recList=(S.recList||[]).filter(o=>o.id!==v);render()}).catch(()=>{});return}
  if(a==='shop'){S.view='shop';S.tryOn=null;render();window.scrollTo(0,0);return}
  if(a==='try'){S.tryOn=b.dataset.v||null;render();return}
  if(a==='buy'){buyItem();return}
  if(a==='wear'){wearItem();return}
  if(a==='undress'){const k=kidById(S.kid);if(k){k.wear={};save()}render();return}
  if(a==='stories'){stopRead();S.view='stories';S.st=null;render();window.scrollTo(0,0);return}
- if(a==='story'){stopRead();if(!STM[b.dataset.v])return;S.st={id:b.dataset.v,pg:0,hl:-1};S.view='story';render();window.scrollTo(0,0);return}
+ if(a==='story'){stopRead();if(!STM[b.dataset.v])return;S.st={id:b.dataset.v,pg:0,hl:-1};S.rec=null;recLoad();S.view='story';render();window.scrollTo(0,0);return}
  if(a==='rread'){const st=S.st,s=st&&STM[st.id];if(s&&st.pg<s.p.length)readAlong(stWords(s.p[st.pg][1]));return}
  if(a==='rword'){stopRead();markWord(Number(b.dataset.i));speak((b.textContent||'').replace(/[^a-z']/gi,''));return}
  if(a==='rnext'||a==='rprev'){const st=S.st,s=st&&STM[st.id];if(s&&st.pg<s.p.length)storyNext(a==='rnext'?1:-1);return}
@@ -1415,9 +1605,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  if(a==='wcprint'){const k=kidById(S.card);if(!k)return;const z=$('#printzone');z.innerHTML=cardHtml(k);document.body.classList.add('printing');const done=()=>{document.body.classList.remove('printing');z.innerHTML='';window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);try{window.print()}catch(x){done()}return}
  if(a==='race'){S.view='raceSetup';S.rsel=S.rsel.filter(x=>kidById(x)).slice(0,2);if(S.kid&&kidById(S.kid)&&!S.rsel.length)S.rsel=[S.kid];render();window.scrollTo(0,0);return}
  if(a==='rsel'){const n=S.rsel.indexOf(id);if(n>=0)S.rsel.splice(n,1);else{S.rsel.push(id);if(S.rsel.length>2)S.rsel.shift()}render();return}
- if(a==='rteam'){S.rteam=b.dataset.v==='1';render();return}
+ if(a==='rteam'){S.rteam=b.dataset.v==='1';S.rhelp=b.dataset.v==='2';render();return}
  if(a==='rmode'){S.rmode[id]=b.dataset.m;render();return}
- if(a==='rgo'){if(S.rsel.length===2)startRace();return}
+ if(a==='rgo'){if(S.rsel.length===2){if(S.rhelp){const hp=helperOf(S.rsel[0],S.rsel[1]);if(hp)startHelp(hp[0].id,hp[1].id)}else startRace()}return}
  if(a==='ragain'){startRace();return}
  if(a==='rquit'){S.race=null;S.view='raceSetup';render();return}
  if(a==='rsay'){const L=S.race.p[Number(b.dataset.p)];speak(L.q.say||L.q.text);return}
@@ -1439,7 +1629,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='next'){next()}
  else if(a==='say'){const q=S.run.qs[S.run.i];speak(q.say||q.text)}
  else if(a==='quit'){S.view='home';S.run=null;render()}
- else if(a==='again'){startRun(S.run.mode,S.run.k)}
+ else if(a==='again'){if(S.run.helper)startHelp(S.run.helper,S.kid);else startRun(S.run.mode,S.run.k)}
  else if(a==='tohome'){S.view='home';S.run=null;render();window.scrollTo(0,0)}
  else if(a==='add'){S.edit={id:null};render()}
  else if(a==='edit'){S.edit={id};render();window.scrollTo(0,0)}
@@ -1456,8 +1646,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='copyb'){copy(JSON.stringify(D),'Backup copied. Paste it somewhere safe.')}
  else if(a==='ask'){const k=id?kidById(id):null;const w=b.dataset.what;
   if(w==='restore'){S.restore=$('#rb').value;let d;try{d=JSON.parse(S.restore)}catch(x){}if(!d||!Array.isArray(d.kids)){S.msg='That does not look like a Honey Hill backup.';render();return}S.confirm={title:'Restore this backup?',text:`It has ${d.kids.length} ${d.kids.length===1?'child':'children'} and replaces everything on this device.`,btn:'Restore',fn:()=>{D=mig(Object.assign(blank(),d));S.restore='';S.msg='Backup restored.';save()}}}
-  else if(w==='reset')S.confirm={title:`Reset ${k.name}'s progress?`,text:'Honey, stars, badges and answers go back to zero. Name, age and level stay.',btn:'Reset',fn:()=>{const n=newKid(k);Object.assign(k,{...n,id:k.id,name:k.name,age:k.age,critter:k.critter,tier:k.tier,style:k.style,read:k.read})}};
-  else if(w==='del')S.confirm={title:`Remove ${k.name}?`,text:'Their profile and all their progress will be deleted from this device.',btn:'Remove',fn:()=>{D.kids=D.kids.filter(x=>x.id!==k.id);if(S.kid===k.id)S.kid=null}};
+  else if(w==='reset')S.confirm={title:`Reset ${k.name}'s progress?`,text:'Honey, stars, badges and answers go back to zero. Name, age and level stay.',btn:'Reset',fn:()=>{const n=newKid(k);Object.assign(k,{...n,id:k.id,name:k.name,age:k.age,critter:k.critter,tier:k.tier,style:k.style,read:k.read,limit:k.limit||0})}};
+  else if(w==='recall')S.confirm={title:'Delete all reading recordings?',text:'Every reading recording on this device will be deleted.',btn:'Delete',fn:()=>{recClear().then(()=>{S.recList=[];S.recHas=new Set();render()}).catch(()=>{})}};
+  else if(w==='del')S.confirm={title:`Remove ${k.name}?`,text:'Their profile and all their progress will be deleted from this device.',btn:'Remove',fn:()=>{D.kids=D.kids.filter(x=>x.id!==k.id);if(S.kid===k.id)S.kid=null;recDelKid(k.id)}};
   render()}
  else if(a==='yes'){const c=S.confirm;S.confirm=null;c.fn();save();render()}
  else if(a==='no'){S.confirm=null;render()}
@@ -1466,18 +1657,18 @@ document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='gf')
  else if(e.target.id==='kf')kidForm()});
 function tDel(){const r=S.run;if(r.state!=='ask'&&r.state!=='retry')return;(r.tsel=r.tsel||[]).pop();if(r.state==='retry')r.state='ask';render()}
 function tCheck(){const r=S.run,q=r.qs[r.i];if(r.state!=='ask'&&r.state!=='retry')return;const s=r.tsel||[];if(s.length)answer(s.map(i=>q.tiles[i]).join(''))}
-document.addEventListener('keydown',e=>{if(S.view!=='play'||!S.run)return;const q=S.run.qs[S.run.i];if(e.target&&e.target.tagName==='INPUT')return;
+document.addEventListener('keydown',e=>{if(S.view==='sprint'){spKeyEv(e);return}if(S.view!=='play'||!S.run)return;const q=S.run.qs[S.run.i];if(e.target&&e.target.tagName==='INPUT')return;
  if(q.tiles){const r=S.run;if(/^[a-z]$/i.test(e.key)){const k=e.key.toLowerCase();const i=q.tiles.findIndex((c,j)=>c===k&&!(r.tsel||[]).includes(j));if(i>=0)tileTap(i)}else if(e.key==='Backspace')tDel();else if(e.key==='Enter'){if(r.state==='reveal')next();else tCheck()}return}
  if(!q.pad)return;
  if(/^[0-9]$/.test(e.key)){const b=document.querySelector(`[data-act=key][data-d="${e.key}"]`);if(b)b.click()}else if(e.key==='Backspace'){const b=document.querySelector('[data-act=key][data-d=del]');if(b)b.click()}else if(e.key==='Enter'){const b=document.querySelector('[data-act=check]')||document.querySelector('[data-act=next]');if(b)b.click()}});
 
 /* ---------- boot ---------- */
-function start(data){D=load(data&&data.D);render();
+function start(data){D=load(data&&data.D);render();startTick();
  try{const c=window.claude;if(c&&c.use){c.use('tts').then(t=>{ttsApi=t}).catch(()=>{});c.use('downloads').then(x=>{dl=x;if(S.view==='parent')render()}).catch(()=>{})}}catch(e){}}
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({D}));
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
-window.__hh={rpick,startRace,raceQ,GOAL,G,makeQ,SK,buildRun,newKid,get D(){return D},S,answer,next,tierForAge,numCh,traceScore,tracePass,owed,placeSticker,HIVE,STK,tileTap,tDel,tCheck,mig,SUBJ,BADGES,JAR,seasonNow,seasonStyle,stkPool,SEASONOF,DAYS,MONTHS,stkChoices,WEAR,WEARM,WEARA,honeyLeft,wearSvg,crit,STORIES,STM,stWords,weekOf,weekTips,cardHtml,cardText,packKid,unpackKid,gotScan,qrMake,qrRead,qrSvg,logDay,SIGHT,SSENT,PATI,PCOL};
+window.__hh={usd,usdCh,MKI,spFact,spStart,spKey,spSkip,spEnd,spOps,SPOPS,spSlow,sprintLine,overLimit,usedMs,allowMs,playTick,playKids,goBed,helperOf,startHelp,hintOne,recUI,recOk,timerRow,rpick,startRace,raceQ,GOAL,G,makeQ,SK,buildRun,newKid,get D(){return D},S,answer,next,tierForAge,numCh,traceScore,tracePass,owed,placeSticker,HIVE,STK,tileTap,tDel,tCheck,mig,SUBJ,BADGES,JAR,seasonNow,seasonStyle,stkPool,SEASONOF,DAYS,MONTHS,stkChoices,WEAR,WEARM,WEARA,honeyLeft,wearSvg,crit,STORIES,STM,stWords,weekOf,weekTips,cardHtml,cardText,packKid,unpackKid,gotScan,qrMake,qrRead,qrSvg,logDay,SIGHT,SSENT,PATI,PCOL};
 }
 </script>
 <script>(function(){try{if(!('serviceWorker' in navigator)||location.protocol!=='https:'||window.claude||window.top!==window)return;window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}catch(e){}})()</script>
