@@ -8,13 +8,26 @@ A math game for kids, in one web page. Each child gets their own profile and lev
 
 Everything is saved in the browser on the device. There are no accounts, ads or tracking, and nothing is sent anywhere.
 
-## Put it on an iPad
+## Put it on a home screen
 
-1. Open the game's web address in Safari.
-2. Tap the Share button, then **Add to Home Screen**.
-3. Open it from the new icon. It runs full screen and keeps working without internet.
+The game's web address is https://0xseang.github.io/honey-hill-math/ (once GitHub Pages is on). The same steps are in the game under **Grown-ups**.
 
-Progress lives on that iPad. Use **Grown-ups > Backup** to copy it to another device.
+**iPad or iPhone (Safari)**
+
+1. Open the web address in Safari.
+2. Tap the Share button, the square with an arrow pointing up. On newer versions it can be inside the ••• menu.
+3. Scroll down and tap **Add to Home Screen**.
+4. If you see **Open as Web App**, leave it on. Tap **Add**.
+5. Open Honey Hill from the new bee icon. It runs full screen and keeps working without internet.
+
+**Android tablet or phone (Chrome)**
+
+1. Open the web address in Chrome.
+2. Tap the ⋮ menu in the top corner.
+3. Tap **Add to Home screen** or **Install app**, then **Install**.
+4. Open Honey Hill from the new bee icon.
+
+Open the game once with internet after adding it, so the offline copy is saved. Progress lives on each device; use **Grown-ups > Backup** to move it to another one.
 
 ## License
 
