@@ -708,6 +708,7 @@ return `<div class="sheet"><h3>Honey Hill practice</h3><div class="meta"><span>N
 function vParent(){if(!S.parentOk)return vGate();
 return `${topbar(`<button class="link" data-act="leave">Back to kids</button>`,1)}<div class="wrap" style="padding-bottom:40px"><h1 style="margin-top:12px">Grown-up area</h1>
 <p style="margin-top:8px;font-weight:700;color:var(--mute)">Progress is saved in this browser only. Use the backup below to move it to another device.</p>
+<p class="tip" id="silenttip" style="margin-top:10px">Read-aloud tip: the speaker button stays quiet while an iPhone or iPad is in silent mode. Turn silent mode off to hear questions read out.</p>
 ${S.edit?vEdit():`<div class="row"><button class="btn pri" data-act="add">Add a child</button><button class="btn" data-act="sound">Sounds: ${D.sound?'on':'off'}</button></div>`}
 ${D.kids.map(kidStats).join('')}
 ${wsPanel()}
