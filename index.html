@@ -103,10 +103,11 @@ header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 
 .say{width:52px;height:52px;border-radius:50%;background:var(--bg2);display:inline-grid;place-items:center;flex:none;border:2px solid var(--line)}
 .say svg{width:28px;height:28px}
 .vis{margin:18px auto 4px;display:flex;justify-content:center;flex-wrap:wrap;gap:10px;align-items:center}
-.objs{display:grid;grid-template-columns:repeat(5,clamp(40px,9vw,64px));gap:6px;justify-content:center}
-.objs svg{width:100%;height:auto}
+.objs{--cell:clamp(34px,9vw,64px);display:grid;grid-template-columns:repeat(var(--n,5),var(--cell));gap:6px;justify-content:center}
+.objs>*,.grp>*{min-width:0}
+.objs svg,.grp>svg{display:block;width:100%;height:auto}
 .objs .x{position:relative;opacity:.35}
-.grp{display:grid;grid-template-columns:repeat(5,clamp(30px,6vw,46px));gap:4px;justify-content:center;padding:10px;border-radius:20px;background:var(--bg2)}
+.grp{--cell:clamp(22px,6vw,46px);display:grid;grid-template-columns:repeat(var(--n,5),var(--cell));gap:4px;justify-content:center;padding:10px;border-radius:20px;background:var(--bg2)}
 .op{font-family:Fredoka,sans-serif;font-size:42px;font-weight:700}
 .seq{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .seq b{min-width:72px;padding:12px 10px;border-radius:18px;background:var(--bg2);font-family:Fredoka,sans-serif;font-size:34px;border:3px solid var(--line)}
@@ -116,7 +117,8 @@ header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 
 .answers{display:grid;gap:14px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))}
 .ans{min-height:88px;border-radius:24px;background:var(--bg2);border:3px solid var(--line);box-shadow:0 5px 0 var(--line);font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(30px,6vw,44px);display:grid;place-items:center;padding:8px}
 .ans svg{width:min(110px,100%);height:auto}
-.ans .grp{background:transparent;padding:4px}
+.ans .grp{--cell:clamp(14px,3.6vw,30px);background:transparent;padding:4px;gap:2px}
+.vis>*{max-width:100%}
 .ans.ok{background:var(--green);color:light-dark(#fff,#0d2416);border-color:var(--green)}
 .ans.no{background:var(--berry2);border-color:var(--berry);opacity:.55}
 .ans.show{outline:5px solid var(--green);outline-offset:3px}
@@ -176,8 +178,8 @@ textarea{width:100%;min-height:110px;font:14px/1.4 ui-monospace,monospace}
 .wsi{border:1.5px solid #ccc;border-radius:12px;padding:10px;font-size:18px;min-height:90px;--ink:#111;--obj:#111;--bg2:#f4f4f4;--line:#ccc;--face:#fff;--shade:#ffcf3f;--green:#1f7a3e;--berry:#d4335e}
 .wsi .n{font-weight:800;color:#777;font-size:13px}
 .wsi svg{max-width:100%;height:auto;max-height:110px}
-.wsi .objs{grid-template-columns:repeat(5,26px)!important;gap:2px;justify-content:start}
-.wsi .grp{grid-template-columns:repeat(5,20px)!important;padding:4px;background:#f4f4f4}
+.wsi .objs{--cell:26px;gap:2px;justify-content:start}
+.wsi .grp{--cell:20px;padding:4px;background:#f4f4f4}
 .wsi .seq b{min-width:40px;font-size:18px;padding:4px}
 .wsi .op{font-size:20px}
 .wsi .big-word{font-size:26px}
@@ -196,9 +198,10 @@ header.top{padding-top:max(12px,env(safe-area-inset-top));padding-left:max(16px,
 .lane .qtext{font-size:clamp(24px,3.6vw,38px)}
 .lane .say{width:46px;height:46px}
 .lane .vis{margin:6px auto 0}
-.lane .vis svg{max-height:150px;width:auto}
-.lane .objs{grid-template-columns:repeat(5,clamp(28px,5vw,48px))!important}
-.lane .grp{grid-template-columns:repeat(5,clamp(20px,3.6vw,32px))!important}
+.lane .vis :is(svg.clock,svg.frac,svg.blocks,svg.dice,svg.shape1,svg.arr){max-height:150px;width:auto}
+.lane .objs{--cell:clamp(24px,4.5vw,44px)}
+.lane .grp{--cell:clamp(16px,3.2vw,30px)}
+.lane .ans .grp{--cell:clamp(10px,2.2vw,22px)}
 .lane .big-word{font-size:clamp(34px,6vw,56px)}
 .lane .seq b{min-width:52px;font-size:26px;padding:8px}
 .lane .answers{margin-top:8px;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))!important}
@@ -305,8 +308,8 @@ let k=1;while(c.size<n){c.add(ans+n+k++)}
 return shuffle([...c])}
 
 /* visuals */
-const objs=(it,n,cross=0)=>`<div class="objs" style="grid-template-columns:repeat(${Math.min(5,n)},clamp(40px,9vw,64px))">${Array.from({length:n},(_,i)=>`<div class="${i>=n-cross?'x':''}">${item(it)}${i>=n-cross?'':''}</div>`).join('')}</div>`;
-const grp=(it,n)=>`<div class="grp" style="grid-template-columns:repeat(${Math.max(1,Math.min(5,n))},clamp(30px,6vw,46px))">${Array.from({length:n},()=>item(it)).join('')}</div>`;
+const objs=(it,n,cross=0)=>`<div class="objs" style="--n:${Math.max(1,Math.min(5,n))}">${Array.from({length:n},(_,i)=>`<div class="${i>=n-cross?'x':''}">${item(it)}${i>=n-cross?'':''}</div>`).join('')}</div>`;
+const grp=(it,n)=>`<div class="grp" style="--n:${Math.max(1,Math.min(5,n))}">${Array.from({length:n},()=>item(it)).join('')}</div>`;
 const DICE={1:[[50,50]],2:[[28,28],[72,72]],3:[[25,25],[50,50],[75,75]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[25,25],[75,25],[50,50],[25,75],[75,75]],6:[[28,22],[72,22],[28,50],[72,50],[28,78],[72,78]]};
 const dice=n=>{const pts=n<=6?DICE[n]:Array.from({length:n},(_,i)=>[18+(i%5)*16,35+Math.floor(i/5)*30]);return `<svg class="dice" viewBox="0 0 100 100" width="150" height="150"><rect x="4" y="4" width="92" height="92" rx="20" fill="var(--face)" stroke="var(--line)" stroke-width="4"/>${pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${n<=6?9:6}" fill="var(--berry)"/>`).join('')}</svg>`};
 const SHP={circle:'<circle cx="50" cy="50" r="38"/>',square:'<rect x="14" y="14" width="72" height="72" rx="3"/>',triangle:'<path d="M50 10 L90 86 H10z"/>',rectangle:'<rect x="6" y="26" width="88" height="48" rx="3"/>',star:'<path d="M50 6l12 28 30 3-23 20 7 30-26-16-26 16 7-30-23-20 30-3z"/>',heart:'<path d="M50 88 C10 60 6 34 26 22 c12-7 22 0 24 10 c2-10 12-17 24-10 c20 12 16 38-24 66z"/>',hexagon:'<path d="M28 12h44l22 38-22 38H28L6 50z"/>',oval:'<ellipse cx="50" cy="50" rx="44" ry="28"/>',diamond:'<path d="M50 6l34 44-34 44-34-44z"/>',pentagon:'<path d="M50 8l42 31-16 49H24L8 39z"/>'};
