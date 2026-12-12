@@ -1,7 +1,7 @@
 {
   "name": "Honey Hill",
   "short_name": "Honey Hill",
-  "description": "A math, reading and science game for kids with their own profiles, a daily quest, practice patches, worksheets and a two-player bee race.",
+  "description": "A math, reading, science and Our World game for kids with tracing, spelling, coins, maps, a sticker hive, a daily quest, worksheets and a two-player bee race.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

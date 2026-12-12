@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <title>Honey Hill</title>
-<meta name="claude:search" content="A kids' math game set on a sunny hill with a beehive and a flower garden. Each child gets a profile with a critter, an age-based level, and games: a mixed adventure, a daily quest, practice by topic, review, a harder stretch round, picture counting for little ones, and a split-screen race for two players. Correct answers earn honey drops and stars that grow flowers in the child's garden. A grown-up area shows progress and makes printable worksheets.">
+<meta name="claude:search" content="A kids' learning game (math, reading, science and Our World) set on a sunny hill with a beehive and a flower garden. Each child gets a profile with a critter, an age-based level, and games: letter and number tracing, coin counting, hear-it-spell-it, maps and community helpers, a mixed adventure, a daily quest, practice by topic, review, a harder stretch round, picture counting for little ones, and a split-screen race for two players. Correct answers earn honey drops and stars that grow flowers in the child's garden and earn stickers for a sticker hive. A grown-up area shows progress and makes printable worksheets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
@@ -236,6 +236,29 @@ ol.steps{margin:8px 0 0;padding-left:22px;display:grid;gap:6px;font-weight:700;l
 @media print{body.printing #app{display:none}body.printing #printzone{display:block}body.printing{background:#fff}.pb{break-before:page}.wsi{break-inside:avoid}}
 @media(max-width:640px){.race{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.skr{grid-template-columns:minmax(0,1fr) 80px}.skr .bar{grid-column:1/-1;order:3}.kids{margin-top:-40px}.garden .ttl{right:30%}}
+.trw{display:grid;justify-items:center;gap:12px;margin-top:10px}
+.trc{width:min(300px,78vw);height:auto;aspect-ratio:1;border-radius:22px;background:var(--card);border:3px dashed var(--line);touch-action:none;display:block;cursor:crosshair}
+.coins{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;max-width:440px}
+.ans .coins svg,.ans>svg{width:min(78px,100%)}
+.say.bigsay{width:80px;height:80px}.say.bigsay svg{width:42px;height:42px}
+.slots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.slots b{width:clamp(38px,10vw,52px);height:60px;border-bottom:4px solid var(--ink);display:grid;place-items:center;font-family:Fredoka,sans-serif;font-size:clamp(28px,7vw,38px)}
+.slots.ok b{color:var(--green);border-color:var(--green)}
+.ltiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.ltiles button{width:clamp(48px,13vw,60px);height:clamp(48px,13vw,60px);border-radius:16px;background:var(--card);border:3px solid var(--line);box-shadow:0 4px 0 var(--line);font:700 clamp(26px,7vw,32px) Fredoka,sans-serif;color:var(--ink)}
+.ltiles button:disabled{opacity:.25;box-shadow:none}
+.mapg{display:grid;grid-template-columns:repeat(var(--n),clamp(44px,13vw,64px));gap:4px;padding:8px;border-radius:16px;background:var(--green2)}
+.mapg.lab{grid-template-columns:22px repeat(var(--n),clamp(40px,12vw,60px))}
+.mapg span{aspect-ratio:1;display:grid;place-items:center;font-size:clamp(24px,7vw,38px);background:var(--card);border-radius:10px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.mapg i{font-style:normal;font-weight:800;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-size:18px}
+.mapw{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}
+.pos{width:min(300px,80vw);height:auto}
+.hive{width:min(420px,100%);height:auto;display:block;margin:12px auto 0}
+.stkp{margin-top:14px;text-align:center}.stkp .ft{font-size:22px}
+.stkrow{display:flex;gap:14px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.stk{width:78px;height:78px;font-size:44px;line-height:1;border-radius:50%;background:var(--card);border:3px solid var(--line);box-shadow:0 4px 0 var(--line);font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.wsi .mapg{--n:3;grid-template-columns:repeat(var(--n),30px);background:#f4f4f4}.wsi .mapg.lab{grid-template-columns:16px repeat(var(--n),30px)}.wsi .mapg span{font-size:18px;background:#fff}
+.wsi .coins svg{width:34px}
 </style>
 </head>
 <body>
@@ -287,17 +310,18 @@ const bigStar=(on)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l
 const hexIcon=(fill,inner)=>`<svg viewBox="0 0 48 52" aria-hidden="true"><path d="M24 2l20 11.5v25L24 50 4 38.5v-25z" fill="${fill}" stroke="#b8740b" stroke-width="2.5"/>${inner||''}</svg>`;
 
 /* world icons (small scenes) */
-const wIcon=(k)=>{const c={count:'#ff7aa2',numbers:'#7fcbff',shapes:'#b98cff',compare:'#ff9a3c',next:'#45b649',add:'#2f9be0',sub:'#e8343c',place:'#8a5a2b',time:'#f2a81d',mult:'#d4335e',frac:'#45b649',div:'#7a5cff',letters:'#2f9be0',rhyme:'#ff7aa2',words:'#45b649',sentence:'#8a5a2b',opposite:'#b98cff',spell:'#ff9a3c',story:'#d4335e',animals:'#45b649',body:'#ff7aa2',weather:'#7fcbff',living:'#3f9a3a',matter:'#7a5cff',space:'#2a3b8f'}[k];
-const g={count:'<text x="20" y="27" font-size="18">123</text>',numbers:'<text x="20" y="28" font-size="22">7</text>',shapes:'<path d="M12 28 l8-14 8 14z" fill="#fff"/>',compare:'<text x="20" y="28" font-size="20">&gt;</text>',next:'<text x="20" y="27" font-size="15">2·4·?</text>',add:'<text x="20" y="29" font-size="24">+</text>',sub:'<text x="20" y="29" font-size="24">−</text>',place:'<text x="20" y="27" font-size="15">10s</text>',time:'<circle cx="20" cy="20" r="10" fill="#fff"/><path d="M20 20 v-7 M20 20 h5" stroke="#2a1d05" stroke-width="2.5" stroke-linecap="round"/>',mult:'<text x="20" y="28" font-size="22">×</text>',frac:'<text x="20" y="27" font-size="16">½</text>',div:'<text x="20" y="28" font-size="22">÷</text>',letters:'<text x="20" y="27" font-size="16">Aa</text>',rhyme:'<text x="20" y="26" font-size="12">cat·hat</text>',words:'<text x="20" y="27" font-size="14">cat</text>',sentence:'<text x="20" y="26" font-size="13">I see</text>',opposite:'<text x="20" y="27" font-size="15">↑↓</text>',spell:'<text x="20" y="27" font-size="13">ABC</text>',story:'<text x="20" y="27" font-size="16">📖</text>',animals:'<text x="20" y="27" font-size="16">🐮</text>',body:'<text x="20" y="27" font-size="16">👀</text>',weather:'<text x="20" y="27" font-size="16">🌦️</text>',living:'<text x="20" y="27" font-size="16">🌱</text>',matter:'<text x="20" y="27" font-size="16">🧲</text>',space:'<text x="20" y="27" font-size="16">🚀</text>'}[k];
+const wIcon=(k)=>{const c={tracen:'#ff9a3c',tracel:'#7a5cff',money:'#c77b3a',hear:'#2f9be0',helpers:'#e8343c',maps:'#45b649',places:'#2f9be0',count:'#ff7aa2',numbers:'#7fcbff',shapes:'#b98cff',compare:'#ff9a3c',next:'#45b649',add:'#2f9be0',sub:'#e8343c',place:'#8a5a2b',time:'#f2a81d',mult:'#d4335e',frac:'#45b649',div:'#7a5cff',letters:'#2f9be0',rhyme:'#ff7aa2',words:'#45b649',sentence:'#8a5a2b',opposite:'#b98cff',spell:'#ff9a3c',story:'#d4335e',animals:'#45b649',body:'#ff7aa2',weather:'#7fcbff',living:'#3f9a3a',matter:'#7a5cff',space:'#2a3b8f'}[k];
+const g={tracen:'<text x="20" y="29" font-size="24" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="2.5 2">3</text>',tracel:'<text x="20" y="29" font-size="24" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="2.5 2">A</text>',money:'<text x="20" y="28" font-size="22">¢</text>',hear:'<path d="M11 17h4l5-4v14l-5-4h-4z" fill="#fff"/><path d="M24 15a6 6 0 0 1 0 10" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>',helpers:'<path d="M11 30V20l9-8 9 8v10z" fill="#fff"/><path d="M18 30v-6h4v6" fill="#e8343c"/>',maps:'<path d="M20 9l4 11-4 11-4-11z" fill="#fff"/><circle cx="20" cy="20" r="2" fill="#45b649"/>',places:'<circle cx="20" cy="20" r="10" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M10 20h20M20 10c-6 6-6 14 0 20M20 10c6 6 6 14 0 20" stroke="#fff" stroke-width="2" fill="none"/>',count:'<text x="20" y="27" font-size="18">123</text>',numbers:'<text x="20" y="28" font-size="22">7</text>',shapes:'<path d="M12 28 l8-14 8 14z" fill="#fff"/>',compare:'<text x="20" y="28" font-size="20">&gt;</text>',next:'<text x="20" y="27" font-size="15">2·4·?</text>',add:'<text x="20" y="29" font-size="24">+</text>',sub:'<text x="20" y="29" font-size="24">−</text>',place:'<text x="20" y="27" font-size="15">10s</text>',time:'<circle cx="20" cy="20" r="10" fill="#fff"/><path d="M20 20 v-7 M20 20 h5" stroke="#2a1d05" stroke-width="2.5" stroke-linecap="round"/>',mult:'<text x="20" y="28" font-size="22">×</text>',frac:'<text x="20" y="27" font-size="16">½</text>',div:'<text x="20" y="28" font-size="22">÷</text>',letters:'<text x="20" y="27" font-size="16">Aa</text>',rhyme:'<text x="20" y="26" font-size="12">cat·hat</text>',words:'<text x="20" y="27" font-size="14">cat</text>',sentence:'<text x="20" y="26" font-size="13">I see</text>',opposite:'<text x="20" y="27" font-size="15">↑↓</text>',spell:'<text x="20" y="27" font-size="13">ABC</text>',story:'<text x="20" y="27" font-size="16">📖</text>',animals:'<text x="20" y="27" font-size="16">🐮</text>',body:'<text x="20" y="27" font-size="16">👀</text>',weather:'<text x="20" y="27" font-size="16">🌦️</text>',living:'<text x="20" y="27" font-size="16">🌱</text>',matter:'<text x="20" y="27" font-size="16">🧲</text>',space:'<text x="20" y="27" font-size="16">🚀</text>'}[k];
 return `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l16 9v18l-16 9-16-9V11z" fill="${c}"/><g fill="#fff" font-family="Fredoka,sans-serif" font-weight="700" text-anchor="middle">${g}</g></svg>`};
 
 /* ---------- skills & levels ---------- */
 const TIERS=[null,{n:'Seedling',a:'about age 3'},{n:'Sprout',a:'about age 4'},{n:'Bud',a:'about age 5'},{n:'Bloom',a:'about age 6'},{n:'Busy Bee',a:'about age 7'},{n:'Queen Bee',a:'age 8 and up'}];
 const tierForAge=a=>a<=3?1:a>=8?6:a-2;
-const SUBJ=[{k:'math',n:'Math',d:'Numbers, shapes, time and more'},{k:'read',n:'Reading',d:'Letters, words and stories'},{k:'sci',n:'Science',d:'Animals, bodies, weather and space'}];
+const SUBJ=[{k:'math',n:'Math',d:'Numbers, shapes, time and more'},{k:'read',n:'Reading',d:'Letters, words and stories'},{k:'sci',n:'Science',d:'Animals, bodies, weather and space'},{k:'soc',n:'Our World',d:'Helpers, maps and places'}];
 const SK=[
 {k:'count',n:'Counting Clover',d:'Count the pictures',lo:1,hi:3,sub:'math'},
 {k:'numbers',n:'Number Nest',d:'Find the number',lo:1,hi:3,sub:'math'},
+{k:'tracen',n:'Number Trace',d:'Trace numbers with your finger',lo:1,hi:3,sub:'math',young:1,norace:1},
 {k:'shapes',n:'Shape Shed',d:'Name the shapes',lo:1,hi:3,sub:'math'},
 {k:'compare',n:'More-or-Less Marsh',d:'Which is more?',lo:1,hi:5,sub:'math'},
 {k:'next',n:'Pattern Path',d:'What comes next?',lo:2,hi:6,sub:'math'},
@@ -305,22 +329,28 @@ const SK=[
 {k:'sub',n:'Minus Meadow',d:'Taking away',lo:3,hi:6,sub:'math'},
 {k:'place',n:'Tens Tree',d:'Tens and ones',lo:4,hi:6,sub:'math'},
 {k:'time',n:'Clock Corner',d:'Telling time',lo:4,hi:6,sub:'math'},
+{k:'money',n:'Coin Cottage',d:'Coins and money',lo:3,hi:6,sub:'math'},
 {k:'mult',n:'Times Tunnel',d:'Multiplying',lo:5,hi:6,sub:'math'},
 {k:'frac',n:'Fraction Field',d:'Parts of a whole',lo:5,hi:6,sub:'math'},
 {k:'div',n:'Share Shack',d:'Sharing equally',lo:6,hi:6,sub:'math'},
 {k:'letters',n:'Letter Leaf',d:'Letters and first sounds',lo:1,hi:3,sub:'read'},
+{k:'tracel',n:'Letter Trace',d:'Trace letters with your finger',lo:1,hi:3,sub:'read',young:1,norace:1},
 {k:'rhyme',n:'Rhyme Rock',d:'Words that rhyme',lo:2,hi:4,sub:'read'},
 {k:'words',n:'Word Woods',d:'Read the word',lo:2,hi:4,sub:'read'},
 {k:'sentence',n:'Sentence Stream',d:'Read and fill the gap',lo:3,hi:6,sub:'read'},
 {k:'opposite',n:'Opposite Orchard',d:'Opposites and same meanings',lo:3,hi:6,sub:'read'},
 {k:'spell',n:'Spelling Spot',d:'Pick the right spelling',lo:4,hi:6,sub:'read'},
+{k:'hear',n:'Echo Elm',d:'Hear a word, then spell it',lo:3,hi:6,sub:'read',norace:1,noprint:1},
 {k:'story',n:'Story Stump',d:'Read a short story',lo:4,hi:6,sub:'read',norace:1},
 {k:'animals',n:'Animal Acres',d:'Animals and how they live',lo:1,hi:4,sub:'sci'},
 {k:'body',n:'Body Barn',d:'Your body and senses',lo:1,hi:4,sub:'sci'},
 {k:'weather',n:'Weather Window',d:'Weather and seasons',lo:1,hi:4,sub:'sci'},
 {k:'living',n:'Plant Plot',d:'Plants and living things',lo:2,hi:5,sub:'sci'},
 {k:'matter',n:'Magnet Mill',d:'Materials and forces',lo:3,hi:6,sub:'sci'},
-{k:'space',n:'Star Station',d:'Sun, Moon and planets',lo:3,hi:6,sub:'sci'}
+{k:'space',n:'Star Station',d:'Sun, Moon and planets',lo:3,hi:6,sub:'sci'},
+{k:'helpers',n:'Helper Hollow',d:'Community helpers',lo:1,hi:4,sub:'soc'},
+{k:'maps',n:'Map Meadow',d:'Where things are on a map',lo:2,hi:6,sub:'soc'},
+{k:'places',n:'Globe Grove',d:'Land, water and the world',lo:3,hi:6,sub:'soc'}
 ];
 const SKM=Object.fromEntries(SK.map(s=>[s.k,s]));
 const UNLOCK_STARS=12;
@@ -537,8 +567,135 @@ matter(t){return sciQ('matter',t)},
 space(t){return sciQ('space',t)}
 };
 Object.assign(G,RS);
+/* ---------- tracing, coins, hear & spell, our world ---------- */
+Object.assign(E,{firefighter:'🧑‍🚒',doctor:'🧑‍⚕️',teacher:'🧑‍🏫',farmer:'🧑‍🌾','police officer':'👮',chef:'🧑‍🍳',pilot:'🧑‍✈️',builder:'👷','fire truck':'🚒',ambulance:'🚑','police car':'🚓',tractor:'🚜','school bus':'🚌',airplane:'✈️',letter:'✉️',stethoscope:'🩺',school:'🏫',hospital:'🏥',store:'🏪',bank:'🏦',tent:'⛺',castle:'🏰',fountain:'⛲',mountain:'⛰️'});
+/* coins */
+const COIN={1:{n:'penny',r:19,f:'#c77b3a',s:'#8a4d1c',t:'#fff'},5:{n:'nickel',r:22,f:'#c9ccd1',s:'#7d838b',t:'#2a1d05'},10:{n:'dime',r:17,f:'#dfe2e6',s:'#7d838b',t:'#2a1d05'},25:{n:'quarter',r:25,f:'#c3c7cc',s:'#6f757d',t:'#2a1d05'}};
+const coin=v=>{const c=COIN[v],d=c.r*2+4,m=d/2;return `<svg viewBox="0 0 ${d} ${d}" width="${Math.round(d*1.6)}" height="${Math.round(d*1.6)}" role="img" aria-label="${c.n}"><circle cx="${m}" cy="${m}" r="${c.r}" fill="${c.f}" stroke="${c.s}" stroke-width="2.5"/><circle cx="${m}" cy="${m}" r="${c.r-4}" fill="none" stroke="${c.s}" stroke-width="1" stroke-dasharray="2 2"/><text x="${m}" y="${m+5}" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="${v>=10?12:13}" fill="${c.t}">${v}¢</text></svg>`};
+const coins=a=>`<div class="coins">${a.map(coin).join('')}</div>`;
+const CN={1:'penny',5:'nickel',10:'dime',25:'quarter'};
+const csum=a=>a.reduce((x,y)=>x+y,0);
+const countOn=a=>{let s=0;return a.map(v=>s+=v).join(', ')};
+const an=w=>(/^[aeiou]/.test(w)?'an ':'a ')+w;
+const fmtC=v=>v===100?'$1.00':`${v}¢`;
+const SHOP=['apple','banana','pencil','balloon','cookie','lollipop'];
+const COINF=[['How many pennies make a nickel?',5,'A nickel is 5 cents, the same as 5 pennies.'],['How many pennies make a dime?',10,'A dime is 10 cents, the same as 10 pennies.'],['How many nickels make a dime?',2,'5 + 5 = 10, so 2 nickels make a dime.'],['How many nickels make a quarter?',5,'5 + 5 + 5 + 5 + 5 = 25, so 5 nickels make a quarter.'],['How many quarters make a dollar?',4,'25 + 25 + 25 + 25 = 100 cents, which is one dollar.'],['How many dimes make a dollar?',10,'10 dimes are 100 cents, which is one dollar.'],['How many cents make a dollar?',100,'One dollar is 100 cents.']];
+/* our world */
+const HELP={1:[{q:'Who puts out fires?',a:'firefighter',no:['doctor','farmer','chef'],how:'Firefighters put out fires and keep us safe.'},{q:'Who helps you when you are sick?',a:'doctor',no:['firefighter','pilot','farmer'],how:'Doctors help sick people get better.'},{q:'Who teaches children at school?',a:'teacher',no:['chef','pilot','builder'],how:'Teachers help children learn.'},{q:'Who grows food on a farm?',a:'farmer',no:['teacher','police officer','pilot'],how:'Farmers grow food and take care of farm animals.'},{q:'Who cooks food in a restaurant?',a:'chef',no:['builder','doctor','firefighter'],how:'A chef cooks food.'},{q:'Who flies an airplane?',a:'pilot',no:['farmer','chef','teacher'],how:'A pilot flies the airplane.'},{q:'Who builds houses?',a:'builder',no:['doctor','pilot','teacher'],how:'Builders make houses and other buildings.'},{q:'Who helps people who are lost or in trouble?',a:'police officer',no:['chef','farmer','pilot'],how:'Police officers help keep people safe.'}],
+ 2:[{q:'Which truck does a firefighter drive?',a:'fire truck',no:['tractor','school bus','ambulance'],how:'Firefighters ride in a fire truck.'},{q:'Which one takes sick people to the hospital?',a:'ambulance',no:['tractor','school bus','fire truck'],how:'An ambulance rushes sick or hurt people to the hospital.'},{q:'What does a farmer drive?',a:'tractor',no:['fire truck','ambulance','police car'],how:'Farmers use a tractor to work in the fields.'},{q:'Which one takes children to school?',a:'school bus',no:['tractor','ambulance','fire truck'],how:'A school bus takes children to school.'},{q:'What does a pilot fly?',a:'airplane',no:['tractor','school bus','fire truck'],how:'A pilot flies an airplane.'},{q:'What does a mail carrier bring to your house?',a:'letter',no:['tractor','ambulance','stethoscope'],how:'Mail carriers bring letters and packages.'},{q:'What does a doctor use to listen to your heart?',a:'stethoscope',no:['letter','tractor','airplane'],how:'A stethoscope lets the doctor hear your heartbeat.'},{q:'Where do you go when you are very sick or hurt?',a:'hospital',no:['school','store','bank'],how:'Doctors and nurses help people at the hospital.'},{q:'Where do children go to learn?',a:'school',no:['hospital','bank','store'],how:'Children learn at school.'},{q:'Where can you buy food?',a:'store',no:['school','hospital','bank'],how:'You can buy food at a store.'},{q:'Which car does a police officer drive?',a:'police car',no:['tractor','school bus','ambulance'],how:'Police officers drive police cars.'}],
+ 3:[{q:'What number do you call in an emergency?',a:'911',no:['123','411','100'],how:'In the United States, call 911 in an emergency.'},{q:'Where do you borrow books for free?',a:'library',no:['bank','hospital','store'],how:'You can borrow books at the library.'},{q:'Where do you mail a letter?',a:'post office',no:['library','hospital','farm'],how:'You can mail letters at the post office.'},{q:'Who checks your teeth?',a:'dentist',no:['pilot','farmer','chef'],how:'A dentist keeps your teeth healthy.'},{q:'Who takes care of sick animals?',a:'vet',no:['dentist','pilot','builder'],how:'A vet is an animal doctor.'},{q:'Who fixes a leaking pipe?',a:'plumber',no:['teacher','pilot','vet'],how:'A plumber fixes pipes, sinks and toilets.'},{q:'Who brings letters and packages?',a:'mail carrier',no:['chef','vet','pilot'],how:'A mail carrier brings the mail.'},{q:'Who helps you find a book at the library?',a:'librarian',no:['plumber','pilot','farmer'],how:'A librarian helps people find books.'},{q:'Where do people keep their money safe?',a:'bank',no:['library','farm','school'],how:'A bank keeps money safe.'},{q:'What should you do if you see a fire?',a:'tell a grown-up',no:['hide in a closet','go look at it'],how:'Tell a grown-up right away and get out safely.'},{q:'If your clothes catch fire, you should...',a:'stop, drop and roll',no:['run fast','jump up and down'],how:'Stop, drop to the ground and roll to put out the flames.'}],
+ 4:[{q:'Who leads a town or city?',a:'mayor',no:['librarian','chef','pilot'],how:'A mayor leads a town or city.'},{q:'Who leads the United States?',a:'the president',no:['the mayor','the principal'],how:'The president leads the country.'},{q:'Who is in charge of a school?',a:'principal',no:['mayor','plumber','vet'],how:'The principal is in charge of a school.'},{q:'A service is work someone does for you. Which one is a service?',yes:['a haircut','a check-up','fixing a car'],no:['a toy','an apple','a book'],how:'A service is work someone does. Goods are things you can hold.'},{q:'Goods are things you can buy and hold. Which one is a good?',yes:['a toy','an apple','a book'],no:['a haircut','a check-up','fixing a car'],how:'Goods are things you can hold. A service is work someone does.'},{q:'Money people pay to help run roads and schools is called...',a:'taxes',no:['tips','allowance'],how:'Taxes pay for things the whole town shares.'},{q:'People who help others without being paid are called...',a:'volunteers',no:['customers','bosses'],how:'Volunteers help because they want to.'},{q:'A person who buys things is a...',a:'consumer',no:['producer','builder'],how:'A consumer buys and uses things.'},{q:'A person who makes or grows things to sell is a...',a:'producer',no:['consumer','customer'],how:'A producer makes or grows things.'}]};
+const MAPF=[{q:'On most maps, north is at the...',a:'top',no:['bottom','left'],how:'Most maps put north at the top.'},{q:'The direction opposite of east is...',a:'west',no:['north','south'],how:'East and west are opposites.'},{q:'The direction opposite of north is...',a:'south',no:['east','west'],how:'North and south are opposites.'},{q:'The box that explains the pictures on a map is the...',a:'map key',no:['compass','scale'],how:'A map key, or legend, tells what each symbol means.'},{q:'The drawing that shows north, south, east and west on a map is the...',a:'compass rose',no:['map key','globe'],how:'A compass rose shows the directions.'},{q:'A book full of maps is called an...',a:'atlas',no:['album','index'],how:'An atlas is a book of maps.'},{q:'The part of a map that shows how far apart places really are is the...',a:'scale',no:['key','title'],how:'The scale tells real distances.'},{q:'The sun rises in the...',a:'east',no:['west','north'],how:'The sun rises in the east and sets in the west.'},{q:'The sun sets in the...',a:'west',no:['east','south'],how:'The sun rises in the east and sets in the west.'}];
+const PLACES={3:[{q:'On a map, blue usually shows...',a:'water',no:['land','roads'],how:'Maps use blue for oceans, lakes and rivers.'},{q:'A very big body of salt water is an...',a:'ocean',no:['pond','puddle'],how:'Oceans are huge and salty.'},{q:'A very tall hill is a...',a:'mountain',no:['river','valley'],how:'Mountains are very tall hills.'},{q:'Water that flows across the land to the sea is a...',a:'river',no:['mountain','desert'],how:'Rivers flow downhill to the sea.'},{q:'A dry place with very little rain is a...',a:'desert',no:['ocean','forest'],how:'Deserts get very little rain.'},{q:'Land with lots and lots of trees is a...',a:'forest',no:['desert','beach'],how:'A forest is full of trees.'},{q:'Land with water all around it is an...',a:'island',no:['ocean','mountain'],how:'An island has water on every side.'},{q:'A model of Earth shaped like a ball is a...',a:'globe',no:['map','compass'],how:'A globe is round like Earth.'}],
+ 4:[{q:'How many continents are there?',a:'7',no:['5','10'],how:'There are 7 continents.'},{q:'Which continent is the United States on?',a:'North America',no:['Africa','Europe'],how:'The United States is in North America.'},{q:'Which is the biggest ocean?',a:'Pacific',no:['Atlantic','Arctic'],how:'The Pacific is the biggest ocean.'},{q:'Which is the coldest continent?',a:'Antarctica',no:['Africa','Australia'],how:'Antarctica is covered in ice.'},{q:'Which ocean is on the east coast of the United States?',a:'Atlantic',no:['Pacific','Indian'],how:'The Atlantic Ocean is on the east coast.'},{q:'Kangaroos live in the wild on which continent?',a:'Australia',no:['Europe','North America'],how:'Kangaroos come from Australia.'},{q:'Which country is just north of the United States?',a:'Canada',no:['Mexico','Brazil'],how:'Canada is north of the United States.'},{q:'Which country is just south of the United States?',a:'Mexico',no:['Canada','France'],how:'Mexico is south of the United States.'}],
+ 5:[{q:'What is the capital of the United States?',a:'Washington, D.C.',no:['New York City','Los Angeles'],how:'Washington, D.C. is the capital.'},{q:'How many states are in the United States?',a:'50',no:['13','48'],how:'The United States has 50 states.'},{q:'Which continent is Egypt in?',a:'Africa',no:['Asia','South America'],how:'Egypt is in the north of Africa.'},{q:'Which continent has the most people?',a:'Asia',no:['Europe','Australia'],how:'More people live in Asia than anywhere else.'},{q:'Which is the tallest mountain in the world?',a:'Mount Everest',no:['Mount Rushmore','Mount Fuji'],how:'Mount Everest is the tallest mountain on Earth.'},{q:'Brazil is on which continent?',a:'South America',no:['Africa','Europe'],how:'Brazil is in South America.'},{q:'Which ocean is on the west coast of the United States?',a:'Pacific',no:['Atlantic','Arctic'],how:'The Pacific Ocean is on the west coast.'},{q:'The first 13 states were once called...',a:'colonies',no:['countries','continents'],how:'They were 13 colonies before they became states.'}],
+ 6:[{q:'The imaginary line around the middle of the Earth is the...',a:'equator',no:['prime meridian','North Pole'],how:'The equator circles the middle of the Earth.'},{q:'Which is the biggest country by land?',a:'Russia',no:['Canada','China'],how:'Russia covers the most land.'},{q:'Which is the biggest continent?',a:'Asia',no:['Africa','North America'],how:'Asia is the biggest continent.'},{q:'The Sahara Desert is in...',a:'Africa',no:['Asia','Australia'],how:'The Sahara covers much of northern Africa.'},{q:'Lines on a map that run east and west are lines of...',a:'latitude',no:['longitude','altitude'],how:'Latitude lines run east and west, like the equator.'},{q:'Lines on a map that run from the North Pole to the South Pole are lines of...',a:'longitude',no:['latitude','altitude'],how:'Longitude lines run from pole to pole.'},{q:'Places near the equator are usually...',a:'warm',no:['icy','snowy'],how:'The sun shines most strongly near the equator.'},{q:'Which mountains run down the west side of South America?',a:'Andes',no:['Alps','Rockies'],how:'The Andes run along the west of South America.'},{q:'The rules for how the United States government works are written in the...',a:'Constitution',no:['dictionary','atlas'],how:'The Constitution sets out how the government works.'}]};
+const MAPI=['house','tree','school','store','tent','castle','hospital','fountain','bank','flower','mountain'];
+function mapHtml(cells,n,lab){let h='';const L='ABCD';if(lab)h+='<i></i>'+Array.from({length:n},(_,c)=>`<i>${L[c]}</i>`).join('');
+ for(let r=0;r<n;r++){if(lab)h+=`<i>${r+1}</i>`;for(let c=0;c<n;c++){const it=cells[r*n+c];h+=`<span${it?` title="${it}"`:''}>${it?E[it]:''}</span>`}}
+ return `<div class="mapg${lab?' lab':''}" style="--n:${n}">${h}</div>`}
+const compassSvg=`<svg class="cmp" viewBox="0 0 80 80" width="84" height="84" role="img" aria-label="compass: north is up"><circle cx="40" cy="40" r="37" fill="var(--card)" stroke="var(--line)" stroke-width="3"/><path d="M40 18 L45 40 L40 62 L35 40z" fill="#d4335e"/><path d="M18 40 L40 35 L62 40 L40 45z" fill="#8a6a30"/><g font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="13" fill="var(--ink)" text-anchor="middle"><text x="40" y="15">N</text><text x="40" y="75">S</text><text x="10" y="45">W</text><text x="70" y="45">E</text></g></svg>`;
+function posScene(obj,p){const bee=(x,y)=>miniBee(x,y,2.4,-6);let s='<line x1="10" y1="176" x2="290" y2="176" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/>';
+ if(obj==='table'){const top='<rect x="70" y="90" width="160" height="14" rx="4" fill="#b8740b"/><rect x="82" y="104" width="12" height="72" fill="#8a5a2b"/><rect x="206" y="104" width="12" height="72" fill="#8a5a2b"/>';
+  s+=top+(p==='on'?bee(150,72):p==='under'?bee(150,150):bee(262,152))}
+ else{const front='<rect x="95" y="100" width="110" height="76" rx="4" fill="#f2a81d" stroke="#b8740b" stroke-width="3"/>';
+  if(p==='in')s+='<path d="M95 100 L110 84 H190 L205 100z" fill="#7a4a10"/>'+bee(150,94)+front;
+  else s+=front+'<rect x="90" y="92" width="120" height="12" rx="3" fill="#d99a1e" stroke="#b8740b" stroke-width="3"/>'+(p==='on'?bee(150,74):bee(256,152))}
+ return `<svg class="pos" viewBox="0 0 300 190" width="300" height="190" role="img" aria-label="a bee and a ${obj}">${s}</svg>`}
+/* tracing */
+const TRS=300,trCache={};
+function trGlyph(x,L){x.font=`700 ${L.length>1?165:225}px Fredoka, Nunito, system-ui, sans-serif`;x.textAlign='center';x.textBaseline='alphabetic';const m=x.measureText(L);const a=m.actualBoundingBoxAscent||165,d=m.actualBoundingBoxDescent||0;return TRS/2+(a-d)/2}
+function trPath(x,strokes,col,w){x.strokeStyle=x.fillStyle=col;x.lineWidth=w;x.lineCap='round';x.lineJoin='round';for(const s of strokes){if(!s.length)continue;x.beginPath();if(s.length===1){x.arc(s[0][0],s[0][1],w/2,0,Math.PI*2);x.fill();continue}x.moveTo(s[0][0],s[0][1]);for(let i=1;i<s.length;i++)x.lineTo(s[i][0],s[i][1]);x.stroke()}}
+function trCanvas(){const c=document.createElement('canvas');c.width=c.height=TRS;return c.getContext('2d')}
+function trMasks(L){if(trCache[L])return trCache[L];let x=trCanvas();x.fillStyle='#000';let y=trGlyph(x,L);x.fillText(L,TRS/2,y);const mask=x.getImageData(0,0,TRS,TRS).data;
+ x=trCanvas();x.fillStyle=x.strokeStyle='#000';x.lineWidth=44;x.lineJoin='round';y=trGlyph(x,L);x.fillText(L,TRS/2,y);x.strokeText(L,TRS/2,y);const dil=x.getImageData(0,0,TRS,TRS).data;return trCache[L]={mask,dil}}
+function traceScore(mask,dil,ink,W,step=3){let M=0,C=0,I=0,A=0;for(let y=0;y<W;y+=step)for(let x=0;x<W;x+=step){const i=(y*W+x)*4+3;const m=mask[i]>100,k=ink[i]>100;if(m){M++;if(k)C++}if(k){I++;if(dil[i]>100)A++}}return {cov:M?C/M:0,acc:I?A/I:0}}
+function traceGrade(L,strokes){const {mask,dil}=trMasks(L);const x=trCanvas();trPath(x,strokes,'#000',30);return traceScore(mask,dil,x.getImageData(0,0,TRS,TRS).data,TRS)}
+const tracePass=s=>s.cov>=.4&&s.acc>=.6;
+function trPaint(cv,q,r){const x=cv.getContext('2d');const k=cv.width/TRS;x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,TRS,TRS);const y=trGlyph(x,q.trace);
+ x.fillStyle=r.state==='right'?'rgba(69,182,73,.6)':'rgba(242,168,29,.32)';x.fillText(q.trace,TRS/2,y);
+ x.setLineDash([7,9]);x.lineWidth=3;x.strokeStyle='#b8740b';x.strokeText(q.trace,TRS/2,y);x.setLineDash([]);trPath(x,r.strokes||[],'rgba(212,51,94,.85)',22)}
+function afterRender(){const r=S.run;if(S.view!=='play'||!r)return;const q=r.qs[r.i];if(!q||!q.trace)return;const cv=document.querySelector('canvas.trc');if(!cv||!cv.getContext)return;
+ try{const dpr=Math.min(3,window.devicePixelRatio||1);cv.width=cv.height=Math.round(TRS*dpr);r.strokes=r.strokes||[];trPaint(cv,q,r)}catch(e){return}
+ if(r.state==='right'||r.state==='reveal')return;let cur=null;
+ const pt=e=>{const b=cv.getBoundingClientRect();return [(e.clientX-b.left)*TRS/b.width,(e.clientY-b.top)*TRS/b.height]};
+ cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}cur=[pt(e)];r.strokes.push(cur);trPaint(cv,q,r)};
+ cv.onpointermove=e=>{if(!cur)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of (evs.length?evs:[e]))if(cur.length<2000)cur.push(pt(ev));trPaint(cv,q,r)};
+ cv.onpointerup=cv.onpointercancel=()=>{cur=null}}
+function traceUI(q,r){const fin=r.state==='right'||r.state==='reveal';return `<div class="trw"><canvas class="trc" width="300" height="300" aria-label="Space to trace ${esc(q.trace)}"></canvas>${fin?'':'<div class="row" style="justify-content:center;margin-top:0"><button class="btn" data-act="tclear">Clear</button><button class="btn pri" data-act="tdone">Done</button></div>'}</div>`}
+function traceSheet(L){return `<svg class="trs" viewBox="0 0 330 120" width="330" height="120"><line x1="0" y1="104" x2="330" y2="104" stroke="#bbb" stroke-width="1.5"/>${[55,165,275].map(x=>`<text x="${x}" y="100" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="${L.length>1?70:96}" fill="none" stroke="#777" stroke-width="2" stroke-dasharray="4 4">${esc(L)}</text>`).join('')}</svg>`}
+/* hear it, spell it */
+function tilesUI(q,r){const sel=r.tsel||[];const w=sel.map(i=>q.tiles[i]).join('');const fin=r.state==='right'||r.state==='reveal';const show=r.state==='reveal'?q.ans:w;
+ return `<div class="slots ${r.state==='right'?'ok':''}" aria-live="polite" aria-label="${esc(w)||'empty'}">${Array.from({length:q.ans.length},(_,i)=>`<b>${esc(show[i]||'')}</b>`).join('')}</div>${fin?'':`<div class="ltiles">${q.tiles.map((c,i)=>`<button data-act="tile" data-i="${i}" ${sel.includes(i)?'disabled':''} aria-label="${c}">${c}</button>`).join('')}</div><div class="row" style="justify-content:center"><button class="btn" data-act="tdel" aria-label="Erase a letter">⌫ Erase</button><button class="btn pri" data-act="tcheck">Check</button></div>`}`}
+function tileTap(i){const r=S.run,q=r.qs[r.i];if(!q.tiles||(r.state!=='ask'&&r.state!=='retry'))return;r.tsel=r.tsel||[];if(r.tsel.includes(i)||r.tsel.length>=q.ans.length||q.tiles[i]===undefined)return;r.tsel.push(i);if(r.state==='retry')r.state='ask';render()}
+const AZL='abcdefghijklmnopqrstuvwxyz'.split('');
+const NG={
+tracel(t){const L=t===1?pick('ILTHEFOCUVX'.split('')):t===2?pick('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')):pick(AZL);
+ return {text:`Trace the letter ${L}`,say:`Trace the ${t===3?'small ':''}letter ${L} with your finger.`,vis:'',ans:L,trace:L,how:`Go slowly and stay on the dotted lines of ${L}.`}},
+tracen(t){const n=t===1?R(1,5):t===2?R(0,9):R(10,20);const L=String(n);
+ return {text:`Trace the number ${L}`,say:`Trace the number ${WORDS[n]} with your finger.`,vis:'',ans:L,trace:L,how:`Go slowly and stay on the dotted lines of ${L}.`}},
+hear(t){let w,em='';
+ if(t===3){w=pick(Object.keys(CVC).filter(x=>CVCE[x]||E[x]));em=CVCE[w]||E[w]}
+ else if(t===4){w=pick([...new Set([...SPELL[4].map(x=>x[0]),...Object.keys(LONGW)])].filter(x=>E[x]&&/^[a-z]+$/.test(x)));em=E[w]}
+ else w=pick(SPELL[t].map(x=>x[0]).filter(x=>/^[a-z]+$/.test(x)));
+ const extra=shuffle(AZL.filter(c=>!w.includes(c))).slice(0,t===3?2:3);
+ return {text:'Listen, then spell the word',say:`Spell the word ${w}.`,vis:`${em?`<span class="emo big">${em}</span>`:''}<button class="say bigsay" data-act="say" aria-label="Hear the word">${icon.speak}</button>`,ans:w,tiles:shuffle([...w.split(''),...extra]),how:`${cap1(w)} is spelled ${w.toUpperCase().split('').join(' ')}.`}},
+money(t){const V=[1,5,10,25];
+ if(t===3){const r=rnd();
+  if(r<.35){const v=pick(V);const o=shuffle([v,...shuffle(V.filter(x=>x!==v)).slice(0,2)]);return {text:`Which coin is a ${CN[v]}?`,say:`Which coin is a ${CN[v]}?`,vis:'',ans:CN[v],ch:o.map(x=>CN[x]),chHtml:Object.fromEntries(o.map(x=>[CN[x],coin(x)])),how:`A ${CN[v]} is worth ${v} ${v===1?'cent':'cents'}.`}}
+  if(r<.6){const v=pick(V);return {text:'How many cents is this coin worth?',say:`This coin is a ${CN[v]}. How many cents is it worth?`,vis:coins([v]),ans:v,ch:shuffle(V),how:`A ${CN[v]} is worth ${v} ${v===1?'cent':'cents'}.`}}
+  const n=R(2,10);return {text:'How many cents?',say:'Each penny is one cent. How many cents are there?',vis:coins(Array(n).fill(1)),ans:n,ch:numCh(n,3,1),how:`Each penny is 1 cent, so ${n} pennies make ${n} cents.`}}
+ if(t===4){if(rnd()<.25){const o=shuffle(V).slice(0,3);const mx=Math.max(...o);return {text:'Which coin is worth the most?',say:'Which coin is worth the most money?',vis:'',ans:CN[mx],ch:o.map(x=>CN[x]),chHtml:Object.fromEntries(o.map(x=>[CN[x],coin(x)])),how:`A ${CN[mx]} is worth ${mx} cents, the most of these. Size does not tell you the value.`}}
+  const big=pick([5,10]);const a=[...Array(R(1,big===10?4:5)).fill(big),...Array(R(1,4)).fill(1)];
+  return {text:'How many cents?',say:'Count the coins. How many cents in all?',vis:coins(a),ans:csum(a),how:`Count on: ${countOn(a)}. That makes ${csum(a)} cents.`}}
+ if(t===5){if(rnd()<.25){const [q,a,how]=pick(COINF);return {text:q,say:q,vis:'',ans:a,how}}
+  let a;do{a=[...Array(R(0,3)).fill(25),...Array(R(0,3)).fill(10),...Array(R(0,2)).fill(5),...Array(R(0,4)).fill(1)]}while(a.length<3||csum(a)>=100||new Set(a).size<2);
+  return {text:'How many cents?',say:'Count the coins. How many cents in all?',vis:coins(a),ans:csum(a),how:`Start with the biggest coins and count on: ${countOn(a)}. That makes ${csum(a)} cents.`}}
+ if(rnd()<.5){const have=pick([50,75,100]);const cost=5*R(2,have/5-1);const it=pick(SHOP);
+  return {text:`You have ${fmtC(have)}. ${cap1(an(it))} costs ${cost}¢. How much change do you get?`,say:`You have ${have===100?'one dollar':have+' cents'}. ${cap1(an(it))} costs ${cost} cents. How many cents do you get back?`,vis:`<span class="emo big">${E[it]}</span>`,ans:have-cost,how:`${have} − ${cost} = ${have-cost} cents back.`}}
+ const [x,y]=shuffle(SHOP).slice(0,2);const a=5*R(2,10),b=5*R(2,9);
+ return {text:`${cap1(an(x))} costs ${a}¢ and ${an(y)} costs ${b}¢. How much for both?`,say:`${cap1(an(x))} costs ${a} cents and ${an(y)} costs ${b} cents. How many cents for both?`,vis:`<span class="emo big">${E[x]} ${E[y]}</span>`,ans:a+b,how:`${a} + ${b} = ${a+b} cents.`}},
+helpers(t){return factQ(HELP[t],t)},
+maps(t){
+ if(t===2){const obj=rnd()<.5?'table':'box';const P=obj==='table'?['on','under','next to']:['in','on','next to'];const p=pick(P);
+  return dress({text:'Where is the bee?',say:'Look at the picture. Where is the bee?',vis:posScene(obj,p),ans:`${p} the ${obj}`,ch:shuffle(P.map(x=>`${x} the ${obj}`)),txt:1,how:`The bee is ${p} the ${obj}.`})}
+ if(t===6||(t===4&&rnd()<.3))return factQ(t===4?MAPF.slice(0,3):MAPF,t);
+ const n=t===5?4:3,k=t===5?7:5;let cells,g=0;
+ for(;;){cells=Array(n*n).fill(null);const it=shuffle(MAPI).slice(0,k);shuffle([...Array(n*n).keys()]).slice(0,k).forEach((p,i)=>cells[p]=it[i]);
+  if(t===5)break;
+  const D=t===3?[['just above',-1,0,'up'],['just below',1,0,'down'],['just left of',0,-1,'left'],['just right of',0,1,'right']]:[['north',-1,0,'up'],['south',1,0,'down'],['west',0,-1,'left'],['east',0,1,'right']];
+  const pairs=[];for(let i=0;i<n*n;i++){if(!cells[i])continue;const r=Math.floor(i/n),c=i%n;for(const d of D){const rr=r+d[1],cc=c+d[2];if(rr<0||cc<0||rr>=n||cc>=n)continue;const j=rr*n+cc;if(cells[j])pairs.push([cells[i],cells[j],d])}}
+  if(!pairs.length&&g++<50)continue;
+  const [a,b,d]=pick(pairs);const others=shuffle(cells.filter(x=>x&&x!==a&&x!==b)).slice(0,2);
+  const text=t===3?`What is ${d[0]} the ${a}?`:`What is just ${d[0]} of the ${a}?`;
+  return dress({text,say:text,vis:t===3?mapHtml(cells,n):`<div class="mapw">${mapHtml(cells,n)}${compassSvg}</div>`,ans:b,ch:shuffle([b,...others]),how:t===3?`Find the ${a}, then look one square ${d[3]}: the ${b}.`:`${cap1(d[0])} is ${d[3]} on this map. One square ${d[3]} from the ${a} is the ${b}.`})}
+ const L='ABCD',at=i=>`${L[i%n]}${Math.floor(i/n)+1}`;const filled=[...cells.keys()].filter(i=>cells[i]);const i=pick(filled),it=cells[i];
+ if(rnd()<.5)return dress({text:`What is at ${at(i)}?`,say:`Find column ${L[i%n]} and row ${Math.floor(i/n)+1}. What is there?`,vis:mapHtml(cells,n,1),ans:it,ch:shuffle([it,...shuffle(filled.filter(j=>j!==i).map(j=>cells[j])).slice(0,2)]),how:`Column ${L[i%n]}, row ${Math.floor(i/n)+1} has the ${it}.`});
+ return dress({text:`Where is the ${it}?`,say:`Where is the ${it} on the map?`,vis:mapHtml(cells,n,1),ans:at(i),ch:shuffle([at(i),...shuffle(filled.filter(j=>j!==i)).slice(0,2).map(at)]),txt:1,how:`The ${it} is in column ${L[i%n]}, row ${Math.floor(i/n)+1}: ${at(i)}.`})},
+places(t){return factQ(PLACES[t],t)}
+};
+Object.assign(G,NG);
+/* ---------- sticker hive ---------- */
+const STK=['🐝','🌻','🦋','🐞','🌈','⭐','🍯','🐸','🐰','🦉','🐌','🍓','🍉','🍦','🚀','🌙','🐢','🐙','🦄','🐳','🦊','🐼','🐧','🍩','🎈','🚂','🌷','🍄','🦖','🐬','🎨','⚽','🌵','🐨','🦁','🍒','🚁','🧁','🪁','🐠'];
+const HIVE=24,STAR_PER=3;
+const owed=k=>Math.max(0,Math.floor(k.stars/STAR_PER)-(k.stickers||[]).length);
+const mixr=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+function hivePage(k){const n=k.stickers.length;return n&&n%HIVE===0?n/HIVE-1:Math.floor(n/HIVE)}
+function stkChoices(k){const n=k.stickers.length;if(!S.stk||S.stk.kid!==k.id||S.stk.n!==n){const cur=k.stickers.slice(n-(n%HIVE));S.stk={kid:k.id,n,ch:mixr(STK.filter(e=>!cur.includes(e))).slice(0,3)}}return S.stk.ch}
+function stickPicker(k){const o=owed(k);if(!o)return '';const ch=stkChoices(k);
+ return `<div class="stkp"><p class="ft">${o===1?'You earned a sticker!':`You have ${o} stickers to place!`} Pick one for your hive.</p><div class="stkrow">${ch.map(e=>`<button class="stk" data-act="stick" data-v="${e}" aria-label="Sticker ${e}">${e}</button>`).join('')}</div></div>`}
+const hexPath=r=>Array.from({length:6},(_,i)=>{const a=Math.PI/180*(60*i-30);return `${i?'L':'M'}${(r*Math.cos(a)).toFixed(1)} ${(r*Math.sin(a)).toFixed(1)}`}).join('')+'Z';
+function hiveSvg(k){const p=hivePage(k);const cur=k.stickers.slice(p*HIVE,p*HIVE+HIVE);const r=26,w=Math.sqrt(3)*r;const cells=[];
+ for(let i=0;i<HIVE;i++){const row=Math.floor(i/6),col=i%6;const cx=w/2+4+col*w+(row%2?w/2:0),cy=r+4+row*r*1.5;
+  cells.push(`<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)})"><path d="${hexPath(r-1.5)}" fill="${cur[i]?'#ffe08a':'var(--bg2)'}" stroke="#d99a1e" stroke-width="2.5"/>${cur[i]?`<text y="1" text-anchor="middle" dominant-baseline="central" font-size="26">${cur[i]}</text>`:''}</g>`)}
+ const W=6*w+w/2+8,H=r*2+3*r*1.5+8;return `<svg class="hive" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" role="img" aria-label="Sticker hive with ${cur.length} of ${HIVE} stickers">${cells.join('')}</svg>`}
+function hiveLine(k){const n=k.stickers.length,o=owed(k),full=Math.floor(n/HIVE);const need=(n+o+1)*STAR_PER-k.stars;
+ return `Every ${STAR_PER} stars earns a sticker.${o?'':` ${need} more ${need===1?'star':'stars'} for the next one.`}${full?` Hives filled: ${full}.`:''}`}
+function placeSticker(e){const k=kidById(S.kid);if(!k||!owed(k)||!S.stk||S.stk.kid!==k.id||!S.stk.ch.includes(e))return;k.stickers.push(e);S.stk=null;const got=[];BADGES.forEach(([id,,,f])=>{if(f&&f(k))award(k,id,got)});save();yay();render()}
+
 
 function makeQ(k,t,style){const s=SKM[k];t=Math.max(s.lo,Math.min(s.hi,t));const q=G[k](t);q.k=k;q.t=t;
+ if(q.trace||q.tiles){q.pad=false;return q}
  const isNum=typeof q.ans==='number';
  const pad=isNum&&!q.ch&&!q.forceCh&&(style==='keypad'||(style!=='choices'&&t>=4));
  if(!q.ch&&!pad)q.ch=numCh(q.ans,t<=2?3:4,0);
@@ -549,9 +706,10 @@ const KEY='honeyhill.v1';
 let D=null,ttsApi=null,dl=null;
 const canPrint=(()=>{try{return window.top===window&&typeof window.print==='function'}catch(e){return false}})();
 const blank=()=>({v:1,kids:[],sound:true});
-function load(fb){let d=null;try{const s=localStorage.getItem(KEY);if(s){const x=JSON.parse(s);if(x&&Array.isArray(x.kids))d=x}}catch(e){}if(!d)d=fb&&Array.isArray(fb.kids)?fb:blank();return d}
+function load(fb){let d=null;try{const s=localStorage.getItem(KEY);if(s){const x=JSON.parse(s);if(x&&Array.isArray(x.kids))d=x}}catch(e){}if(!d)d=fb&&Array.isArray(fb.kids)?fb:blank();return mig(d)}
+function mig(d){(d.kids||[]).forEach(k=>{k.stickers=Array.isArray(k.stickers)?k.stickers:[];k.tried=k.tried||[];k.badges=k.badges||[]});return d}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
-function newKid(o){const age=Number(o.age)||5;return {id:uid(),name:o.name||'Player',age,critter:o.critter||'bee',tier:o.tier||tierForAge(age),style:'auto',read:false,xp:0,stars:0,badges:[],skills:{},missed:[],days:{},streak:0,lastDay:'',quest:'',tl:{a:0,c:0},solved:0,tried:[],created:today()}}
+function newKid(o){const age=Number(o.age)||5;return {id:uid(),name:o.name||'Player',age,critter:o.critter||'bee',tier:o.tier||tierForAge(age),style:'auto',read:false,xp:0,stars:0,badges:[],skills:{},missed:[],days:{},streak:0,lastDay:'',quest:'',tl:{a:0,c:0},solved:0,tried:[],stickers:[],created:today()}}
 const kidById=id=>D.kids.find(k=>k.id===id);
 const level=k=>Math.floor(k.xp/100)+1;
 const open=(kid,s)=>kid.tier>=s.lo||(s.lo===kid.tier+1&&kid.stars>=UNLOCK_STARS);
@@ -571,7 +729,10 @@ const BADGES=[
 ['days3','Three days','Play 3 days in a row',k=>k.streak>=3],
 ['brave','Brave bee','Finish a stretch round',null],
 ['explore','Explorer','Play 4 different patches',k=>(k.tried||[]).length>=4],
-['trio','Triple bee','Play math, reading and science',k=>SUBJ.every(u=>(k.tried||[]).some(x=>SKM[x]&&SKM[x].sub===u.k))],
+['trio','Triple bee','Play math, reading and science',k=>['math','read','sci'].every(u=>(k.tried||[]).some(x=>SKM[x]&&SKM[x].sub===u))],
+['world','All-rounder','Play every subject, Our World too',k=>SUBJ.every(u=>(k.tried||[]).some(x=>SKM[x]&&SKM[x].sub===u.k))],
+['sticker','Sticker starter','Put a sticker in your hive',k=>(k.stickers||[]).length>=1],
+['hivefull','Full hive','Fill a hive with 24 stickers',k=>(k.stickers||[]).length>=HIVE],
 ['garden','Star gardener','Earn 30 stars',k=>k.stars>=30],
 ['race','Race winner','Win a bee race',null]
 ];
@@ -617,12 +778,12 @@ const brandSvg=`<svg viewBox="0 0 48 52" aria-hidden="true"><path d="M24 2l20 11
 /* ---------- views ---------- */
 function topbar(inner,np){return `<claude-header><header class="top"><button class="brand" data-act="home" aria-label="Honey Hill home">${brandSvg}<span>Honey Hill</span></button>${inner||''}<span class="sp"></span>${np?'':'<button class="btn sm" data-act="parent">Grown-ups</button>'}</header></claude-header>`}
 function vPick(){const ks=D.kids;
-return `${topbar()}<section class="hero">${heroScene()}<div class="ttl"><h1>Honey Hill</h1><p>${ks.length?'Who is playing today?':'Math, reading and science games for little bees. A grown-up adds each child first.'}</p></div></section>
+return `${topbar()}<section class="hero">${heroScene()}<div class="ttl"><h1>Honey Hill</h1><p>${ks.length?'Who is playing today?':'Math, reading, science and world games for little bees. A grown-up adds each child first.'}</p></div></section>
 <div class="wrap"><div class="kids">${ks.map(k=>`<button class="kid" data-act="choose" data-id="${k.id}">${crit(k.critter)}<span><b>${esc(k.name)}</b><small>${TIERS[k.tier].n} · Hive level ${level(k)}</small><br><small>${k.stars} stars · ${k.xp} honey</small></span></button>`).join('')}
 ${ks.length>=2?`<button class="kid add" data-act="race" style="background:var(--green2)">${crit('bee')}Bee race for two</button>`:''}<button class="kid add" data-act="${ks.length?'parent':'setup'}">${ks.length?'Add or change players':'Set up your kids'}</button></div>
 <p class="note">Everything stays on this device. No accounts, no ads.</p></div>`}
 function tilesFor(kid){const t=[];const dq=kid.quest===today();const rv=kid.missed.length;
-t.push(['adv','Adventure','8 questions: math, reading and science','big']);
+t.push(['adv','Adventure','8 questions from all over the hill','big']);
 if(kid.tier<=2)t.push(['bugs','Bug count','Count the pictures','']);
 t.push(['daily',dq?'Daily quest done':'Daily quest',dq?'Come back tomorrow for a new one. You can still replay it.':'10 questions, bonus honey once a day',dq?'done':'']);
 t.push(['review','Review',rv?`Try again: ${rv} tricky ${rv===1?'question':'questions'}`:'Practice your trickiest patches','']);
@@ -642,11 +803,12 @@ return `${topbar(`<button class="link" data-act="home">Switch player</button>`)}
 <div class="garden">${gardenScene(kid)}<div class="ttl"><h1>Ready, ${esc(kid.name)}?</h1><div class="stats"><span class="pill">${icon.lvl}Hive level ${level(kid)}</span><span class="pill">${icon.honey}${kid.xp} honey</span><span class="pill">${icon.star}${kid.stars} stars</span>${kid.streak>1?`<span class="pill">${icon.fire}${kid.streak} days</span>`:''}<span class="pill">Today: ${td} answered</span></div></div></div>
 <div class="sec"><div class="tiles">${tilesFor(kid)}</div></div>
 <div class="sec" id="patches"><h2>Flower patches</h2><p>Every star grows a flower in your garden. Earn ${UNLOCK_STARS} stars to open the next patch.</p>${groups}</div>
+<div class="sec" id="hive"><h2>Sticker hive</h2><p>${hiveLine(kid)}</p>${stickPicker(kid)}${hiveSvg(kid)}</div>
 <div class="sec"><h2>Honeycomb badges</h2><p>${kid.badges.length} of ${BADGES.length} collected</p><div class="combs">${combs}</div></div></div>`}
 
 function buildRun(kid,mode,k){const st=kid.style;let qs=[],title='',mult=1,n=8;
- const openSk=SK.filter(s=>open(kid,s));
- if(mode==='daily'){rnd=seeded(kid.id+today());n=10;title='Daily quest';const plan=shuffle(['math','math','math','math','read','read','read','sci','sci','sci']);for(const u of plan){let pool=openSk.filter(s=>s.sub===u);if(!pool.length)pool=openSk;const w=pool.flatMap(s=>s.hi>=kid.tier?[s,s]:[s]);const s=pick(w);qs.push(makeQ(s.k,skTier(kid,s),st))}rnd=Math.random}
+ const openSk=SK.filter(s=>open(kid,s)&&!(s.young&&kid.tier>3));
+ if(mode==='daily'){rnd=seeded(kid.id+today());n=10;title='Daily quest';const plan=shuffle(['math','math','math','read','read','read','sci','sci','soc','soc']);for(const u of plan){let pool=openSk.filter(s=>s.sub===u);if(!pool.length)pool=openSk;const w=pool.flatMap(s=>s.hi>=kid.tier?[s,s]:[s]);const s=pick(w);qs.push(makeQ(s.k,skTier(kid,s),st))}rnd=Math.random}
  else if(mode==='subj'){const u=SUBJ.find(x=>x.k===k)||SUBJ[0];title=`${u.n} mix`;let pool=openSk.filter(s=>s.sub===u.k);if(!pool.length)pool=openSk;const w=pool.flatMap(s=>s.hi>=kid.tier?[s,s,s]:[s]);let last='';for(let i=0;i<n;i++){let s;let g=0;do{s=pick(w)}while(s.k===last&&g++<5);last=s.k;qs.push(makeQ(s.k,skTier(kid,s),st))}}
  else if(mode==='skill'||mode==='bugs'){const s=SKM[mode==='bugs'?'count':k];title=s.n;for(let i=0;i<n;i++)qs.push(makeQ(s.k,skTier(kid,s),st))}
  else if(mode==='stretch'){const t=Math.min(6,kid.tier+1);const sk=SK.filter(s=>s.lo<=t&&s.hi>=t);n=6;mult=2;title='Stretch round';for(let i=0;i<n;i++){const s=pick(sk);qs.push(makeQ(s.k,t,st))}}
@@ -659,9 +821,9 @@ function buildRun(kid,mode,k){const st=kid.style;let qs=[],title='',mult=1,n=8;
 function vPlay(){const kid=kidById(S.kid),r=S.run,q=r.qs[r.i];
 const marks=r.qs.map((_,i)=>`<i class="${i<r.i?(r.marks[i]===1?'ok':'so'):i===r.i?'now':''}"></i>`).join('');
 let ans='';
-if(q.pad){ans=`<div class="entry ${r.state==='right'?'ok':''}" aria-live="polite">${esc(r.entry)||'&nbsp;'}</div>${r.state==='ask'||r.state==='retry'?`<div class="pad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-act="key" data-d="${d}">${d}</button>`).join('')}<button data-act="key" data-d="del" aria-label="Erase">⌫</button><button data-act="key" data-d="0">0</button><button class="go" data-act="check">Check</button></div>`:''}`}
+if(q.trace)ans=traceUI(q,r);else if(q.tiles)ans=tilesUI(q,r);else if(q.pad){ans=`<div class="entry ${r.state==='right'?'ok':''}" aria-live="polite">${esc(r.entry)||'&nbsp;'}</div>${r.state==='ask'||r.state==='retry'?`<div class="pad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-act="key" data-d="${d}">${d}</button>`).join('')}<button data-act="key" data-d="del" aria-label="Erase">⌫</button><button data-act="key" data-d="0">0</button><button class="go" data-act="check">Check</button></div>`:''}`}
 else ans=`<div class="answers" style="grid-template-columns:repeat(${q.ch.length<=2?2:'auto-fit'},minmax(min(100%,130px),1fr))">${q.ch.map(c=>{const cls=(r.picked||[]).includes(String(c))?(String(c)===String(q.ans)?'ok':'no'):(r.state==='reveal'&&String(c)===String(q.ans)?'show':'');return `<button class="ans ${cls}" data-act="pick" data-v="${esc(c)}" ${r.state==='right'||r.state==='reveal'?'disabled':''} aria-label="${esc(c)}">${q.chHtml?q.chHtml[c]:esc(c)}</button>`}).join('')}</div>`;
-const bub=r.state==='right'?`<div class="bub ok">${esc(r.cheer)}</div>`:r.state==='retry'?`<div class="bub no">Not quite. Have another go!</div>`:r.state==='reveal'?`<div class="bub no">Good try! The answer is ${esc(q.ans)}${/[.!?]$/.test(String(q.ans))?'':'.'}<div class="how">${esc(q.how)}</div></div>`:`<div class="bub">${q.rev?'You can do this one now!':r.mult>1?'Stretch question: double honey!':`Question ${r.i+1} of ${r.qs.length}`}</div>`;
+const bub=r.state==='right'?`<div class="bub ok">${esc(r.cheer)}</div>`:r.state==='retry'?`<div class="bub no">${q.trace?'Almost! Try to stay on the dotted lines.':'Not quite. Have another go!'}</div>`:r.state==='reveal'?`<div class="bub no">${q.trace?'Good try! Tracing gets easier with practice.':`Good try! The answer is ${esc(q.ans)}${/[.!?]$/.test(String(q.ans))?'':'.'}`}<div class="how">${esc(q.how)}</div></div>`:`<div class="bub">${q.rev?'You can do this one now!':r.mult>1?'Stretch question: double honey!':`Question ${r.i+1} of ${r.qs.length}`}</div>`;
 return `${topbar(`<button class="link" data-act="quit">Stop</button>`)}<div class="play"><div class="prog">${marks}<span class="sp"></span><span class="pill">${icon.honey}${r.honey}</span></div>
 <div class="qcard ${r.state==='retry'?'shake':''}"><div class="qtext"><span>${esc(q.text)}</span><button class="say" data-act="say" aria-label="Read the question out loud">${icon.speak}</button></div>${q.vis?`<div class="vis">${q.vis}</div>`:''}${ans}</div>
 <div class="coach">${crit(kid.critter)}${bub}</div>${r.state==='reveal'||(r.state==='right'&&q.pad)?`<div class="row" style="justify-content:center"><button class="btn pri" data-act="next">${r.i+1<r.qs.length?'Next':'Finish'}</button></div>`:''}</div>`}
@@ -671,7 +833,7 @@ return `${topbar()}<div class="play done"><div class="qcard"><h2>${esc(r.title)}
 <p class="ft" style="font-size:26px">${r.first} of ${r.qs.length} right first try · +${r.honey} honey${r.bonus?` (with ${r.bonus} bonus)`:''}</p>
 ${r.got.length?`<div class="combs" style="padding:0;justify-content:center;margin-top:18px">${r.got.map(id=>{const b=BADGES.find(x=>x[0]===id);return `<div class="comb">${hexIcon('#ffc52e','<path d="M16 26l6 6 11-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>')}<span>New badge!<br>${b[1]}</span></div>`}).join('')}</div>`:''}
 <div class="coach" style="justify-content:center">${crit(kid.critter)}<div class="bub ok" style="flex:0 1 auto">${stars===3?'Amazing! Your garden grew!':stars===2?'Great work! Your garden grew!':'You finished! Every round grows your garden.'}</div></div>
-<div class="row" style="justify-content:center"><button class="btn pri" data-act="again">Play again</button><button class="btn" data-act="tohome">Back to my garden</button></div></div></div>`}
+${stickPicker(kid)}<div class="row" style="justify-content:center"><button class="btn pri" data-act="again">Play again</button><button class="btn" data-act="tohome">Back to my garden</button></div></div></div>`}
 
 /* parent */
 function vGate(){return `${topbar('',1)}<div class="wrap"><div class="panel gate"><h2>Grown-ups only</h2><p style="margin-top:10px">To open the grown-up area, answer this:</p><p class="ft" style="font-size:40px;margin-top:14px">${S.gate.a} × ${S.gate.b} = ?</p>
@@ -680,7 +842,7 @@ function kidStats(k){const sk=SK.filter(s=>k.skills[s.k]&&k.skills[s.k].a);const
 const acc=a?Math.round(c/a*100):0;const tl=k.tl||{a:0,c:0};const ready=k.tier<6&&tl.a>=40&&tl.c/tl.a>=.85;const hard=tl.a>=30&&tl.c/tl.a<.55&&k.tier>1;
 const last=Object.keys(k.days).sort().pop();const week=Object.entries(k.days).filter(([d])=>d>=dstr(new Date(Date.now()-6*864e5))).reduce((x,[,n])=>x+n,0);
 return `<div class="panel"><div class="pk">${crit(k.critter)}<div><div class="row" style="margin:0;justify-content:space-between"><h2>${esc(k.name)}</h2><span class="pill">Age ${k.age} · ${TIERS[k.tier].n}</span></div>
-<div class="facts"><div><b>${a}</b><span>answered</span></div><div><b>${acc}%</b><span>right first try</span></div><div><b>${week}</b><span>this week</span></div><div><b>${k.streak||0}</b><span>day streak</span></div><div><b>${k.stars}</b><span>stars</span></div><div><b>${last||'never'}</b><span>last played</span></div></div>
+<div class="facts"><div><b>${a}</b><span>answered</span></div><div><b>${acc}%</b><span>right first try</span></div><div><b>${week}</b><span>this week</span></div><div><b>${k.streak||0}</b><span>day streak</span></div><div><b>${k.stars}</b><span>stars</span></div><div><b>${(k.stickers||[]).length}</b><span>stickers</span></div><div><b>${last||'never'}</b><span>last played</span></div></div>
 ${ready?`<div class="tip">${esc(k.name)} is getting ${Math.round(tl.c/tl.a*100)}% right at ${TIERS[k.tier].n}. Ready for ${TIERS[k.tier+1].n}?<button class="btn sm pri" data-act="tierup" data-id="${k.id}">Move up a level</button></div>`:''}
 ${hard?`<div class="tip" style="background:var(--berry2)">${esc(k.name)} is finding ${TIERS[k.tier].n} hard (${Math.round(tl.c/tl.a*100)}% right).<button class="btn sm" data-act="tierdown" data-id="${k.id}">Move down a level</button></div>`:''}
 <h3 style="margin-top:18px">By patch</h3>${sk.length?SUBJ.map(u=>{const r=sk.filter(s=>s.sub===u.k);return r.length?`<h4 class="skh">${u.n}</h4>`+r.map(s=>{const v=k.skills[s.k],p=Math.round(v.c/v.a*100);return `<div class="skr"><span>${s.n}</span><span class="bar"><i class="${p<60?'lo':''}" style="width:${p}%"></i></span><small>${p}% of ${v.a}</small></div>`}).join(''):''}).join(''):'<p style="color:var(--mute);font-weight:700;margin-top:6px">No answers yet.</p>'}
@@ -695,7 +857,7 @@ return `<div class="panel"><h2>${k?`Edit ${esc(k.name)}`:'Add a child'}</h2><for
 <p style="font-weight:800;margin-top:14px">Critter</p><div class="crit">${Object.keys(CRIT).map(c=>`<label title="${CRITN[c]}"><input type="radio" name="kc" value="${c}" ${c===v.critter?'checked':''} aria-label="${CRITN[c]}">${crit(c)}</label>`).join('')}</div>
 <div class="row"><button class="btn pri" type="submit">${k?'Save':'Add child'}</button><button class="btn" type="button" data-act="cancelEdit">Cancel</button></div></form></div>`}
 function wsPanel(){const w=S.ws;const kid=w.kid?kidById(w.kid):null;
-const opts=kid?SK.filter(s=>open(kid,s)):SK;
+const opts=(kid?SK.filter(s=>open(kid,s)):SK).filter(s=>!s.noprint);
 return `<div class="panel" id="ws"><h2>Worksheet maker</h2><p style="margin-top:6px;color:var(--mute);font-weight:700">Make a sheet, then save it and print it from your device.</p>
 <div class="form"><label class="f">For<select id="wk"><option value="">Anyone</option>${D.kids.map(k=>`<option value="${k.id}" ${w.kid===k.id?'selected':''}>${esc(k.name)}</option>`).join('')}</select></label>
 <label class="f">Topic<select id="wt"><option value="mix">Mix of everything${kid?` for ${esc(kid.name)}`:''}</option>${SUBJ.map(u=>`<optgroup label="${u.n}"><option value="mix-${u.k}" ${w.topic==='mix-'+u.k?'selected':''}>${u.n} mix</option>${opts.filter(s=>s.sub===u.k).map(s=>`<option value="${s.k}" ${w.topic===s.k?'selected':''}>${s.n}: ${s.d}</option>`).join('')}</optgroup>`).join('')}</select></label>
@@ -704,7 +866,7 @@ return `<div class="panel" id="ws"><h2>Worksheet maker</h2><p style="margin-top:
 <div class="row"><button class="btn pri" data-act="wsgo">Make a new sheet</button>${w.items.length?`<button class="btn" data-act="wskey">${w.key?'Hide':'Show'} answers</button>${dl?'<button class="btn" data-act="wssave">Save to print</button>':canPrint?'<button class="btn" data-act="wsprint">Print</button>':''}<button class="btn" data-act="wscopy">Copy as text</button>`:''}</div>
 ${w.note?`<p style="margin-top:10px;font-weight:800">${esc(w.note)}</p>`:''}${w.items.length?sheetHtml(w):''}</div>`}
 function sheetHtml(w){const kid=w.kid?kidById(w.kid):null;
-return `<div class="sheet"><h3>Honey Hill practice</h3><div class="meta"><span>Name: ${kid?esc(kid.name):'______________'}</span><span>Date: ${new Date().toLocaleDateString()}</span></div><div class="wsg">${w.items.map((q,i)=>`<div class="wsi"><span class="n">${i+1}.</span> <b>${esc(q.text)}</b>${q.vis?`<div class="vis">${q.vis}</div>`:''}${q.ch&&typeof q.ans!=='number'?`<div>Circle: ${q.chHtml&&(!q.words||q.pics)?q.ch.map(c=>`<span style="display:inline-block;width:60px;vertical-align:middle">${q.chHtml[c]}</span>`).join(' '):q.ch.map(esc).join(' &nbsp;·&nbsp; ')}</div>`:'<div style="margin-top:8px">Answer: ________</div>'}${w.key?`<div class="k">${esc(q.ans)}</div>`:''}</div>`).join('')}</div></div>`}
+return `<div class="sheet"><h3>Honey Hill practice</h3><div class="meta"><span>Name: ${kid?esc(kid.name):'______________'}</span><span>Date: ${new Date().toLocaleDateString()}</span></div><div class="wsg">${w.items.map((q,i)=>`<div class="wsi"><span class="n">${i+1}.</span> <b>${esc(q.text)}</b>${q.trace?`<div class="vis">${traceSheet(q.trace)}</div>`:q.vis?`<div class="vis">${q.vis}</div>`:''}${q.trace?'':q.ch&&typeof q.ans!=='number'?`<div>Circle: ${q.chHtml&&(!q.words||q.pics)?q.ch.map(c=>`<span style="display:inline-block;width:60px;vertical-align:middle">${q.chHtml[c]}</span>`).join(' '):q.ch.map(esc).join(' &nbsp;·&nbsp; ')}</div>`:'<div style="margin-top:8px">Answer: ________</div>'}${w.key&&!q.trace?`<div class="k">${esc(q.ans)}</div>`:''}</div>`).join('')}</div></div>`}
 function vParent(){if(!S.parentOk)return vGate();
 return `${topbar(`<button class="link" data-act="leave">Back to kids</button>`,1)}<div class="wrap" style="padding-bottom:40px"><h1 style="margin-top:12px">Grown-up area</h1>
 <p style="margin-top:8px;font-weight:700;color:var(--mute)">Progress is saved in this browser only. Use the backup below to move it to another device.</p>
@@ -736,9 +898,9 @@ ${pts.slice(1).map(([x,y],i)=>`<circle cx="${x}" cy="${y+6}" r="6" fill="${i<ste
 <g transform="translate(${cx-20} ${cy-36}) scale(.4)">${CRIT[kid.critter]||CRIT.bee}</g></svg>`}
 function vRaceSetup(){const ks=D.kids;const sel=S.rsel;
 return `${topbar(`<button class="link" data-act="home">Back</button>`)}<div class="wrap" style="padding-bottom:40px"><h1 style="margin-top:12px">Bee race</h1>
-<p style="margin-top:10px;font-weight:700;max-width:640px">Pick two players and what each one wants to answer: a mix, math, reading, science or picture counting. Questions match each player's level. Every right answer moves their critter one step, and the first to climb ${GOAL} steps to the hive wins. Wrong answers just get another try.</p>
+<p style="margin-top:10px;font-weight:700;max-width:640px">Pick two players and what each one wants to answer: a mix, math, reading, science, Our World or picture counting. Questions match each player's level. Every right answer moves their critter one step, and the first to climb ${GOAL} steps to the hive wins. Wrong answers just get another try.</p>
 <div class="pickrow">${ks.map(k=>{const n=sel.indexOf(k.id);const m=S.rmode[k.id]||'level';return `<div><button class="kid" style="width:100%" data-act="rsel" data-id="${k.id}" aria-pressed="${n>=0}">${crit(k.critter)}<span><b>${esc(k.name)}</b><small>${TIERS[k.tier].n}</small></span>${n>=0?`<span class="tag">Player ${n+1}</span>`:''}</button>
-${n>=0?`<div class="seg" role="group" aria-label="Questions for ${esc(k.name)}">${[['level','Mix'],['math','Math'],['read','Reading'],['sci','Science'],['pics','Picture counting']].map(([v,l])=>`<button data-act="rmode" data-id="${k.id}" data-m="${v}" aria-pressed="${m===v}">${l}</button>`).join('')}</div>`:''}</div>`}).join('')}</div>
+${n>=0?`<div class="seg" role="group" aria-label="Questions for ${esc(k.name)}">${[['level','Mix'],['math','Math'],['read','Reading'],['sci','Science'],['soc','Our World'],['pics','Picture counting']].map(([v,l])=>`<button data-act="rmode" data-id="${k.id}" data-m="${v}" aria-pressed="${m===v}">${l}</button>`).join('')}</div>`:''}</div>`}).join('')}</div>
 <div class="row"><button class="btn pri" data-act="rgo" ${sel.length===2?'':'disabled style="opacity:.5"'}>Start the race</button>${sel.length<2?`<span style="font-weight:800;color:var(--mute)">Choose ${2-sel.length} more</span>`:''}</div></div>`}
 function lane(L,i){const kid=kidById(L.id),q=L.q;const col=i?'var(--berry)':'var(--green)';
 return `<section class="lane ${i?'p2':''}" aria-label="${esc(kid.name)}"><div class="who">${crit(kid.critter)}<div><b>${esc(kid.name)}</b><small>Step ${L.step} of ${GOAL}</small></div></div>${track(kid,L.step,col)}
@@ -761,7 +923,7 @@ function rpick(i,v){const r=S.race;if(!r||r.over)return;const L=r.p[i];if(!L||L.
 function render(){const v=S.view;let h='';
  if(v==='pick')h=vPick();else if(v==='home')h=vHome();else if(v==='play')h=vPlay();else if(v==='done')h=vDone();else if(v==='parent')h=vParent();else if(v==='raceSetup')h=vRaceSetup();else if(v==='race')h=vRace();
  $('#app').innerHTML=h+vModal();
- const gi=$('#gate-in');if(gi)gi.focus();}
+ const gi=$('#gate-in');if(gi)gi.focus();afterRender();}
 
 /* ---------- actions ---------- */
 function startRun(mode,k){const kid=kidById(S.kid);S.run=buildRun(kid,mode,k);S.run.k=k;S.view='play';render();window.scrollTo(0,0);autoSay()}
@@ -769,7 +931,7 @@ function autoSay(){/* questions are read only when the speaker button is tapped 
 const CHEERS=['Buzzing brilliant!','Sweet as honey!','You got it!','Bee-utiful work!','Yes! Great thinking!','Nailed it!','Hooray!'];
 function floatTxt(t){const d=document.createElement('div');d.className='float';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1100)}
 function answer(val){const kid=kidById(S.kid),r=S.run,q=r.qs[r.i];if(r.state==='right'||r.state==='reveal')return;
- const ok=String(val)===String(q.ans);r.picked=r.picked||[];if(!q.pad)r.picked.push(String(val));
+ const ok=String(val)===String(q.ans);r.picked=r.picked||[];if(!q.pad&&!q.trace&&!q.tiles)r.picked.push(String(val));
  const day=today();if(kid.lastDay!==day){kid.streak=kid.lastDay===yday()?(kid.streak||0)+1:1;kid.lastDay=day}
  kid.days[day]=(kid.days[day]||0)+(r.tries===0?1:0);
  const sk=kid.skills[q.k]=kid.skills[q.k]||{a:0,c:0};
@@ -782,9 +944,9 @@ function answer(val){const kid=kidById(S.kid),r=S.run,q=r.qs[r.i];if(r.state==='
   if(!q.pad)setTimeout(()=>{if(S.run===r&&r.state==='right'&&S.view==='play')next()},1300);return}
  r.inRow=0;hmm();
  if(r.tries===0&&!q.rev){const m={...q};delete m.rev;kid.missed=[m,...kid.missed.filter(x=>!(x.text===q.text&&String(x.ans)===String(q.ans)))].slice(0,20)}
- r.tries++;if(r.tries>=2){r.state='reveal';r.marks[r.i]=0}else{r.state='retry';if(q.pad)r.entry=''}
+ r.tries++;if(r.tries>=2){r.state='reveal';r.marks[r.i]=0}else{r.state='retry';if(q.pad)r.entry='';r.tsel=[];r.strokes=[]}
  save();render()}
-function next(){const r=S.run;r.i++;r.tries=0;r.state='ask';r.entry='';r.picked=[];if(r.i>=r.qs.length){finish();return}render();autoSay()}
+function next(){const r=S.run;r.i++;r.tries=0;r.state='ask';r.entry='';r.picked=[];r.tsel=[];r.strokes=[];if(r.i>=r.qs.length){finish();return}render();autoSay()}
 function finish(){const kid=kidById(S.kid),r=S.run;const p=r.first/r.qs.length;const stars=p>=.9?3:p>=.7?2:1;r.starsEarned=stars;kid.stars+=stars;
  r.bonus=0;if(r.mode==='daily'&&kid.quest!==today()){kid.quest=today();r.bonus=30;kid.xp+=30;r.honey+=30;award(kid,'daily',r.got)}
  if(r.first===r.qs.length)award(kid,'perfect',r.got);if(r.best>=5)award(kid,'streak5',r.got);if(r.mode==='stretch')award(kid,'brave',r.got);
@@ -796,7 +958,7 @@ function kidForm(){const e=S.edit;const name=$('#kn').value.trim().slice(0,20);i
  if(e.id){const k=kidById(e.id);if(k.tier!==tier)k.tl={a:0,c:0};Object.assign(k,o)}else{const k=newKid(o);Object.assign(k,o);D.kids.push(k)}
  S.edit=null;save();render()}
 function makeSheet(){const w=S.ws;w.kid=$('#wk').value;w.topic=$('#wt').value;w.tier=Number($('#wl').value);w.n=Number($('#wn').value);
- const kid=w.kid?kidById(w.kid):null;const msub=w.topic.startsWith('mix-')?w.topic.slice(4):'';let pool=w.topic!=='mix'&&!msub?[SKM[w.topic]]:SK.filter(s=>(!msub||s.sub===msub)&&(kid?open(kid,s):true)&&s.lo<=w.tier&&s.hi>=w.tier);if(!pool.length)pool=SK.filter(s=>(!msub||s.sub===msub)&&s.lo<=w.tier);if(!pool.length)pool=SK.filter(s=>!msub||s.sub===msub);pool=shuffle(pool);
+ const kid=w.kid?kidById(w.kid):null;const msub=w.topic.startsWith('mix-')?w.topic.slice(4):'';let pool=w.topic!=='mix'&&!msub?[SKM[w.topic]]:SK.filter(s=>(!msub||s.sub===msub)&&(kid?open(kid,s):true)&&s.lo<=w.tier&&s.hi>=w.tier);if(!pool.length)pool=SK.filter(s=>(!msub||s.sub===msub)&&s.lo<=w.tier);if(!pool.length)pool=SK.filter(s=>!msub||s.sub===msub);pool=pool.filter(s=>s&&!s.noprint);if(!pool.length)pool=SK.filter(s=>!s.noprint&&(!msub||s.sub===msub));pool=shuffle(pool);
  w.items=Array.from({length:w.n},(_,i)=>{const s=pool[i%pool.length];return makeQ(s.k,w.tier,'keypad')});w.items=shuffle(w.items);w.key=false;w.note='';render();const el=$('#ws');if(el)el.scrollIntoView({block:'start'})}
 function sheetFile(w){const css=[...document.querySelectorAll('style')][0].textContent;
  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Honey Hill worksheet</title><style>${css}
@@ -823,6 +985,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='pick'){answer(b.dataset.v)}
  else if(a==='key'){const r=S.run;if(r.state!=='ask'&&r.state!=='retry')return;const d=b.dataset.d;if(d==='del')r.entry=r.entry.slice(0,-1);else if(r.entry.length<6)r.entry+=d;if(r.state==='retry')r.state='ask';render()}
  else if(a==='check'){const r=S.run;if(r.entry!=='')answer(Number(r.entry))}
+ else if(a==='tile'){tileTap(Number(b.dataset.i))}
+ else if(a==='tdel'){tDel()}
+ else if(a==='tcheck'){tCheck()}
+ else if(a==='tclear'){const r=S.run;if(r.state!=='ask'&&r.state!=='retry')return;r.strokes=[];render()}
+ else if(a==='tdone'){const r=S.run,q=r.qs[r.i];if(r.state!=='ask'&&r.state!=='retry')return;const st=r.strokes||[];if(!st.some(x=>x.length)){S.run.hint=1;return}let ok=true;try{ok=tracePass(traceGrade(q.trace,st))}catch(x){ok=true}answer(ok?q.ans:'~')}
+ else if(a==='stick'){placeSticker(b.dataset.v)}
  else if(a==='next'){next()}
  else if(a==='say'){const q=S.run.qs[S.run.i];speak(q.say||q.text)}
  else if(a==='quit'){S.view='home';S.run=null;render()}
@@ -841,7 +1009,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='wscopy'){copy(sheetText(S.ws),'Worksheet copied.').then(()=>{S.ws.note=S.msg;S.msg='';render()})}
  else if(a==='copyb'){copy(JSON.stringify(D),'Backup copied. Paste it somewhere safe.')}
  else if(a==='ask'){const k=id?kidById(id):null;const w=b.dataset.what;
-  if(w==='restore'){S.restore=$('#rb').value;let d;try{d=JSON.parse(S.restore)}catch(x){}if(!d||!Array.isArray(d.kids)){S.msg='That does not look like a Honey Hill backup.';render();return}S.confirm={title:'Restore this backup?',text:`It has ${d.kids.length} ${d.kids.length===1?'child':'children'} and replaces everything on this device.`,btn:'Restore',fn:()=>{D=Object.assign(blank(),d);S.restore='';S.msg='Backup restored.';save()}}}
+  if(w==='restore'){S.restore=$('#rb').value;let d;try{d=JSON.parse(S.restore)}catch(x){}if(!d||!Array.isArray(d.kids)){S.msg='That does not look like a Honey Hill backup.';render();return}S.confirm={title:'Restore this backup?',text:`It has ${d.kids.length} ${d.kids.length===1?'child':'children'} and replaces everything on this device.`,btn:'Restore',fn:()=>{D=mig(Object.assign(blank(),d));S.restore='';S.msg='Backup restored.';save()}}}
   else if(w==='reset')S.confirm={title:`Reset ${k.name}'s progress?`,text:'Honey, stars, badges and answers go back to zero. Name, age and level stay.',btn:'Reset',fn:()=>{const n=newKid(k);Object.assign(k,{...n,id:k.id,name:k.name,age:k.age,critter:k.critter,tier:k.tier,style:k.style,read:k.read})}};
   else if(w==='del')S.confirm={title:`Remove ${k.name}?`,text:'Their profile and all their progress will be deleted from this device.',btn:'Remove',fn:()=>{D.kids=D.kids.filter(x=>x.id!==k.id);if(S.kid===k.id)S.kid=null}};
   render()}
@@ -850,7 +1018,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 });
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='gf'){const v=Number($('#gate-in').value);if(v===S.gate.a*S.gate.b){S.parentOk=true;S.msg='';S.ws=S.ws||{kid:'',topic:'mix',tier:3,n:20,items:[],key:false};render()}else{S.msg='Not quite. Try again.';S.gate={a:R(6,9),b:R(6,12)};render()}}
  else if(e.target.id==='kf')kidForm()});
-document.addEventListener('keydown',e=>{if(S.view!=='play'||!S.run)return;const q=S.run.qs[S.run.i];if(!q.pad||e.target.tagName==='INPUT')return;
+function tDel(){const r=S.run;if(r.state!=='ask'&&r.state!=='retry')return;(r.tsel=r.tsel||[]).pop();if(r.state==='retry')r.state='ask';render()}
+function tCheck(){const r=S.run,q=r.qs[r.i];if(r.state!=='ask'&&r.state!=='retry')return;const s=r.tsel||[];if(s.length)answer(s.map(i=>q.tiles[i]).join(''))}
+document.addEventListener('keydown',e=>{if(S.view!=='play'||!S.run)return;const q=S.run.qs[S.run.i];if(e.target&&e.target.tagName==='INPUT')return;
+ if(q.tiles){const r=S.run;if(/^[a-z]$/i.test(e.key)){const k=e.key.toLowerCase();const i=q.tiles.findIndex((c,j)=>c===k&&!(r.tsel||[]).includes(j));if(i>=0)tileTap(i)}else if(e.key==='Backspace')tDel();else if(e.key==='Enter'){if(r.state==='reveal')next();else tCheck()}return}
+ if(!q.pad)return;
  if(/^[0-9]$/.test(e.key)){const b=document.querySelector(`[data-act=key][data-d="${e.key}"]`);if(b)b.click()}else if(e.key==='Backspace'){const b=document.querySelector('[data-act=key][data-d=del]');if(b)b.click()}else if(e.key==='Enter'){const b=document.querySelector('[data-act=check]')||document.querySelector('[data-act=next]');if(b)b.click()}});
 
 /* ---------- boot ---------- */
@@ -859,7 +1031,7 @@ function start(data){D=load(data&&data.D);render();
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({D}));
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
-window.__hh={rpick,startRace,raceQ,GOAL,G,makeQ,SK,buildRun,newKid,get D(){return D},S,answer,next,tierForAge,numCh};
+window.__hh={rpick,startRace,raceQ,GOAL,G,makeQ,SK,buildRun,newKid,get D(){return D},S,answer,next,tierForAge,numCh,traceScore,tracePass,owed,placeSticker,HIVE,STK,tileTap,tDel,tCheck,mig,SUBJ,BADGES};
 }
 </script>
 <script>(function(){try{if(!('serviceWorker' in navigator)||location.protocol!=='https:'||window.claude||window.top!==window)return;window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}catch(e){}})()</script>
