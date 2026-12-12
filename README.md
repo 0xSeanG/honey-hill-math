@@ -1,10 +1,11 @@
-# Honey Hill math
+# Honey Hill
 
-A math game for kids, in one web page. Each child gets their own profile and level, picked from their age, and the game grows with them.
+A math, reading and science game for kids, in one web page. Each child gets their own profile and level, picked from their age, and the game grows with them.
 
-- Mixed adventure, a daily quest, practice by topic, review, a harder stretch round and picture counting for little ones
+- Math, reading and science patches, each with levels from about age 3 to 8 and up: counting to fractions, letters and rhymes to short stories and spelling, animals and weather to materials and planets
+- Mixed adventure, a daily quest (4 math, 3 reading and 3 science questions), a mix for each subject, practice by topic, review, a harder stretch round and picture counting for little ones
 - Bee race: two players on one screen, each at their own level, first up the hill to the hive wins
-- Grown-ups area behind a quick sum: progress by topic, level changes, printable worksheets with answer keys, backup and restore
+- Grown-ups area behind a quick sum: progress by subject and topic, level changes, printable worksheets with answer keys, backup and restore
 
 Everything is saved in the browser on the device. There are no accounts, ads or tracking, and nothing is sent anywhere.
 
