@@ -8,7 +8,7 @@ A math, reading, science and social studies game for kids, in one web page. Each
 - Mixed adventure, a daily quest (3 math, 3 reading, 2 science and 2 Our World questions), a mix for each subject, practice by topic, review, a harder stretch round and picture counting for little ones
 - Bee race: two players on one screen, each at their own level, first up the hill to the hive wins. Or team up and fill one honey jar together
 - The hill follows the seasons, with snow in winter and falling leaves in autumn, plus seasonal stickers. Grown-ups can switch this off
-- Grown-ups area behind a quick sum: progress by subject and topic, level changes, printable worksheets with answer keys, backup and restore
+- Grown-ups area behind a quick sum: progress by subject and topic, level changes, printable worksheets with answer keys, backup and restore, and a Send feedback email link
 
 Everything is saved in the browser on the device. There are no accounts, ads or tracking, and nothing is sent anywhere.
 
