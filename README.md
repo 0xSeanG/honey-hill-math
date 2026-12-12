@@ -15,3 +15,7 @@ Everything is saved in the browser on the device. There are no accounts, ads or 
 3. Open it from the new icon. It runs full screen and keeps working without internet.
 
 Progress lives on that iPad. Use **Grown-ups > Backup** to copy it to another device.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The Fredoka and Nunito fonts load from Google Fonts and are under the SIL Open Font License.
