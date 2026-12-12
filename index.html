@@ -948,7 +948,7 @@ ${wsPanel()}
 ${homePanel()}
 <div class="panel"><h2>Backup</h2><p style="margin-top:6px">Copy everyone's progress, then paste it into Honey Hill on another device to restore it.</p><div class="row"><button class="btn" data-act="copyb">Copy backup</button></div>
 <label class="f" style="margin-top:14px">Paste a backup here to restore it<textarea id="rb" aria-label="Paste backup">${esc(S.restore)}</textarea></label><div class="row"><button class="btn" data-act="ask" data-what="restore">Restore from backup</button></div>${S.msg?`<p style="margin-top:10px;font-weight:800">${esc(S.msg)}</p>`:''}</div></div>`}
-const SITE='https://0xseang.github.io/honey-hill-math/';
+const SITE='https://honeyhill.seangoodwin.blog/';
 function homePanel(){let standalone=false,inClaude=false;try{standalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}try{inClaude=!!window.claude||window.top!==window}catch(e){inClaude=true}
 const ol=a=>`<ol class="steps">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
 return `<div class="panel" id="homescreen"><h2>Put Honey Hill on a home screen</h2>

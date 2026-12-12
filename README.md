@@ -14,7 +14,7 @@ Everything is saved in the browser on the device. There are no accounts, ads or 
 
 ## Put it on a home screen
 
-The game's web address is https://0xseang.github.io/honey-hill-math/ (once GitHub Pages is on). The same steps are in the game under **Grown-ups**.
+The game's web address is https://honeyhill.seangoodwin.blog/. The same steps are in the game under **Grown-ups**.
 
 **iPad or iPhone (Safari)**
 
