@@ -400,9 +400,9 @@ const KEY='honeyhill.v1';
 let D=null,ttsApi=null,dl=null;
 const canPrint=(()=>{try{return window.top===window&&typeof window.print==='function'}catch(e){return false}})();
 const blank=()=>({v:1,kids:[],sound:true});
-function load(fb){try{const s=localStorage.getItem(KEY);if(s){const d=JSON.parse(s);if(d&&Array.isArray(d.kids))return d}}catch(e){}return fb&&Array.isArray(fb.kids)?fb:blank()}
+function load(fb){let d=null;try{const s=localStorage.getItem(KEY);if(s){const x=JSON.parse(s);if(x&&Array.isArray(x.kids))d=x}}catch(e){}if(!d)d=fb&&Array.isArray(fb.kids)?fb:blank();return d}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
-function newKid(o){const age=Number(o.age)||5;return {id:uid(),name:o.name||'Player',age,critter:o.critter||'bee',tier:o.tier||tierForAge(age),style:'auto',read:age<=5,xp:0,stars:0,badges:[],skills:{},missed:[],days:{},streak:0,lastDay:'',quest:'',tl:{a:0,c:0},solved:0,tried:[],created:today()}}
+function newKid(o){const age=Number(o.age)||5;return {id:uid(),name:o.name||'Player',age,critter:o.critter||'bee',tier:o.tier||tierForAge(age),style:'auto',read:false,xp:0,stars:0,badges:[],skills:{},missed:[],days:{},streak:0,lastDay:'',quest:'',tl:{a:0,c:0},solved:0,tried:[],created:today()}}
 const kidById=id=>D.kids.find(k=>k.id===id);
 const level=k=>Math.floor(k.xp/100)+1;
 const open=(kid,s)=>kid.tier>=s.lo||(s.lo===kid.tier+1&&kid.stars>=UNLOCK_STARS);
@@ -534,13 +534,12 @@ ${hard?`<div class="tip" style="background:var(--berry2)">${esc(k.name)} is find
 <h3 style="margin-top:18px">By patch</h3>${sk.length?sk.map(s=>{const v=k.skills[s.k],p=Math.round(v.c/v.a*100);return `<div class="skr"><span>${s.n}</span><span class="bar"><i class="${p<60?'lo':''}" style="width:${p}%"></i></span><small>${p}% of ${v.a}</small></div>`}).join(''):'<p style="color:var(--mute);font-weight:700;margin-top:6px">No answers yet.</p>'}
 ${k.missed.length?`<p style="margin-top:10px;font-weight:700">Tricky right now: ${esc([...new Set(k.missed.map(q=>q.text))].slice(0,4).join(' · '))}</p>`:''}
 <div class="row"><button class="btn sm" data-act="edit" data-id="${k.id}">Edit ${esc(k.name)}</button><button class="btn sm" data-act="wsfor" data-id="${k.id}">Worksheet</button><button class="btn sm" data-act="ask" data-what="reset" data-id="${k.id}">Reset progress</button><button class="btn sm" data-act="ask" data-what="del" data-id="${k.id}">Remove</button></div></div></div></div>`}
-function vEdit(){const e=S.edit;const k=e.id?kidById(e.id):null;const v=k||{name:'',age:5,critter:Object.keys(CRIT)[D.kids.length%6],tier:3,style:'auto',read:true};
+function vEdit(){const e=S.edit;const k=e.id?kidById(e.id):null;const v=k||{name:'',age:5,critter:Object.keys(CRIT)[D.kids.length%6],tier:3,style:'auto',read:false};
 return `<div class="panel"><h2>${k?`Edit ${esc(k.name)}`:'Add a child'}</h2><form id="kf"><div class="form">
 <label class="f">Name<input type="text" id="kn" maxlength="20" value="${esc(v.name)}" required autocomplete="off"></label>
 <label class="f">Age<select id="ka">${[3,4,5,6,7,8,9,10].map(a=>`<option ${a===v.age?'selected':''}>${a}</option>`).join('')}</select></label>
 <label class="f">Level<select id="kt"><option value="auto">Match age</option>${TIERS.slice(1).map((t,i)=>`<option value="${i+1}" ${k&&k.tier===i+1?'selected':''}>${t.n} (${t.a})</option>`).join('')}</select></label>
-<label class="f">Answers<select id="ks"><option value="auto" ${v.style==='auto'?'selected':''}>Pick or type, by level</option><option value="choices" ${v.style==='choices'?'selected':''}>Always tap a choice</option><option value="keypad" ${v.style==='keypad'?'selected':''}>Type numbers when possible</option></select></label>
-<label class="f chk"><input type="checkbox" id="kr" ${v.read?'checked':''}> Read questions out loud</label></div>
+<label class="f">Answers<select id="ks"><option value="auto" ${v.style==='auto'?'selected':''}>Pick or type, by level</option><option value="choices" ${v.style==='choices'?'selected':''}>Always tap a choice</option><option value="keypad" ${v.style==='keypad'?'selected':''}>Type numbers when possible</option></select></label></div>
 <p style="font-weight:800;margin-top:14px">Critter</p><div class="crit">${Object.keys(CRIT).map(c=>`<label title="${CRITN[c]}"><input type="radio" name="kc" value="${c}" ${c===v.critter?'checked':''} aria-label="${CRITN[c]}">${crit(c)}</label>`).join('')}</div>
 <div class="row"><button class="btn pri" type="submit">${k?'Save':'Add child'}</button><button class="btn" type="button" data-act="cancelEdit">Cancel</button></div></form></div>`}
 function wsPanel(){const w=S.ws;const kid=w.kid?kidById(w.kid):null;
@@ -613,7 +612,7 @@ function render(){const v=S.view;let h='';
 
 /* ---------- actions ---------- */
 function startRun(mode,k){const kid=kidById(S.kid);S.run=buildRun(kid,mode,k);S.run.k=k;S.view='play';render();window.scrollTo(0,0);autoSay()}
-function autoSay(){const kid=kidById(S.kid);if(kid&&kid.read&&S.run){const q=S.run.qs[S.run.i];speak(q.say||q.text)}}
+function autoSay(){/* questions are read only when the speaker button is tapped */}
 const CHEERS=['Buzzing brilliant!','Sweet as honey!','You got it!','Bee-utiful work!','Yes! Great thinking!','Nailed it!','Hooray!'];
 function floatTxt(t){const d=document.createElement('div');d.className='float';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1100)}
 function answer(val){const kid=kidById(S.kid),r=S.run,q=r.qs[r.i];if(r.state==='right'||r.state==='reveal')return;
@@ -640,7 +639,7 @@ function finish(){const kid=kidById(S.kid),r=S.run;const p=r.first/r.qs.length;c
  save();S.view='done';render();window.scrollTo(0,0);if(stars>=2)tone([[523,0,.15],[659,.15,.15],[784,.3,.15],[1047,.45,.35]])}
 function openParent(){S.parentOk=false;S.gate={a:R(6,9),b:R(6,12)};S.msg='';S.view='parent';render()}
 function kidForm(){const e=S.edit;const name=$('#kn').value.trim().slice(0,20);if(!name)return;const age=Number($('#ka').value);const tv=$('#kt').value;const tier=tv==='auto'?tierForAge(age):Number(tv);
- const o={name,age,tier,style:$('#ks').value,read:$('#kr').checked,critter:(document.querySelector('input[name=kc]:checked')||{}).value||'bee'};
+ const o={name,age,tier,style:$('#ks').value,read:false,critter:(document.querySelector('input[name=kc]:checked')||{}).value||'bee'};
  if(e.id){const k=kidById(e.id);if(k.tier!==tier)k.tl={a:0,c:0};Object.assign(k,o)}else{const k=newKid(o);Object.assign(k,o);D.kids.push(k)}
  S.edit=null;save();render()}
 function makeSheet(){const w=S.ws;w.kid=$('#wk').value;w.topic=$('#wt').value;w.tier=Number($('#wl').value);w.n=Number($('#wn').value);

@@ -1,5 +1,5 @@
 // Honey Hill math: keeps the game working with no internet.
-const CACHE = 'honeyhill-v5';
+const CACHE = 'honeyhill-v6';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 const FONTS = 'https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap';
 
