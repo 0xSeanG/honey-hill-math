@@ -2,11 +2,12 @@
 
 A math, reading, science and social studies game for kids, in one web page. Each child gets their own profile and level, picked from their age, and the game grows with them.
 
-- Math, reading, science and Our World patches, each with levels from about age 3 to 8 and up: counting to fractions and coins, letters and rhymes to short stories and spelling, animals and weather to materials and planets, community helpers to maps and continents
+- Math, reading, science and Our World patches, each with levels from about age 3 to 8 and up: counting to fractions and coins, letters and rhymes to short stories and spelling, calendars and days, animals and weather to a bee lab and planets, community helpers to maps, continents, feelings and kindness
 - Letter and number tracing with a finger, and hear-it-spell-it with letter tiles
 - A sticker hive: every 3 stars earns a sticker to place, and a full hive earns a badge
 - Mixed adventure, a daily quest (3 math, 3 reading, 2 science and 2 Our World questions), a mix for each subject, practice by topic, review, a harder stretch round and picture counting for little ones
-- Bee race: two players on one screen, each at their own level, first up the hill to the hive wins
+- Bee race: two players on one screen, each at their own level, first up the hill to the hive wins. Or team up and fill one honey jar together
+- The hill follows the seasons, with snow in winter and falling leaves in autumn, plus seasonal stickers. Grown-ups can switch this off
 - Grown-ups area behind a quick sum: progress by subject and topic, level changes, printable worksheets with answer keys, backup and restore
 
 Everything is saved in the browser on the device. There are no accounts, ads or tracking, and nothing is sent anywhere.
