@@ -351,6 +351,18 @@ ol.steps{margin:8px 0 0;padding-left:22px;display:grid;gap:6px;font-weight:700;l
 .ptime{margin-top:14px}.ptime p{margin-top:8px;font-weight:700}
 @media (prefers-reduced-motion:reduce){.recdot,.zzz{animation:none}.spbar i{transition:none}}
 @media print{.mkt{break-inside:avoid}}
+.race.face{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) minmax(0,1fr);height:calc(100dvh - 76px - env(safe-area-inset-top));gap:8px;padding-top:2px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+.race.face .lane{overflow-y:auto;min-height:0;padding:10px 12px;gap:6px;-webkit-overflow-scrolling:touch}
+.race.face .lane.flip{transform:rotate(180deg)}
+.race.face .lane .who svg{width:40px;height:40px}
+.race.face .lane .who b{font-size:20px}
+.race.face .lane svg.track{max-height:min(110px,12dvh);width:100%}
+.race.face .lane .qtext{font-size:clamp(20px,2.9vw,30px)}
+.race.face .lane .say{width:40px;height:40px}
+.race.face .lane .vis :is(svg.clock,svg.frac,svg.blocks,svg.dice,svg.shape1,svg.arr){max-height:110px}
+.race.face .lane .answers{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))!important;gap:8px;margin-top:4px}
+.race.face .lane .ans{min-height:58px;font-size:clamp(22px,3.4vw,32px)}
+.race.face .lane .yay{min-height:26px;font-size:20px}
 </style>
 </head>
 <body>
@@ -1499,14 +1511,15 @@ return `${topbar(`<button class="link" data-act="home">Back</button>`)}<div clas
 ${S.rhelp?`<p style="margin-top:10px;font-weight:700;max-width:640px">${helpText()}</p>`:`<p style="margin-top:10px;font-weight:700;max-width:640px">Pick two players and what each one wants to answer: a mix, math, reading, science, Our World or picture counting. Questions match each player's level. ${S.rteam?`Every right answer from either player adds honey to one shared jar. Fill it with ${JAR} right answers together and you both win.`:`Every right answer moves their critter one step, and the first to climb ${GOAL} steps to the hive wins.`} Wrong answers just get another try.</p>`}
 <div class="pickrow">${ks.map(k=>{const n=sel.indexOf(k.id);const m=S.rmode[k.id]||'level';return `<div><button class="kid" style="width:100%" data-act="rsel" data-id="${k.id}" aria-pressed="${n>=0}">${crit(k.critter,'',k.wear)}<span><b>${esc(k.name)}</b><small>${TIERS[k.tier].n}</small></span>${n>=0?`<span class="tag">${rTag(k.id,n)}</span>`:''}</button>
 ${n>=0?`<div class="seg" role="group" aria-label="Questions for ${esc(k.name)}">${[['level','Mix'],['math','Math'],['read','Reading'],['sci','Science'],['soc','Our World'],['pics','Picture counting']].map(([v,l])=>`<button data-act="rmode" data-id="${k.id}" data-m="${v}" aria-pressed="${m===v}">${l}</button>`).join('')}</div>`:''}</div>`}).join('')}</div>
+${S.rhelp?'':`<div class="seg" role="group" aria-label="How are you sitting?" style="margin-top:14px"><button data-act="rface" data-v="1" aria-pressed="${D.face!==false}">Across a table, facing each other</button><button data-act="rface" data-v="0" aria-pressed="${D.face===false}">Side by side</button></div>`}
 <div class="row"><button class="btn pri" data-act="rgo" ${sel.length===2?'':'disabled style="opacity:.5"'}>${S.rhelp?'Start helping':S.rteam?'Start filling the jar':'Start the race'}</button>${sel.length<2?`<span style="font-weight:800;color:var(--mute)">Choose ${2-sel.length} more</span>`:''}</div></div>`}
 function lane(L,i){const kid=kidById(L.id),q=L.q;const col=i?'var(--berry)':'var(--green)';
-return `<section class="lane ${i?'p2':''}" aria-label="${esc(kid.name)}"><div class="who">${crit(kid.critter,'',kid.wear)}<div><b>${esc(kid.name)}</b><small>${S.race.team?`${L.step} right for the jar`:`Step ${L.step} of ${GOAL}`}</small></div></div>${S.race.team?jarSvg(S.race.p.reduce((a,P)=>a+P.step,0)):track(kid,L.step,col)}
+return `<section class="lane ${i?'p2':(D.face!==false?'flip':'')}" aria-label="${esc(kid.name)}"><div class="who">${crit(kid.critter,'',kid.wear)}<div><b>${esc(kid.name)}</b><small>${S.race.team?`${L.step} right for the jar`:`Step ${L.step} of ${GOAL}`}</small></div></div>${S.race.team?jarSvg(S.race.p.reduce((a,P)=>a+P.step,0)):track(kid,L.step,col)}
 <div class="qtext"><span>${esc(q.text)}</span><button class="say" data-act="rsay" data-p="${i}" aria-label="Read ${esc(kid.name)}'s question">${icon.speak}</button></div>${q.vis?`<div class="vis">${q.vis}</div>`:''}
 <div class="answers">${q.ch.map(c=>{const pk=L.picked.includes(String(c));const cls=pk?(String(c)===String(q.ans)?'ok':'no'):'';return `<button class="ans ${cls}" data-act="rpick" data-p="${i}" data-v="${esc(c)}" ${pk||L.lock||S.race.over?'disabled':''} aria-label="${esc(c)}">${q.chHtml?q.chHtml[c]:esc(c)}</button>`}).join('')}</div>
 <div class="yay" aria-live="polite">${L.lock&&!S.race.over?esc(L.cheer):L.tries?'Try another one!':''}</div></section>`}
-function vRace(){const r=S.race;const w=r.over&&r.winner!==null?kidById(r.p[r.winner].id):null;
-return `${topbar(`<button class="link" data-act="rquit">Stop race</button>`)}<div class="race">${r.p.map(lane).join('')}</div>
+function vRace(){const r=S.race;const face=D.face!==false;const w=r.over&&r.winner!==null?kidById(r.p[r.winner].id):null;
+return `${topbar(`<button class="link" data-act="rquit">Stop race</button>`)}<div class="race${face?' face':''}">${r.p.map(lane).join('')}</div>
 ${r.over?`<div class="winner" role="dialog" aria-modal="true"><div>${w?`${crit(w.critter,'w',w.wear)}<h2>${esc(w.name)} wins!</h2>`:`<div class="row" style="justify-content:center">${r.p.map(L=>crit(kidById(L.id).critter,'w',kidById(L.id).wear)).join('')}</div><h2>You filled the jar together!</h2>`}<p style="margin-top:10px;font-weight:700">${r.p.map(L=>`${esc(kidById(L.id).name)} +${L.honey} honey`).join(' · ')}</p><p style="margin-top:6px;color:var(--mute);font-weight:700">${w?'Great racing, both of you.':'Great teamwork, bees.'}</p><div class="row" style="justify-content:center"><button class="btn pri" data-act="ragain">${w?'Race again':'Fill another jar'}</button><button class="btn" data-act="home">Done</button></div></div></div>`:''}`}
 function markPlay(kid,first){const day=today();if(kid.lastDay!==day){kid.streak=kid.lastDay===yday()?(kid.streak||0)+1:1;kid.lastDay=day}if(first)kid.days[day]=(kid.days[day]||0)+1}
 function startRace(){S.race={p:S.rsel.map(id=>{const k=kidById(id);const m=S.rmode[id]||'level';return {id,m,q:raceQ(k,m),step:0,tries:0,picked:[],lock:false,honey:0,cheer:''}}),over:false,winner:null,team:!!S.rteam};S.view='race';render();window.scrollTo(0,0)}
@@ -1606,6 +1619,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  if(a==='race'){S.view='raceSetup';S.rsel=S.rsel.filter(x=>kidById(x)).slice(0,2);if(S.kid&&kidById(S.kid)&&!S.rsel.length)S.rsel=[S.kid];render();window.scrollTo(0,0);return}
  if(a==='rsel'){const n=S.rsel.indexOf(id);if(n>=0)S.rsel.splice(n,1);else{S.rsel.push(id);if(S.rsel.length>2)S.rsel.shift()}render();return}
  if(a==='rteam'){S.rteam=b.dataset.v==='1';S.rhelp=b.dataset.v==='2';render();return}
+ if(a==='rface'){D.face=b.dataset.v==='1';save();render();return}
  if(a==='rmode'){S.rmode[id]=b.dataset.m;render();return}
  if(a==='rgo'){if(S.rsel.length===2){if(S.rhelp){const hp=helperOf(S.rsel[0],S.rsel[1]);if(hp)startHelp(hp[0].id,hp[1].id)}else startRace()}return}
  if(a==='ragain'){startRace();return}
