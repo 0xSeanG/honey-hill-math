@@ -363,6 +363,12 @@ ol.steps{margin:8px 0 0;padding-left:22px;display:grid;gap:6px;font-weight:700;l
 .race.face .lane .answers{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))!important;gap:8px;margin-top:4px}
 .race.face .lane .ans{min-height:58px;font-size:clamp(22px,3.4vw,32px)}
 .race.face .lane .yay{min-height:26px;font-size:20px}
+#voicepanel .vlist{display:flex;flex-direction:column;gap:8px;margin-top:10px;max-height:420px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#voicepanel .vrow{display:flex;gap:8px;align-items:stretch}
+#voicepanel .vpick{flex:1;text-align:left;border:3px solid var(--line,#e4d9b8);background:var(--card,#fff);color:inherit;border-radius:14px;padding:10px 14px;font:inherit;display:flex;flex-direction:column;gap:2px;cursor:pointer;min-height:56px}
+#voicepanel .vpick small{color:var(--mute);font-weight:700}
+#voicepanel .vrow.on .vpick{border-color:var(--green);box-shadow:0 0 0 3px rgb(69 182 73/.25)}
+#voicepanel .vrow .btn{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1360,8 +1366,24 @@ function sayChoices(q,hid){const base=q.say||q.text;if(!q.ch||!q.ch.length||q.ti
  return `${base.replace(/\s+$/,'')}${/[.!?…]$/.test(base.trim())?'':'?'} Is it ${list}?`}
 function speak(text){if(!text)return;if(ttsApi){ttsApi.speak(text,{rate:.92,language:'en'}).catch(()=>sSynth(text));return}sSynth(text)}
 let enVoice=null,lastUtter=null,speechPrimed=false;
-function pickVoice(){try{const vs=window.speechSynthesis.getVoices()||[];const en=vs.filter(v=>/^en([-_]|$)/i.test(v.lang||''));enVoice=en.find(v=>/^en[-_]US/i.test(v.lang)&&v.localService)||en.find(v=>v.localService)||en.find(v=>v.default)||en[0]||null}catch(e){}}
-try{if(window.speechSynthesis){pickVoice();if(window.speechSynthesis.addEventListener)window.speechSynthesis.addEventListener('voiceschanged',pickVoice)}}catch(e){}
+/* voices: skip Apple's novelty voices, prefer Premium and Enhanced ones, and let a grown-up choose (saved on this device only) */
+const VOICE_KEY='honeyhill.voice';
+const NOVELTY=/^(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|deranged|hysterical|pipe organ|fred|junior|kathy|ralph|princess|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley)\b/i;
+const NICE=/\b(ava|zoe|samantha|allison|susan|evan|nathan|joelle|noelle|tom|nicky|aaron|karen|lee|daniel|kate|serena|moira|tessa|fiona|google us english|google uk english female)\b/i;
+function voiceTier(v){const t=`${v.name||''} ${v.voiceURI||''}`;return /premium/i.test(t)?'Premium':/enhanced|neural|natural/i.test(t)?'Enhanced':''}
+function voiceName(v){return String(v.name||'Voice').replace(/\s*\((premium|enhanced)\)\s*/ig,'').trim()}
+function voiceScore(v){if(NOVELTY.test(voiceName(v)))return -100;let sc=0;const tr=voiceTier(v);if(tr==='Premium')sc+=60;else if(tr==='Enhanced')sc+=45;if(NICE.test(voiceName(v)))sc+=20;if(/google/i.test(v.name||''))sc+=12;if(/^en[-_]US/i.test(v.lang||''))sc+=5;if(v.localService)sc+=3;if(v.default)sc+=1;if(/compact/i.test(v.voiceURI||''))sc-=8;return sc}
+function enVoices(){try{const vs=(window.speechSynthesis&&window.speechSynthesis.getVoices())||[];return vs.filter(v=>/^en([-_]|$)/i.test(v.lang||'')&&!NOVELTY.test(voiceName(v))).sort((a,b)=>voiceScore(b)-voiceScore(a)||String(a.name).localeCompare(String(b.name)))}catch(e){return []}}
+function savedVoice(){try{return localStorage.getItem(VOICE_KEY)||''}catch(e){return ''}}
+function pickVoice(){try{const en=enVoices();const want=savedVoice();enVoice=(want&&en.find(v=>(v.voiceURI||v.name)===want))||en[0]||null}catch(e){}}
+function voiceLabel(v){const tr=voiceTier(v);const acc=/^en[-_]GB/i.test(v.lang)?'British':/^en[-_]AU/i.test(v.lang)?'Australian':/^en[-_]IE/i.test(v.lang)?'Irish':/^en[-_]IN/i.test(v.lang)?'Indian':/^en[-_]ZA/i.test(v.lang)?'South African':/^en[-_]US/i.test(v.lang)?'American':'';return [acc,tr].filter(Boolean).join(', ')}
+function voicePanel(){if(ttsApi)return '';const en=enVoices();const want=savedVoice();const cur=enVoice&&(enVoice.voiceURI||enVoice.name);
+ const row=(id,name,sub)=>`<div class="vrow${(id===''?!want:want===id)?' on':''}"><button class="vpick" data-act="voice" data-v="${esc(id)}" aria-pressed="${id===''?!want:want===id}"><b>${esc(name)}</b>${sub?`<small>${esc(sub)}</small>`:''}</button><button class="btn" data-act="vtry" data-v="${esc(id)}">${icon.speak}Hear it</button></div>`;
+ return `<div class="panel" id="voicepanel"><h2>Read-aloud voice</h2><p style="margin-top:6px">Pick the voice that reads questions and stories on this device. Each device keeps its own choice.</p>
+${en.length?`<div class="vlist">${row('','Automatic',`best voice on this device${cur&&!want&&en[0]?`: ${voiceName(en[0])}`:''}`)}${en.slice(0,24).map(v=>row(v.voiceURI||v.name,voiceName(v),voiceLabel(v))).join('')}</div>`:`<p class="tip" style="margin-top:8px">No voices showed up yet. Tap any speaker button once, then come back here.</p>`}
+<p class="tip" style="margin-top:10px">For smoother voices on an iPad or iPhone: open Settings, then Accessibility, then Spoken Content, then Voices, then English. Download a voice marked Enhanced or Premium, such as Ava or Zoe, then close and reopen Honey Hill. Premium and Enhanced voices show at the top of this list.</p></div>`}
+const VOICE_LINE='Hi! I am the Honey Hill voice. What is 2 plus 3?';
+try{if(window.speechSynthesis){pickVoice();if(window.speechSynthesis.addEventListener)window.speechSynthesis.addEventListener('voiceschanged',()=>{pickVoice();try{if(S&&S.view==='parent'&&S.parentOk&&!S.edit&&!document.querySelector('#voicepanel .vlist'))render()}catch(e){}})}}catch(e){}
 function sSynth(text,vol){try{const s=window.speechSynthesis;if(!s||typeof SpeechSynthesisUtterance==='undefined')return;if(!enVoice)pickVoice();if(s.speaking||s.pending)s.cancel();if(s.paused&&s.resume)s.resume();const u=new SpeechSynthesisUtterance(text);u.rate=.9;u.volume=vol==null?1:vol;u.lang=enVoice?enVoice.lang:'en-US';if(enVoice)u.voice=enVoice;lastUtter=u;s.speak(u);if(s.resume)s.resume()}catch(e){}}
 /* iPad and iPhone only allow speech that starts from a tap, so wake the voice on the first tap */
 function primeSpeech(){if(speechPrimed||ttsApi)return;speechPrimed=true;try{const s=window.speechSynthesis;if(s&&!s.speaking)sSynth(' ',0)}catch(e){}}
@@ -1495,6 +1517,7 @@ ${D.kids.map(kidStats).join('')}
 ${cardPanel()}
 ${wsPanel()}
 ${homePanel()}
+${voicePanel()}
 ${qrPanel()}
 ${recPanel()}
 <div class="panel"><h2>Backup</h2><p style="margin-top:6px">Copy everyone's progress, then paste it into Honey Hill on another device to restore it.</p><div class="row"><button class="btn" data-act="copyb">Copy backup</button></div>
@@ -1637,6 +1660,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  if(a==='rgo'){if(S.rsel.length===2){if(S.rhelp){const hp=helperOf(S.rsel[0],S.rsel[1]);if(hp)startHelp(hp[0].id,hp[1].id)}else startRace()}return}
  if(a==='ragain'){startRace();return}
  if(a==='rquit'){S.race=null;S.view='raceSetup';render();return}
+ if(a==='voice'){try{if(b.dataset.v)localStorage.setItem(VOICE_KEY,b.dataset.v);else localStorage.removeItem(VOICE_KEY)}catch(e){}pickVoice();sSynth(VOICE_LINE);render();return}
+ if(a==='vtry'){const keep=enVoice;const v=b.dataset.v;const en=enVoices();enVoice=v?(en.find(x=>(x.voiceURI||x.name)===v)||keep):(en[0]||keep);sSynth(VOICE_LINE);enVoice=keep;return}
  if(a==='rsay'){const L=S.race.p[Number(b.dataset.p)];speak(sayChoices(L.q));return}
  if(a==='home'||a==='leave'){S.view='pick';S.parentOk=false;S.edit=null;S.msg='';S.run=null;S.race=null;render();window.scrollTo(0,0)}
  else if(a==='choose'){S.kid=id;S.view='home';render();window.scrollTo(0,0)}
@@ -1695,7 +1720,7 @@ function start(data){D=load(data&&data.D);render();startTick();
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({D}));
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
-window.__hh={sayChoices,chSay,usd,usdCh,MKI,spFact,spStart,spKey,spSkip,spEnd,spOps,SPOPS,spSlow,sprintLine,overLimit,usedMs,allowMs,playTick,playKids,goBed,helperOf,startHelp,hintOne,recUI,recOk,timerRow,rpick,startRace,raceQ,GOAL,G,makeQ,SK,buildRun,newKid,get D(){return D},S,answer,next,tierForAge,numCh,traceScore,tracePass,owed,placeSticker,HIVE,STK,tileTap,tDel,tCheck,mig,SUBJ,BADGES,JAR,seasonNow,seasonStyle,stkPool,SEASONOF,DAYS,MONTHS,stkChoices,WEAR,WEARM,WEARA,honeyLeft,wearSvg,crit,STORIES,STM,stWords,weekOf,weekTips,cardHtml,cardText,packKid,unpackKid,gotScan,qrMake,qrRead,qrSvg,logDay,SIGHT,SSENT,PATI,PCOL};
+window.__hh={voiceScore,enVoices,voicePanel,pickVoice,getVoice:()=>enVoice,sayChoices,chSay,usd,usdCh,MKI,spFact,spStart,spKey,spSkip,spEnd,spOps,SPOPS,spSlow,sprintLine,overLimit,usedMs,allowMs,playTick,playKids,goBed,helperOf,startHelp,hintOne,recUI,recOk,timerRow,rpick,startRace,raceQ,GOAL,G,makeQ,SK,buildRun,newKid,get D(){return D},S,answer,next,tierForAge,numCh,traceScore,tracePass,owed,placeSticker,HIVE,STK,tileTap,tDel,tCheck,mig,SUBJ,BADGES,JAR,seasonNow,seasonStyle,stkPool,SEASONOF,DAYS,MONTHS,stkChoices,WEAR,WEARM,WEARA,honeyLeft,wearSvg,crit,STORIES,STM,stWords,weekOf,weekTips,cardHtml,cardText,packKid,unpackKid,gotScan,qrMake,qrRead,qrSvg,logDay,SIGHT,SSENT,PATI,PCOL};
 }
 </script>
 <script>(function(){try{if(!('serviceWorker' in navigator)||location.protocol!=='https:'||window.claude||window.top!==window)return;window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}catch(e){}})()</script>
