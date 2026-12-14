@@ -369,6 +369,13 @@ ol.steps{margin:8px 0 0;padding-left:22px;display:grid;gap:6px;font-weight:700;l
 #voicepanel .vpick small{color:var(--mute);font-weight:700}
 #voicepanel .vrow.on .vpick{border-color:var(--green);box-shadow:0 0 0 3px rgb(69 182 73/.25)}
 #voicepanel .vrow .btn{white-space:nowrap}
+.shelf{margin-top:16px;border-top:3px dashed var(--line);padding-top:12px}
+.shelf h3{font-size:20px}.shelf p{margin-top:4px}
+.shelfrow{display:flex;gap:10px;overflow-x:auto;padding:8px 2px 4px;-webkit-overflow-scrolling:touch}
+.shelfhive{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:8px 10px;font:inherit;color:inherit;cursor:pointer}
+.shelfhive .minihive{width:120px;height:auto;display:block}
+.shelfview .hive{width:min(420px,100%)}
+.shelfview>div{max-height:calc(100dvh - 32px);overflow-y:auto}
 </style>
 </head>
 <body>
@@ -801,10 +808,16 @@ function stkChoices(k){const n=k.stickers.length;if(!S.stk||S.stk.kid!==k.id||S.
 function stickPicker(k){const o=owed(k);if(!o)return '';const ch=stkChoices(k);
  return `<div class="stkp"><p class="ft">${o===1?'You earned a sticker!':`You have ${o} stickers to place!`} Pick one for your hive.</p><div class="stkrow">${ch.map(e=>`<button class="stk" data-act="stick" data-v="${e}" aria-label="Sticker ${e}">${e}</button>`).join('')}</div></div>`}
 const hexPath=r=>Array.from({length:6},(_,i)=>{const a=Math.PI/180*(60*i-30);return `${i?'L':'M'}${(r*Math.cos(a)).toFixed(1)} ${(r*Math.sin(a)).toFixed(1)}`}).join('')+'Z';
-function hiveSvg(k){const p=hivePage(k);const cur=k.stickers.slice(p*HIVE,p*HIVE+HIVE);const r=26,w=Math.sqrt(3)*r;const cells=[];
+function hiveSvg(k,pg,cls){const p=pg==null?hivePage(k):pg;const cur=k.stickers.slice(p*HIVE,p*HIVE+HIVE);const r=26,w=Math.sqrt(3)*r;const cells=[];
  for(let i=0;i<HIVE;i++){const row=Math.floor(i/6),col=i%6;const cx=w/2+4+col*w+(row%2?w/2:0),cy=r+4+row*r*1.5;
   cells.push(`<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)})"><path d="${hexPath(r-1.5)}" fill="${cur[i]?'#ffe08a':'var(--bg2)'}" stroke="#d99a1e" stroke-width="2.5"/>${cur[i]?`<text y="1" text-anchor="middle" dominant-baseline="central" font-size="26">${cur[i]}</text>`:''}</g>`)}
- const W=6*w+w/2+8,H=r*2+3*r*1.5+8;return `<svg class="hive" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" role="img" aria-label="Sticker hive with ${cur.length} of ${HIVE} stickers">${cells.join('')}</svg>`}
+ const W=6*w+w/2+8,H=r*2+3*r*1.5+8;return `<svg class="${cls||'hive'}" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" role="img" aria-label="${pg==null?'Sticker hive':`Hive ${p+1}`} with ${cur.length} of ${HIVE} stickers">${cells.join('')}</svg>`}
+/* hive shelf: filled hives stay on a shelf to look back at */
+function shelfPages(k){const n=(k.stickers||[]).length,full=Math.floor(n/HIVE),cur=hivePage(k);const out=[];for(let i=0;i<full;i++)if(i!==cur)out.push(i);return out}
+function hiveShelf(k){const ps=shelfPages(k);if(!ps.length)return '';
+ return `<div class="shelf"><h3>Hive shelf</h3><p>Tap a full hive to look at it again.</p><div class="shelfrow">${ps.map(i=>`<button class="shelfhive" data-act="shelf" data-v="${i}" aria-label="Open hive ${i+1}">${hiveSvg(k,i,'minihive')}<b>Hive ${i+1}</b></button>`).join('')}</div></div>`}
+function shelfView(){const sh=S.shelf;if(!sh)return '';const k=kidById(sh.kid);if(!k||S.kid!==k.id||!shelfPages(k).includes(sh.p))return '';
+ return `<div class="winner shelfview" role="dialog" aria-label="Hive ${sh.p+1}"><div><h2>${esc(k.name)}'s hive ${sh.p+1}</h2>${hiveSvg(k,sh.p)}<p style="margin-top:10px;font-weight:700;color:var(--mute)">${HIVE} stickers, all filled in.</p><div class="row" style="justify-content:center;margin-top:12px">${sh.p>0&&shelfPages(k).includes(sh.p-1)?`<button class="btn" data-act="shelf" data-v="${sh.p-1}">Hive ${sh.p}</button>`:''}<button class="btn pri" data-act="shelfx">Close</button>${shelfPages(k).includes(sh.p+1)?`<button class="btn" data-act="shelf" data-v="${sh.p+1}">Hive ${sh.p+2}</button>`:''}</div></div></div>`}
 function hiveLine(k){const n=k.stickers.length,o=owed(k),full=Math.floor(n/HIVE);const need=(n+o+1)*STAR_PER-k.stars;
  return `Every ${STAR_PER} stars earns a sticker.${o?'':` ${need} more ${need===1?'star':'stars'} for the next one.`}${full?` Hives filled: ${full}.`:''}`}
 function placeSticker(e){const k=kidById(S.kid);if(!k||!owed(k)||!S.stk||S.stk.kid!==k.id||!S.stk.ch.includes(e))return;k.stickers.push(e);S.stk=null;const got=[];BADGES.forEach(([id,,,f])=>{if(f&&f(k))award(k,id,got)});save();yay();render()}
@@ -1444,7 +1457,7 @@ return `${topbar(`<button class="link" data-act="home">Switch player</button>`)}
 <div class="garden">${gardenScene(kid)}<div class="ttl"><h1>Ready, ${esc(kid.name)}?</h1><div class="stats"><span class="pill">${icon.lvl}Hive level ${level(kid)}</span><span class="pill">${icon.honey}${honeyLeft(kid)} honey</span><span class="pill">${icon.star}${kid.stars} stars</span>${kid.streak>1?`<span class="pill">${icon.fire}${kid.streak} days</span>`:''}<span class="pill">Today: ${td} answered</span></div></div></div>
 <div class="sec"><div class="tiles">${tilesFor(kid)}</div></div>
 <div class="sec" id="patches"><h2>Flower patches</h2><p>Every star grows a flower in your garden. Earn ${UNLOCK_STARS} stars to open the next patch.</p>${groups}</div>
-<div class="sec" id="hive"><h2>Sticker hive</h2><p>${hiveLine(kid)}</p>${stickPicker(kid)}${hiveSvg(kid)}</div>
+<div class="sec" id="hive"><h2>Sticker hive</h2><p>${hiveLine(kid)}</p>${stickPicker(kid)}${hiveSvg(kid)}${hiveShelf(kid)}</div>${shelfView()}
 <div class="sec"><h2>Honeycomb badges</h2><p>${kid.badges.length} of ${BADGES.length} collected</p><div class="combs">${combs}</div></div></div>`}
 
 function buildRun(kid,mode,k){const st=kid.style;let qs=[],title='',mult=1,n=8;
@@ -1615,7 +1628,7 @@ function sheetText(w){return w.items.map((q,i)=>`${i+1}. ${q.text}${q.vis&&q.k==
 async function copy(t,okMsg){try{await navigator.clipboard.writeText(t);S.msg=okMsg}catch(e){S.msg='Copy was blocked here. Select the text and copy it yourself.';S.restore=t}render()}
 
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-act=rpick]');if(!b||b.disabled)return;e.preventDefault();rpick(Number(b.dataset.p),b.dataset.v)});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,id=b.dataset.id;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,id=b.dataset.id;if(a!=='shelf'&&S.shelf)S.shelf=null;
  if(a==='rpick'){if(e.detail===0)rpick(Number(b.dataset.p),b.dataset.v);return}
  if(['home','leave','tohome','parent','choose','stories'].includes(a)){stopRead();stopScan();S.qr=null;recStop();stopSprint();stopAudio();S.rec=null}
  if(['start','again','stories','story','shop','sprint','spgo','choose','tohome','rgo','ragain'].includes(a)&&D){const ids=a==='choose'?[id]:a==='rgo'||a==='ragain'?S.rsel.slice():[S.kid];if(a==='again'&&S.run&&S.run.helper)ids.push(S.run.helper);const over=ids.map(kidById).find(overLimit);if(over){if(a==='choose')S.kid=id;goBed(over);return}}
@@ -1678,6 +1691,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='tclear'){const r=S.run;if(r.state!=='ask'&&r.state!=='retry')return;r.strokes=[];render()}
  else if(a==='tdone'){const r=S.run,q=r.qs[r.i];if(r.state!=='ask'&&r.state!=='retry')return;const st=r.strokes||[];if(!st.some(x=>x.length)){S.run.hint=1;return}let ok=true;try{ok=tracePass(traceGrade(q.trace,st))}catch(x){ok=true}answer(ok?q.ans:'~')}
  else if(a==='stick'){placeSticker(b.dataset.v)}
+ else if(a==='shelf'){S.shelf={kid:S.kid,p:Number(b.dataset.v)};render()}
+ else if(a==='shelfx'){S.shelf=null;render()}
  else if(a==='next'){next()}
  else if(a==='say'){const q=S.run.qs[S.run.i];speak(sayChoices(q,S.run.hid))}
  else if(a==='quit'){S.view='home';S.run=null;render()}
@@ -1720,7 +1735,7 @@ function start(data){D=load(data&&data.D);render();startTick();
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({D}));
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
-window.__hh={voiceScore,enVoices,voicePanel,pickVoice,getVoice:()=>enVoice,sayChoices,chSay,usd,usdCh,MKI,spFact,spStart,spKey,spSkip,spEnd,spOps,SPOPS,spSlow,sprintLine,overLimit,usedMs,allowMs,playTick,playKids,goBed,helperOf,startHelp,hintOne,recUI,recOk,timerRow,rpick,startRace,raceQ,GOAL,G,makeQ,SK,buildRun,newKid,get D(){return D},S,answer,next,tierForAge,numCh,traceScore,tracePass,owed,placeSticker,HIVE,STK,tileTap,tDel,tCheck,mig,SUBJ,BADGES,JAR,seasonNow,seasonStyle,stkPool,SEASONOF,DAYS,MONTHS,stkChoices,WEAR,WEARM,WEARA,honeyLeft,wearSvg,crit,STORIES,STM,stWords,weekOf,weekTips,cardHtml,cardText,packKid,unpackKid,gotScan,qrMake,qrRead,qrSvg,logDay,SIGHT,SSENT,PATI,PCOL};
+window.__hh={shelfPages,hiveShelf,voiceScore,enVoices,voicePanel,pickVoice,getVoice:()=>enVoice,sayChoices,chSay,usd,usdCh,MKI,spFact,spStart,spKey,spSkip,spEnd,spOps,SPOPS,spSlow,sprintLine,overLimit,usedMs,allowMs,playTick,playKids,goBed,helperOf,startHelp,hintOne,recUI,recOk,timerRow,rpick,startRace,raceQ,GOAL,G,makeQ,SK,buildRun,newKid,get D(){return D},S,answer,next,tierForAge,numCh,traceScore,tracePass,owed,placeSticker,HIVE,STK,tileTap,tDel,tCheck,mig,SUBJ,BADGES,JAR,seasonNow,seasonStyle,stkPool,SEASONOF,DAYS,MONTHS,stkChoices,WEAR,WEARM,WEARA,honeyLeft,wearSvg,crit,STORIES,STM,stWords,weekOf,weekTips,cardHtml,cardText,packKid,unpackKid,gotScan,qrMake,qrRead,qrSvg,logDay,SIGHT,SSENT,PATI,PCOL};
 }
 </script>
 <script>(function(){try{if(!('serviceWorker' in navigator)||location.protocol!=='https:'||window.claude||window.top!==window)return;window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}catch(e){}})()</script>

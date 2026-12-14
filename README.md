@@ -9,7 +9,7 @@ A math, reading, science and social studies game for kids, in one web page. Each
 - A honey market stand: add up what customers buy and make change, from counting jars to dollars and cents
 - Facts sprint: one-minute rounds of adding, take-away, times tables and sharing facts, with a best score and the slowest facts to practice
 - Record my reading: a child records a story page and plays it back. Recordings stay in the browser on that device
-- A sticker hive: every 3 stars earns a sticker to place, and a full hive earns a badge
+- A sticker hive: every 3 stars earns a sticker to place, a full hive earns a badge, and filled hives go on a shelf to look back at
 - Mixed adventure, a daily quest (3 math, 3 reading, 2 science and 2 Our World questions), a mix for each subject, practice by topic, review, a harder stretch round and picture counting for little ones
 - Bee race: two players on one screen, each at their own level, first up the hill to the hive wins. Or team up and fill one honey jar together, or let a big kid read the questions to a little kid, with a hint button, so both earn honey. Lay the iPad flat between two players and the top side turns to face the far player (or pick "Side by side")
 - The speaker button reads the question and then the answer choices. Grown-ups can pick the read-aloud voice for each device; Premium and Enhanced voices downloaded in iPad Settings show at the top
